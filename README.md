@@ -11,7 +11,7 @@ PTB-XL+ provides measurements of the same ECG recordings from three feature extr
 open-source ECGDeli. This makes a paired test possible: give a model the same ECG measured by a different algorithm and
 see whether its prediction changes.
 
-- **Models:** frozen, small instruction-tuned language models (0.5B–1.7B parameters). No fine-tuning and no text
+- **Models:** frozen, small instruction-tuned language models (0.5B–4B parameters). No fine-tuning and no text
   generation. Each prompt is scored by a single forward pass, using the next-token logits of `A` (yes) and `B` (no).
 - **Input:** a compact panel of ECG measurements serialised as text, in a canonical order or in reversed order.
   Prompts are zero-shot or four-shot.
@@ -36,7 +36,7 @@ see whether its prediction changes.
 ## Running
 
 Everything is in one notebook, [`ECG_RobustSLM_experiments.ipynb`](ECG_RobustSLM_experiments.ipynb). It runs locally
-or on Google Colab or Kaggle; GPU stages need a T4 or L4.
+or on Google Colab or Kaggle; GPU stages need a T4 or L4 (an L4 or larger for the 4B model in bf16).
 
 Stages are switched on in section 1 of the notebook:
 
@@ -74,5 +74,9 @@ All are ungated and loaded from Hugging Face:
 - [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 - [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
 - [HuggingFaceTB/SmolLM2-1.7B-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct)
+- [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
 
-The frozen protocol pins each model to a Hugging Face commit.
+Qwen3-4B was added after the validation pilot and before the freeze. On the pilot records the three smaller models
+were at or below chance for bundle branch block, so a stronger small model was needed to test whether a model that
+uses the measurements is robust to a change of extractor. The frozen protocol pins each model to a Hugging Face
+commit. Calibration and test runs use one GPU type (L4, bf16) for every model.
