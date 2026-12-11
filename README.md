@@ -36,7 +36,7 @@ see whether its prediction changes.
 ## Running
 
 Everything is in one notebook, [`ECG_RobustSLM_experiments.ipynb`](ECG_RobustSLM_experiments.ipynb). It runs locally
-or on Google Colab or Kaggle; GPU stages need a T4 or L4 (an L4 or larger for the 4B model in bf16).
+or on Google Colab or Kaggle; GPU stages need a T4 or L4 (an L4 or larger for the 4B model).
 
 Stages are switched on in section 1 of the notebook:
 
@@ -79,4 +79,5 @@ All are ungated and loaded from Hugging Face:
 Qwen3-4B was added after the validation pilot and before the freeze. On the pilot records the three smaller models
 were at or below chance for bundle branch block, so a stronger small model was needed to test whether a model that
 uses the measurements is robust to a change of extractor. The frozen protocol pins each model to a Hugging Face
-commit. Calibration and test runs use one GPU type (L4, bf16) for every model.
+commit. Calibration and test runs use one GPU type (L4) for every model, with fp16 weights and an fp32 output
+projection; a batch with a non-finite logit is re-run in fp32.
