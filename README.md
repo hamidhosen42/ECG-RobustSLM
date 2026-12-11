@@ -53,6 +53,11 @@ Splits follow the official PTB-XL stratified folds: folds 1–8 for training, fo
 testing. Folds are assigned per patient. The test fold is not evaluated until the protocol is frozen, and LLM scores
 are cached per record, so an interrupted run resumes where it stopped.
 
+All results are written to `outputs/`: per-record scores in `scores/`, result tables as CSV in `tables/`, figures as
+PDF and PNG in `figures/`, and run logs in `logs/`. After the test run, the last section of the notebook also writes
+every number and table used in the paper as LaTeX (`outputs/manuscript/`), formatted from the CSV tables and nothing
+else.
+
 ## Data
 
 The notebook downloads the data from PhysioNet and verifies every file against its published SHA-256 hash:
