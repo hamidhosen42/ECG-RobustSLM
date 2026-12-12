@@ -1,0 +1,4 @@
+split,records,patients,age_median,female_%,CBBB_pos,CBBB_prev_%,CBBB_uncertain,LVH_pos,LVH_prev_%,LVH_uncertain,1AVB_pos,1AVB_prev_%,1AVB_uncertain
+train,17414,15022,61.0,47.8,860,4.94,5,1708,9.81,821,634,3.64,10
+val,2183,1942,62.0,48.1,109,4.99,1,210,9.62,113,80,3.66,3
+test,2198,1904,63.0,48.5,108,4.91,0,214,9.74,113,79,3.59,1

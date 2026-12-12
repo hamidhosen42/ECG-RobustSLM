@@ -1,0 +1,6 @@
+a,b,pearson_r
+ecgdeli R_Amp_V1,12sl S_Amp_V1,0.5990091236
+ecgdeli R_Amp_V1,12sl R_Amp_V1,0.1514036532
+ecgdeli S_Amp_V1,12sl S_Amp_V1,0.03337624509
+unig S_Amp_V1,12sl S_Amp_V1,0.9367230226
+unig R_Amp_V1,12sl R_Amp_V1,0.9496246729

@@ -1,0 +1,9 @@
+feature,unig_source,12sl_source,ecgdeli_source,unit,factor_unig,factor_12sl
+RR_Mean_Global,GM_Average_RR_Sinus,AvgRRInterval,RRi_max,ms,1.0,1.0
+PR_Int_Global,Int_PR_Interval,PR_Interval,PRi_max,ms,1.0,1.0
+P_Dur_Global,OnOff_P_Duration,$ P_Off_Global-P_On_Global,PWd_max,ms,1.0,1.0
+QRS_Dur_Global,OnOff_QRS_Duration,QRS_Duration,QRSd_max,ms,1.0,1.0
+QT_Int_Global,Int_QT_Interval,QT_Interval,QTi_max,ms,1.0,1.0
+R_Amp_X,ILM_R_Amp_X,R_PeakAmpl_X,RPa_X,mV,0.001,0.001
+S_Amp_X,ILM_S_Amp_X,S_PeakAmpl_X,SPa_X,mV,0.001,-0.001
+T_Amp_X,$ T+_Amp_X if T_Morph_X>0 else T-_Amp_X,T_PeakAmpl_X,TWa_X,mV,0.001,0.001

@@ -1,0 +1,9 @@
+model,shots,device,dtype,prompts,seconds,mean_prompt_tokens,peak_mem_gib,prompts_per_s,ms_per_prompt
+HuggingFaceTB/SmolLM2-1.7B-Instruct,0,cuda,float16,47907,1575.418,348.811,4.981,30.409,32.885
+HuggingFaceTB/SmolLM2-1.7B-Instruct,4,cuda,float16,47907,1708.002,1579.923,8.521,28.049,35.652
+Qwen/Qwen2.5-0.5B-Instruct,0,cuda,float16,47907,485.084,328.312,2.218,98.76,10.126
+Qwen/Qwen2.5-0.5B-Instruct,4,cuda,float16,47907,500.98,1478.424,1.92,95.626,10.457
+Qwen/Qwen2.5-1.5B-Instruct,0,cuda,float16,47907,1269.492,328.312,5.117,37.737,26.499
+Qwen/Qwen2.5-1.5B-Instruct,4,cuda,float16,47907,1227.173,1478.424,4.75,39.039,25.616
+Qwen/Qwen3-4B-Instruct-2507,0,cuda,float16,47907,3503.296,328.312,10.619,13.675,73.127
+Qwen/Qwen3-4B-Instruct-2507,4,cuda,float16,47907,3853.136,1478.424,13.008,12.433,80.429

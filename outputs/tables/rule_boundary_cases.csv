@@ -1,0 +1,5 @@
+extractor,n,qrs_equal_120,sokolow_equal_cut,cornell_equal_cut,sokolow_within_1e_6,cornell_within_1e_6,lvh_score_differs_from_inequality,cbbb_score_differs_from_inequality
+12sl,2198,20,0,0,0,0,0,0
+unig,2198,10,0,1,0,1,0,0
+ecgdeli,2198,5,0,1,0,1,0,0
+ecgdeli_qm,2198,4,0,0,0,0,0,0

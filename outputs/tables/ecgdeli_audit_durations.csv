@@ -1,0 +1,5 @@
+item,median_global_12sl,median_global_unig,median_global_ecgdeli,ecgdeli_leads,ecgdeli_median_lead_median,ecgdeli_median_lead_max,pct_global_ge_lead_max,pct_global_eq_lead_max,median_global_minus_lead_max,r_global_lead_max
+P-wave duration,114,112,198,0,,,,,,
+PR interval,162,160,272,12,227.5,267,70.65381968,4.239504474,6,0.8413068015
+QRS duration,94,96,160,12,120,151,86.05184675,3.253039688,10,0.7991831918
+QT interval,394,396,504,12,410,510,50.26841019,3.032805689,0,0.9254172372

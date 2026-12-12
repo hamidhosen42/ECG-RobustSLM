@@ -1,0 +1,94 @@
+\begin{longtable}{llrrrrrr}
+\caption{All endpoints for CBBB on the test fold. Bal. acc., balanced accuracy; Sens., sensitivity; Spec., specificity.} \label{tab:metricsCBBB} \\
+\toprule
+Method & Extractor & AUROC & AUPRC & Bal. acc. & Macro-F1 & Sens. & Spec. \\
+\midrule
+\endfirsthead
+\caption[]{All endpoints for CBBB on the test fold. Bal. acc., balanced accuracy; Sens., sensitivity; Spec., specificity.} \\
+\toprule
+Method & Extractor & AUROC & AUPRC & Bal. acc. & Macro-F1 & Sens. & Spec. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Clinical rule & 12SL & 0.981 & 0.567 & 0.959 & 0.827 & 0.963 & 0.955 \\
+Clinical rule & Uni-G & 0.975 & 0.603 & 0.935 & 0.812 & 0.917 & 0.953 \\
+Clinical rule & ECGDeli & 0.917 & 0.420 & 0.502 & 0.050 & 1.000 & 0.003 \\
+Clinical rule & ECGDeli-h & 0.918 & 0.420 & 0.831 & 0.749 & 0.713 & 0.950 \\
+Logistic regression & 12SL & 0.985 & 0.607 & 0.967 & 0.825 & 0.981 & 0.952 \\
+Logistic regression & Uni-G & 0.982 & 0.610 & 0.951 & 0.790 & 0.963 & 0.939 \\
+Logistic regression & ECGDeli & 0.935 & 0.460 & 0.522 & 0.091 & 1.000 & 0.044 \\
+Logistic regression & ECGDeli-h & 0.921 & 0.416 & 0.842 & 0.712 & 0.759 & 0.924 \\
+Gradient boosting & 12SL & 0.976 & 0.842 & 0.960 & 0.887 & 0.944 & 0.977 \\
+Gradient boosting & Uni-G & 0.972 & 0.792 & 0.947 & 0.856 & 0.926 & 0.968 \\
+Gradient boosting & ECGDeli & 0.576 & 0.246 & 0.500 & 0.056 & 0.991 & 0.010 \\
+Gradient boosting & ECGDeli-h & 0.855 & 0.501 & 0.799 & 0.747 & 0.639 & 0.959 \\
+Qwen2.5-0.5B, 0-shot, canonical & 12SL & 0.300 & 0.032 & 0.500 & 0.487 & 0.000 & 1.000 \\
+Qwen2.5-0.5B, 0-shot, canonical & Uni-G & 0.322 & 0.033 & 0.500 & 0.487 & 0.000 & 1.000 \\
+Qwen2.5-0.5B, 0-shot, canonical & ECGDeli & 0.571 & 0.065 & 0.500 & 0.487 & 0.000 & 1.000 \\
+Qwen2.5-0.5B, 0-shot, canonical & ECGDeli-h & 0.230 & 0.030 & 0.500 & 0.487 & 0.000 & 1.000 \\
+Qwen2.5-0.5B, 0-shot, order-avg. & 12SL & 0.342 & 0.035 & 0.491 & 0.047 & 0.981 & 0.001 \\
+Qwen2.5-0.5B, 0-shot, order-avg. & Uni-G & 0.373 & 0.036 & 0.482 & 0.047 & 0.963 & 0.001 \\
+Qwen2.5-0.5B, 0-shot, order-avg. & ECGDeli & 0.492 & 0.059 & 0.489 & 0.052 & 0.972 & 0.006 \\
+Qwen2.5-0.5B, 0-shot, order-avg. & ECGDeli-h & 0.305 & 0.032 & 0.483 & 0.049 & 0.963 & 0.004 \\
+Qwen2.5-0.5B, 4-shot, canonical & 12SL & 0.249 & 0.030 & 0.501 & 0.050 & 1.000 & 0.003 \\
+Qwen2.5-0.5B, 4-shot, canonical & Uni-G & 0.261 & 0.031 & 0.492 & 0.048 & 0.981 & 0.002 \\
+Qwen2.5-0.5B, 4-shot, canonical & ECGDeli & 0.319 & 0.033 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-0.5B, 4-shot, canonical & ECGDeli-h & 0.296 & 0.032 & 0.500 & 0.048 & 1.000 & 0.001 \\
+Qwen2.5-0.5B, 4-shot, order-avg. & 12SL & 0.234 & 0.030 & 0.496 & 0.047 & 0.991 & 0.000 \\
+Qwen2.5-0.5B, 4-shot, order-avg. & Uni-G & 0.250 & 0.030 & 0.496 & 0.048 & 0.991 & 0.001 \\
+Qwen2.5-0.5B, 4-shot, order-avg. & ECGDeli & 0.315 & 0.033 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-0.5B, 4-shot, order-avg. & ECGDeli-h & 0.291 & 0.032 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-1.5B, 0-shot, canonical & 12SL & 0.577 & 0.091 & 0.577 & 0.478 & 0.426 & 0.728 \\
+Qwen2.5-1.5B, 0-shot, canonical & Uni-G & 0.632 & 0.090 & 0.607 & 0.464 & 0.546 & 0.668 \\
+Qwen2.5-1.5B, 0-shot, canonical & ECGDeli & 0.706 & 0.143 & 0.665 & 0.497 & 0.620 & 0.711 \\
+Qwen2.5-1.5B, 0-shot, canonical & ECGDeli-h & 0.565 & 0.078 & 0.563 & 0.447 & 0.472 & 0.654 \\
+Qwen2.5-1.5B, 0-shot, order-avg. & 12SL & 0.517 & 0.079 & 0.489 & 0.223 & 0.759 & 0.219 \\
+Qwen2.5-1.5B, 0-shot, order-avg. & Uni-G & 0.456 & 0.048 & 0.463 & 0.234 & 0.685 & 0.242 \\
+Qwen2.5-1.5B, 0-shot, order-avg. & ECGDeli & 0.589 & 0.097 & 0.518 & 0.241 & 0.796 & 0.241 \\
+Qwen2.5-1.5B, 0-shot, order-avg. & ECGDeli-h & 0.506 & 0.058 & 0.474 & 0.220 & 0.731 & 0.217 \\
+Qwen2.5-1.5B, 4-shot, canonical & 12SL & 0.403 & 0.044 & 0.501 & 0.116 & 0.926 & 0.075 \\
+Qwen2.5-1.5B, 4-shot, canonical & Uni-G & 0.389 & 0.041 & 0.503 & 0.089 & 0.963 & 0.044 \\
+Qwen2.5-1.5B, 4-shot, canonical & ECGDeli & 0.579 & 0.067 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-1.5B, 4-shot, canonical & ECGDeli-h & 0.755 & 0.168 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-1.5B, 4-shot, order-avg. & 12SL & 0.462 & 0.050 & 0.505 & 0.083 & 0.972 & 0.037 \\
+Qwen2.5-1.5B, 4-shot, order-avg. & Uni-G & 0.467 & 0.050 & 0.511 & 0.070 & 1.000 & 0.022 \\
+Qwen2.5-1.5B, 4-shot, order-avg. & ECGDeli & 0.590 & 0.077 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen2.5-1.5B, 4-shot, order-avg. & ECGDeli-h & 0.715 & 0.142 & 0.502 & 0.050 & 1.000 & 0.003 \\
+SmolLM2-1.7B, 0-shot, canonical & 12SL & 0.296 & 0.034 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 0-shot, canonical & Uni-G & 0.273 & 0.031 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 0-shot, canonical & ECGDeli & 0.407 & 0.042 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 0-shot, canonical & ECGDeli-h & 0.182 & 0.028 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 0-shot, order-avg. & 12SL & 0.306 & 0.041 & 0.545 & 0.533 & 0.167 & 0.923 \\
+SmolLM2-1.7B, 0-shot, order-avg. & Uni-G & 0.233 & 0.030 & 0.499 & 0.487 & 0.000 & 0.999 \\
+SmolLM2-1.7B, 0-shot, order-avg. & ECGDeli & 0.266 & 0.033 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 0-shot, order-avg. & ECGDeli-h & 0.174 & 0.028 & 0.500 & 0.487 & 0.000 & 1.000 \\
+SmolLM2-1.7B, 4-shot, canonical & 12SL & 0.424 & 0.041 & 0.470 & 0.423 & 0.287 & 0.654 \\
+SmolLM2-1.7B, 4-shot, canonical & Uni-G & 0.383 & 0.037 & 0.425 & 0.338 & 0.398 & 0.451 \\
+SmolLM2-1.7B, 4-shot, canonical & ECGDeli & 0.258 & 0.030 & 0.319 & 0.264 & 0.306 & 0.332 \\
+SmolLM2-1.7B, 4-shot, canonical & ECGDeli-h & 0.611 & 0.065 & 0.563 & 0.457 & 0.444 & 0.681 \\
+SmolLM2-1.7B, 4-shot, order-avg. & 12SL & 0.389 & 0.037 & 0.500 & 0.047 & 1.000 & 0.000 \\
+SmolLM2-1.7B, 4-shot, order-avg. & Uni-G & 0.354 & 0.035 & 0.492 & 0.049 & 0.981 & 0.003 \\
+SmolLM2-1.7B, 4-shot, order-avg. & ECGDeli & 0.266 & 0.031 & 0.500 & 0.047 & 1.000 & 0.000 \\
+SmolLM2-1.7B, 4-shot, order-avg. & ECGDeli-h & 0.632 & 0.070 & 0.500 & 0.047 & 1.000 & 0.000 \\
+Qwen3-4B, 0-shot, canonical & 12SL & 0.811 & 0.170 & 0.758 & 0.549 & 0.750 & 0.765 \\
+Qwen3-4B, 0-shot, canonical & Uni-G & 0.806 & 0.199 & 0.739 & 0.575 & 0.657 & 0.821 \\
+Qwen3-4B, 0-shot, canonical & ECGDeli & 0.574 & 0.076 & 0.571 & 0.411 & 0.583 & 0.558 \\
+Qwen3-4B, 0-shot, canonical & ECGDeli-h & 0.815 & 0.265 & 0.733 & 0.555 & 0.676 & 0.790 \\
+Qwen3-4B, 0-shot, order-avg. & 12SL & 0.800 & 0.173 & 0.737 & 0.551 & 0.694 & 0.780 \\
+Qwen3-4B, 0-shot, order-avg. & Uni-G & 0.801 & 0.194 & 0.733 & 0.588 & 0.620 & 0.845 \\
+Qwen3-4B, 0-shot, order-avg. & ECGDeli & 0.646 & 0.108 & 0.607 & 0.414 & 0.667 & 0.547 \\
+Qwen3-4B, 0-shot, order-avg. & ECGDeli-h & 0.820 & 0.270 & 0.763 & 0.572 & 0.722 & 0.803 \\
+Qwen3-4B, 4-shot, canonical & 12SL & 0.657 & 0.126 & 0.613 & 0.421 & 0.667 & 0.560 \\
+Qwen3-4B, 4-shot, canonical & Uni-G & 0.663 & 0.132 & 0.634 & 0.451 & 0.648 & 0.620 \\
+Qwen3-4B, 4-shot, canonical & ECGDeli & 0.500 & 0.053 & 0.456 & 0.351 & 0.444 & 0.468 \\
+Qwen3-4B, 4-shot, canonical & ECGDeli-h & 0.770 & 0.245 & 0.693 & 0.535 & 0.611 & 0.776 \\
+Qwen3-4B, 4-shot, order-avg. & 12SL & 0.680 & 0.117 & 0.612 & 0.505 & 0.454 & 0.770 \\
+Qwen3-4B, 4-shot, order-avg. & Uni-G & 0.685 & 0.116 & 0.627 & 0.511 & 0.481 & 0.772 \\
+Qwen3-4B, 4-shot, order-avg. & ECGDeli & 0.536 & 0.069 & 0.559 & 0.495 & 0.324 & 0.794 \\
+Qwen3-4B, 4-shot, order-avg. & ECGDeli-h & 0.770 & 0.187 & 0.646 & 0.615 & 0.352 & 0.939 \\
+\end{longtable}

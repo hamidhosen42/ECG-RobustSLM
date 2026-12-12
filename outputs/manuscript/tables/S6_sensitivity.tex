@@ -1,0 +1,44 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Task & Method & n (pos.) & AUROC 12SL & Flip to Uni-G, \% & Flip to ECGDeli, \% & Flip to ECGDeli-h, \% \\
+\midrule
+CBBB & Clinical rule & 2,198 (108) & 0.981 & 2.7 & 90.6 & 6.1 \\
+CBBB & Logistic regression & 2,198 (108) & 0.985 & 2.7 & 86.4 & 7.4 \\
+CBBB & Gradient boosting & 2,198 (108) & 0.976 & 2.2 & 92.2 & 5.6 \\
+CBBB & Qwen2.5-0.5B, 0-shot, canonical & 2,198 (108) & 0.300 & 0.0 & 0.0 & 0.0 \\
+CBBB & Qwen2.5-0.5B, 0-shot, order-avg. & 2,198 (108) & 0.342 & 0.4 & 0.7 & 0.5 \\
+CBBB & Qwen2.5-0.5B, 4-shot, canonical & 2,198 (108) & 0.249 & 0.5 & 0.3 & 0.4 \\
+CBBB & Qwen2.5-0.5B, 4-shot, order-avg. & 2,198 (108) & 0.234 & 0.3 & 0.1 & 0.1 \\
+CBBB & Qwen2.5-1.5B, 0-shot, canonical & 2,198 (108) & 0.577 & 17.6 & 25.6 & 27.4 \\
+CBBB & Qwen2.5-1.5B, 0-shot, order-avg. & 2,198 (108) & 0.517 & 11.2 & 19.6 & 19.4 \\
+CBBB & Qwen2.5-1.5B, 4-shot, canonical & 2,198 (108) & 0.403 & 4.3 & 7.5 & 7.6 \\
+CBBB & Qwen2.5-1.5B, 4-shot, order-avg. & 2,198 (108) & 0.462 & 2.6 & 3.6 & 4.0 \\
+CBBB & SmolLM2-1.7B, 0-shot, canonical & 2,198 (108) & 0.296 & 0.0 & 0.0 & 0.0 \\
+CBBB & SmolLM2-1.7B, 0-shot, order-avg. & 2,198 (108) & 0.306 & 8.1 & 8.1 & 8.1 \\
+CBBB & SmolLM2-1.7B, 4-shot, canonical & 2,198 (108) & 0.424 & 25.2 & 40.8 & 27.9 \\
+CBBB & SmolLM2-1.7B, 4-shot, order-avg. & 2,198 (108) & 0.389 & 0.5 & 0.0 & 0.0 \\
+CBBB & Qwen3-4B, 0-shot, canonical & 2,198 (108) & 0.811 & 17.3 & 38.3 & 27.7 \\
+CBBB & Qwen3-4B, 0-shot, order-avg. & 2,198 (108) & 0.800 & 15.3 & 34.7 & 23.9 \\
+CBBB & Qwen3-4B, 4-shot, canonical & 2,198 (108) & 0.657 & 9.4 & 22.2 & 28.3 \\
+CBBB & Qwen3-4B, 4-shot, order-avg. & 2,198 (108) & 0.680 & 5.2 & 15.7 & 18.9 \\
+LVH & Clinical rule & 2,085 (101) & 0.893 & 1.6 & 13.8 & 20.0 \\
+LVH & Logistic regression & 2,085 (101) & 0.960 & 3.1 & 13.9 & 10.3 \\
+LVH & Gradient boosting & 2,085 (101) & 0.972 & 3.5 & 10.4 & 9.1 \\
+LVH & Qwen2.5-0.5B, 0-shot, canonical & 2,085 (101) & 0.319 & 0.7 & 1.1 & 1.2 \\
+LVH & Qwen2.5-0.5B, 0-shot, order-avg. & 2,085 (101) & 0.454 & 14.3 & 30.9 & 19.8 \\
+LVH & Qwen2.5-0.5B, 4-shot, canonical & 2,085 (101) & 0.345 & 0.0 & 0.0 & 0.0 \\
+LVH & Qwen2.5-0.5B, 4-shot, order-avg. & 2,085 (101) & 0.323 & 0.0 & 0.0 & 0.0 \\
+LVH & Qwen2.5-1.5B, 0-shot, canonical & 2,085 (101) & 0.613 & 7.3 & 23.4 & 25.5 \\
+LVH & Qwen2.5-1.5B, 0-shot, order-avg. & 2,085 (101) & 0.514 & 11.6 & 22.2 & 20.0 \\
+LVH & Qwen2.5-1.5B, 4-shot, canonical & 2,085 (101) & 0.841 & 10.5 & 27.5 & 40.0 \\
+LVH & Qwen2.5-1.5B, 4-shot, order-avg. & 2,085 (101) & 0.849 & 6.7 & 11.5 & 15.9 \\
+LVH & SmolLM2-1.7B, 0-shot, canonical & 2,085 (101) & 0.383 & 8.7 & 11.9 & 12.9 \\
+LVH & SmolLM2-1.7B, 0-shot, order-avg. & 2,085 (101) & 0.391 & 9.0 & 14.9 & 12.3 \\
+LVH & SmolLM2-1.7B, 4-shot, canonical & 2,085 (101) & 0.400 & 16.1 & 7.2 & 7.1 \\
+LVH & SmolLM2-1.7B, 4-shot, order-avg. & 2,085 (101) & 0.296 & 2.6 & 0.7 & 1.2 \\
+LVH & Qwen3-4B, 0-shot, canonical & 2,085 (101) & 0.717 & 11.0 & 18.2 & 25.9 \\
+LVH & Qwen3-4B, 0-shot, order-avg. & 2,085 (101) & 0.712 & 10.2 & 18.0 & 25.3 \\
+LVH & Qwen3-4B, 4-shot, canonical & 2,085 (101) & 0.889 & 7.7 & 11.0 & 16.1 \\
+LVH & Qwen3-4B, 4-shot, order-avg. & 2,085 (101) & 0.901 & 5.3 & 18.4 & 19.5 \\
+\bottomrule
+\end{tabular}

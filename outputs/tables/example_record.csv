@@ -1,0 +1,19 @@
+item,12SL,Uni-G,ECGDeli,ECGDeli (harmonised)
+Age,62 years,62 years,62 years,62 years
+Sex,male,male,male,male
+Heart rate,80 bpm,80 bpm,80 bpm,81 bpm
+P-wave duration,104 ms,108 ms,212 ms,120 ms
+PR interval,142 ms,144 ms,268 ms,161 ms
+QRS duration,136 ms,134 ms,198 ms,141 ms
+QT interval,408 ms,396 ms,456 ms,375 ms
+QTc (Bazett),472 ms,458 ms,528 ms,434 ms
+R-wave amplitude in V1,0.84 mV,0.86 mV,0.87 mV,0.73 mV
+S-wave depth in V1,0.00 mV,0.00 mV,0.04 mV,1.47 mV
+R-wave amplitude in V5,0.91 mV,0.90 mV,-0.74 mV,0.36 mV
+R-wave amplitude in V6,0.58 mV,0.58 mV,0.51 mV,0.57 mV
+R-wave amplitude in aVL,0.35 mV,0.35 mV,0.35 mV,0.39 mV
+S-wave depth in V3,0.00 mV,0.00 mV,0.12 mV,1.00 mV
+Sokolow-Lyon voltage,0.91 mV,0.90 mV,0.55 mV,2.05 mV
+Cornell voltage,0.35 mV,0.35 mV,0.47 mV,1.39 mV
+T-wave amplitude in V5,-0.18 mV,-0.16 mV,-0.11 mV,-0.13 mV
+T-wave amplitude in V6,-0.09 mV,-0.08 mV,-0.08 mV,-0.09 mV

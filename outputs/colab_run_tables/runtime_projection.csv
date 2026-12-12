@@ -1,0 +1,10 @@
+,model,shots,device,prompts_per_s,calib_hours,test_hours
+0,SmolLM2-1.7B-Instruct,0.0,cuda,30.266,0.077,0.363
+1,SmolLM2-1.7B-Instruct,4.0,cuda,27.998,0.083,0.393
+2,Qwen2.5-0.5B-Instruct,0.0,cuda,98.161,0.024,0.112
+3,Qwen2.5-0.5B-Instruct,4.0,cuda,95.625,0.024,0.115
+4,Qwen2.5-1.5B-Instruct,0.0,cuda,37.51,0.062,0.293
+5,Qwen2.5-1.5B-Instruct,4.0,cuda,38.928,0.06,0.282
+6,Qwen3-4B-Instruct-2507,0.0,cuda,13.498,0.172,0.814
+7,Qwen3-4B-Instruct-2507,4.0,cuda,12.403,0.187,0.886
+total,,,,,0.687,3.258

@@ -1,0 +1,13 @@
+pair,criterion,n,positive_% (first),positive_% (second),discordant_%
+unig vs 12sl,QRS >= 120 ms,21795,9.79,10.63,2.69
+unig vs 12sl,PR > 200 ms,19785,9.61,7.87,4.25
+unig vs 12sl,Sokolow-Lyon >= 3.5 mV,21781,7.21,7.38,0.54
+ecgdeli vs 12sl,QRS >= 120 ms,21795,9.79,99.67,89.92
+ecgdeli vs 12sl,PR > 200 ms,19785,9.61,99.88,90.27
+ecgdeli vs 12sl,Sokolow-Lyon >= 3.5 mV,21794,7.22,0.72,6.6
+ecgdeli_qm vs 12sl,QRS >= 120 ms,21795,9.79,9.89,6.96
+ecgdeli_qm vs 12sl,PR > 200 ms,19785,9.61,6.47,9.29
+ecgdeli_qm vs 12sl,Sokolow-Lyon >= 3.5 mV,21794,7.22,4.59,6.95
+ecgdeli vs unig,QRS >= 120 ms,21795,10.63,99.67,89.06
+ecgdeli vs unig,PR > 200 ms,21795,10.42,99.89,89.47
+ecgdeli vs unig,Sokolow-Lyon >= 3.5 mV,21781,7.38,0.72,6.76
