@@ -7,6 +7,8 @@
 \usepackage{url,hyperref,lineno,microtype,subcaption}
 \usepackage[onehalfspacing]{setspace}
 \usepackage{booktabs,multirow,siunitx,amsmath,xcolor,adjustbox}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
 \sisetup{detect-all}
 \linenumbers
 
@@ -17,9 +19,11 @@
 \newcommand{\figin}[1]{\IfFileExists{figures/#1}{\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/#1}}{\pending{\detokenize{figures/#1} from the test run}}}
 
 \def\keyFont{\fontsize{8}{11}\helveticabold }
-\def\firstAuthorLast{Hosen}
-\def\Authors{Md. Hamid Hosen\,$^{1,*}$}
-\def\Address{$^{1}$Department of Computer Science and Engineering, East Delta University, Chattogram, Bangladesh}
+\def\firstAuthorLast{Hosen {et~al.}}
+\def\Authors{Md. Hamid Hosen\,$^{1,*}$, Md. Shihabuzzaman\,$^{2}$ and Md Saiyem Raiyan\,$^{3}$}
+\def\Address{$^{1}$Department of Computer Science and Engineering, East Delta University, Chattogram, Bangladesh \\
+$^{2}$Department of Software Engineering, Shahjalal University of Science and Technology, Sylhet, Bangladesh \\
+$^{3}$Department of Computer Science and Engineering, North South University, Dhaka, Bangladesh}
 \def\corrAuthor{Md. Hamid Hosen}
 \def\corrEmail{mdhamidhosen4@gmail.com}
 
@@ -75,9 +79,9 @@ flip rates should be reported with discrimination, and thresholds checked with t
  algorithms, robustness, prompt sensitivity, flip rate}
 
 % Counted from Introduction to Conclusion, with every macro-inserted number counted as one word
-% (10993 words on 2026-12-12 after the integrity audit, in-text citations and inline formulas included); Frontiers excludes
+% (11000 words on 2026-12-12 after adding Algorithm 1, in-text citations and inline formulas included; algorithm, figures and tables excluded); Frontiers excludes
 % the abstract, headings, captions, tables, funding, acknowledgments and references. Recount if the text changes.
- \keyFont{ \section{Word count:} about 11{,}000 words (main text); 7 figures and 7 tables}
+ \keyFont{ \section{Word count:} about 11{,}000 words (main text); 7 figures, 7 tables and 1 algorithm}
 
  \keyFont{ \section{Language style:} British English}
 \end{abstract}
@@ -177,7 +181,7 @@ The contributions of this study are the following:
 
 Figure~\ref{fig:design} summarises the design: the same recording is measured by three extractors, each version is
 written into the same prompt and scored by a frozen model, and the decision under one fixed threshold is compared
-between the reference extractor and each of the others.
+between the reference extractor and each of the others. Algorithm~\ref{alg:workflow} lists the steps in order.
 
 \begin{figure}[t]
 \centering
@@ -190,6 +194,7 @@ asterisks mark exploratory analyses added after the test run. The line below the
 (B) Contributions.}
 \label{fig:design}
 \end{figure}
+
 
 \subsection{Problem statement}\label{sec:problem}
 
@@ -217,6 +222,60 @@ $P\bigl(\hat{y}_{c}^{(e_{\mathrm{ref}})} \neq \hat{y}_{c}^{(e)}\bigr)$, which th
 Equation~\ref{eq:flip} estimates on the test fold. The same notation covers the conventional classifiers, for which
 $T_c$ is the identity and $f_\theta$ a model trained on the reference measurements.
 
+\begin{algorithm}[t]
+\caption{Paired evaluation of decision changes under extractor shift. Steps 1--18 follow the frozen protocol, except
+the $p$-values from $B'$ resamples in step 18; steps 19--22 were added after the test run and are exploratory.}
+\label{alg:workflow}
+\footnotesize
+\begin{algorithmic}[1]
+\Require PTB-XL recordings $r_i$ with labels $y_{i}$ for tasks $t \in \{\text{CBBB}, \text{LVH}\}$; released PTB-XL+
+measurements $E_e(r_i)$, $e \in \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$; frozen models $\theta \in \mathcal{M}$
+(four protocol models; Phi-4-mini added post hoc); shots $k \in \{0, 4\}$; orders $o \in \{\text{canonical},
+\text{reversed}\}$ and the answer-letter control; $B = 2{,}000$ and $B' = \result{ctr-nbootp}$ patient-level resamples;
+seed 2026.
+\Ensure AUROC, thresholded metrics and paired flip rates with 95\% intervals; contrasts C1--C3 with Holm-adjusted
+$p$-values.
+\Statex \textbf{Phase 1: data and measurements}
+\State Download PTB-XL and PTB-XL+ and check every file against its published SHA-256 hash
+\State Keep the recordings measured by all three extractors; folds 1--8, 9 and 10 for training, validation and test,
+one patient per partition
+\State For each extractor $e$, compute the 18-item panel $x_i^{(e)} = H_e\bigl(E_e(r_i)\bigr)$ (Equation~\ref{eq:derived})
+\State Fit the quantile map of ECGDeli onto 12SL on disjoint halves of the training patients, without labels
+(ECGDeli-h, Equation~\ref{eq:qm})
+\Statex \textbf{Phase 2: baselines and thresholds, validation data}
+\State Train logistic regression and gradient boosting on the training folds with 12SL; set their thresholds by
+Youden's $J$ on fold 9
+\State Keep the clinical rules at their published cut-offs
+\State Draw two positive and two negative demonstrations per task from the training folds
+\For{each model $\theta$, task $t$, shots $k$ and presentation}
+\State Score the calibration set of $t$, measured with 12SL, in one forward pass: $d = z_A - z_B$, $p_{\mathrm{yes}} = \sigma(d)$
+(Equation~\ref{eq:score})
+\State $\tau_{\theta,c} \gets$ threshold that maximises Youden's $J$ (Equation~\ref{eq:youden})
+\EndFor
+\State Serialise and hash the configuration; the test fold is scored only if the configuration reproduces the hash
+\Statex \textbf{Phase 3: test fold, scored once}
+\For{each test recording $i$, extractor $e$ and configuration $c$}
+\State $s_{i,c}^{(e)} \gets f_{\theta}\bigl(T_c(x_i^{(e)}, D_c^{(e)})\bigr)$, and the mean of $p_{\mathrm{yes}}$ over the
+two orders
+\State $\hat{y}_{i,c}^{(e)} \gets \mathbf{1}\bigl[s_{i,c}^{(e)} \geq \tau_{\theta,c}\bigr]$ (Equation~\ref{eq:problem})
+\EndFor
+\Statex \textbf{Phase 4: evaluation}
+\For{each method and extractor $e \neq \text{12SL}$}
+\State AUROC, AUPRC, sensitivity, specificity, balanced accuracy and macro-F1
+\State Paired flip rate from 12SL to $e$ (Equation~\ref{eq:flip}); order and letter-swap flip rates
+(Equation~\ref{eq:orderflip}); 95\% intervals from $B$ resamples of patients
+\EndFor
+\State \result{ctr-n} contrasts C1--C3: intervals from $B$ resamples; Holm-adjusted $p$-values from $B'$ resamples
+(Equation~\ref{eq:pboot}; post hoc)
+\Statex \textbf{Phase 5: exploratory analyses, post hoc}
+\State Phi-4-mini with the frozen prompts and threshold rule; its \result{rep-ctr-n} contrasts as a separate family
+\State Thresholds at \result{fs-spec}\% specificity; logit-scale order average
+\State Parts of the flip rate; matched positive rate (Equation~\ref{eq:matched}); score margins; flips by reference
+label and by change of missingness
+\State Bootstrap-$t$ $p$-values; comparison of the ECGDeli definitions; audit of ties in Youden's $J$
+\end{algorithmic}
+\end{algorithm}
+
 \subsection{Data, labels and splits}
 
 PTB-XL (version 1.0.3) contains 21{,}799 ten-second 12-lead ECGs from 18{,}869 patients \citep{ptbxl_physionet}. Its
@@ -232,7 +291,7 @@ waveforms ourselves. Both datasets are public and pseudonymised and were release
 ethics committee \citep{Wagner_2020,ptbxlplus_physionet}; no new data were collected for this study (see Ethics Statement). All files were downloaded from PhysioNet \citep{pollard2026physionet} and checked against the SHA-256 hashes
 published with each release. Our cohort is the 21{,}795 recordings measured by all three extractors (Uni-G lacks four).
 
-We used the official stratified folds of PTB-XL, which assign every patient to one fold: folds 1--8 for training,
+We used the official stratified folds of PTB-XL, which assign each patient to one fold: folds 1--8 for training,
 fold 9 for validation and fold 10 for testing. The split was checked to contain no patient in more than one partition.
 Two binary tasks were defined from the SCP statements: complete bundle branch block (CBBB; complete left or right
 bundle branch block, CLBBB or CRBBB) and left ventricular hypertrophy (LVH). We chose these two conditions because
@@ -622,7 +681,7 @@ on Colab, its AUROCs differed by up to \result{altenv|hgb|max-dauroc}, and its f
 \result{altenv|CBBB|HGB@12sl|12sl->unig|flip-pt}\% for CBBB and \result{altenv|LVH|HGB@12sl|12sl->unig|flip-pt}\% for LVH,
 against \result{CBBB|HGB@12sl|12sl->unig|flip-pt}\% and \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% here. No contrast
 involves this baseline, and no conclusion depends on the version. Exact package versions are recorded with the outputs. The analysis
-code was written with the assistance of a generative AI tool and checked by the author.
+code was written with the assistance of a generative AI tool and checked by the authors.
 
 %======================================================================================================================
 \section{Results}
@@ -1212,27 +1271,26 @@ in use.
 
 %======================================================================================================================
 \section*{Conflict of Interest Statement}
-The author declares that the research was conducted in the absence of any commercial or financial relationships that
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that
 could be construed as a potential conflict of interest.
 
 \section*{Author Contributions}
-\pending{CRediT roles, entered in the submission system; e.g. MHH: conceptualization, methodology, software,
-formal analysis, writing -- original draft, writing -- review and editing.}
+\pending{CRediT roles of MHH, MS and MSR, to be agreed by the three authors and entered in the submission system.}
 
 \section*{Funding}
-The author declares that no financial support was received for the research or the publication of this article.
+The authors declare that no financial support was received for the research or the publication of this article.
 
 \section*{Generative AI Statement}
-The author declares that generative AI was used in the creation of this manuscript. Claude (Anthropic; Claude Opus 5.5
+The authors declare that generative AI was used in the creation of this manuscript. Claude (Anthropic; Claude Opus 5.5
 and Claude Fable 5.2, used through the Claude Code application) assisted in writing and testing the analysis notebook,
 in searching the literature and checking the reference list, in drawing the figures, and in drafting and editing the
 text. ChatGPT (OpenAI) was used for a critical pre-submission review of the manuscript. The language models evaluated
 in this study (Qwen2.5, SmolLM2, Qwen3 and Phi-4-mini) are the subject of the experiments and were not used to prepare
 the manuscript. Every reported number is written by the analysis notebook from the cached model scores and was checked
 by automated consistency tests and by an independent recomputation from the score files; the references were checked
-against publisher, proceedings or preprint records. \pending{To be completed by the author: the ChatGPT model version,
-confirmation of the Claude versions, and a statement of what the author and co-author checked themselves.} The author
-takes full responsibility for the content.
+against publisher, proceedings or preprint records. \pending{To be completed by the authors: the ChatGPT model version,
+confirmation of the Claude versions, and a statement of what each author checked.} The authors take full
+responsibility for the content.
 
 \section*{Data Availability Statement}
 The datasets analysed in this study are publicly available from PhysioNet: PTB-XL version 1.0.3
