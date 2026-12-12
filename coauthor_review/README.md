@@ -14,6 +14,8 @@ Start with `COAUTHOR_TASKS.md`. It says what to read, what to check and what to 
 | `REFERENCE_AUDIT.csv`, `reference_audit_notes.md` | every reference checked against its official record, and whether it supports our sentence |
 | `PROTOCOL_DEVIATIONS.md` | what was fixed before the test run and what was added afterwards |
 | `REVIEWER_RESOLUTION_MATRIX.md` | how each of the 136 points of the earlier pre-submission review was handled |
+| `NUMERICAL_COMPARISON_ORIGINAL_VS_UPDATED.md` | every number that changed between the run committed before the final analysis pass and the updated run (rounding only) |
+| `figures_png/` | the figures of the paper at 300 dpi |
 | `CHANGELOG.md` | changes of the final revision |
 | `REPRODUCIBILITY.md` | how to regenerate every result on a CPU and run the independent checks |
 | `verification/` | the two verification notebooks and their outputs |
