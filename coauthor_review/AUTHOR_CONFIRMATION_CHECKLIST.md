@@ -9,7 +9,7 @@ Nothing below was filled in on the authors' behalf. Red `[PENDING: ...]` marks i
 | 3 | Conflict of interest of the co-author | open (first author: none declared) | co-author | `main.tex`, Conflict of Interest Statement |
 | 4 | Funding | done: no funding (first author, 2026-12-12); co-author to confirm | co-author | `main.tex`, Funding |
 | 5 | Acknowledgments | done: none (first author, 2026-12-12) | - | section removed |
-| 6 | Generative AI statement | open: text describes the actual use; the author must add the ChatGPT version, confirm the Claude versions, and state what the authors themselves checked. Frontiers also asks this in the submission form | both | `main.tex`, Generative AI Statement |
+| 6 | Generative AI statement | open: text describes the actual use; the author must add the version of each AI tool used and state what the authors themselves checked. Frontiers also asks this in the submission form | both | `main.tex`, Generative AI Statement |
 | 7 | Ethics statement, last sentence (no further approval needed for secondary analysis of public, pseudonymised data) | open: confirm with the institution's rules | first author | `main.tex`, Ethics Statement |
 | 8 | Research Topic 81705 and the fee waiver: the topic's dates have passed and the submission system shows the submission as delayed | open: confirm with the editorial office | first author | - |
 | 9 | Contribution-to-the-field statement (about 200 words), entered at submission | open | first author | submission form |
