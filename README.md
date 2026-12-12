@@ -1,6 +1,7 @@
 # ECG-RobustSLM
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25122667.svg)](https://doi.org/10.5281/zenodo.25122667)
+[![Code licence: MIT](https://img.shields.io/badge/code%20licence-MIT-green)](LICENSE)
 [![Data: PTB-XL 1.0.3](https://img.shields.io/badge/data-PTB--XL%201.0.3-blue)](https://physionet.org/content/ptb-xl/1.0.3/)
 [![Data: PTB-XL+ 1.0.1](https://img.shields.io/badge/data-PTB--XL%2B%201.0.1-blue)](https://physionet.org/content/ptb-xl-plus/1.0.1/)
 
@@ -229,6 +230,12 @@ the 4B model) and install [`requirements.txt`](requirements.txt). The test stage
 protocol matches the configuration.
 
 ## Data and licences
+
+**Licences.** The code (the notebook and the LaTeX sources written for this study) is released under the
+[MIT licence](LICENSE). The PhysioNet files in `data/raw/` keep their Creative Commons Attribution 4.0 licence, and
+`outputs/` (protocol, scores, tables, figures) is released under the same licence, as in the Zenodo archive. The text
+and figures in `manuscript/` are copyright of the authors and not licensed for reuse before publication. Details are
+in [`LICENSE`](LICENSE).
 
 This repository redistributes, unchanged, the files of two PhysioNet datasets that the analysis reads. Both are
 released under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/).

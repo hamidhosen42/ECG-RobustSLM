@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Md. Hamid Hosen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope of this licence
+
+The MIT licence above covers the code of this repository: the notebook in
+notebook/ and the LaTeX sources written for this study.
+
+Other parts of the repository are under their own terms:
+
+- data/raw/: unchanged files of PTB-XL 1.0.3 and PTB-XL+ 1.0.1 from PhysioNet,
+  under the Creative Commons Attribution 4.0 International licence of those
+  datasets (https://creativecommons.org/licenses/by/4.0/). Cite the datasets
+  as listed in README.md.
+- outputs/: the frozen protocol, model scores, result tables and figures, under
+  the Creative Commons Attribution 4.0 International licence, as in the Zenodo
+  archive (https://doi.org/10.5281/zenodo.25132792).
+- manuscript/: the text and figures of the manuscript are copyright of the
+  authors (Md. Hamid Hosen, Md. Shihabuzzaman and Md Saiyem Raiyan) and are
+  not licensed for reuse before publication. The Frontiers template files
+  (FrontiersinHarvard.cls, frontiers_suppmat.cls, Frontiers-Harvard.bst and the
+  logo files) belong to Frontiers.
