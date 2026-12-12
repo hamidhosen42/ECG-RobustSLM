@@ -60,7 +60,7 @@ preprints have no peer-reviewed version yet (Bateni 2026, Dong 2026, Irankhah 20
 
 ## Figures and tables
 
-7 figures and 7 tables in the main text (limit 15); 29 supplementary tables and 1 supplementary figure. Figure 1
+7 figures, 6 tables and 1 algorithm in the main text (limit 15); 30 supplementary tables and 1 supplementary figure. Captions are short; the cost table moved to the supplement (Table S30). Figure 1
 keeps the design chosen by the author, with one label corrected ("Released measurements"). Figures use one colour per
 extractor throughout. All PDF fonts are embedded.
 
@@ -68,11 +68,11 @@ extractor throughout. All PDF fonts are embedded.
 
 | Item | Value | Limit |
 |---|---|---|
-| Main text (Frontiers rule: body text and in-text citations) | 11,000 words | 12,000 |
+| Main text (Frontiers rule: body text and in-text citations) | 10,940 words | 12,000 |
 | Abstract | 337 words | 350 (no limit found on the journal pages; template value) |
-| Figures + tables (+ Algorithm 1) | 14 (15 with the algorithm) | 15 |
+| Figures + tables (+ Algorithm 1) | 13 (14 with the algorithm) | 15 |
 | References | 46 | - |
-| Main PDF / supplement | 34 / 33 pages | - |
+| Main PDF / supplement (single-spaced, as the Frontiers guidelines require) | 29 / 26 pages | - |
 
 ## Remaining scientific issues (stated in the paper, not defects)
 

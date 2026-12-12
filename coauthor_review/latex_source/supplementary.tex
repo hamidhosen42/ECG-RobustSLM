@@ -2,7 +2,7 @@
 %%% Every table is written by the experiment notebook (section 16) from the frozen-protocol test run.
 \documentclass[utf8]{frontiers_suppmat}
 \usepackage{url,hyperref,lineno,microtype}
-\usepackage[onehalfspacing]{setspace}
+\usepackage[singlespacing]{setspace}
 \usepackage{booktabs,longtable,graphicx,xcolor,adjustbox}
 
 \providecommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
@@ -82,6 +82,15 @@ the four measurement conditions, was \result{edge-lvh}. No test recording had a 
 inequality is implemented by subtracting $10^{-9}$~mV before scaling; this changes the rule scores by at most
 $5 \times 10^{-10}$ and leaves the AUROC of the rule unchanged at the displayed precision.
 
+\subsection{Software versions}
+The gradient-boosting baseline stops early on an internal random split of the training data and therefore depends on
+the scikit-learn version. With version 1.6.1, used on Colab, its AUROCs differed by up to
+\result{altenv|hgb|max-dauroc} from those of the reported run (version 1.10.0), and its flip rates after a change to
+Uni-G were \result{altenv|CBBB|HGB@12sl|12sl->unig|flip-pt}\% for CBBB and
+\result{altenv|LVH|HGB@12sl|12sl->unig|flip-pt}\% for LVH, against \result{CBBB|HGB@12sl|12sl->unig|flip-pt}\% and
+\result{LVH|HGB@12sl|12sl->unig|flip-pt}\%. No contrast involves this baseline. All other results of the protocol models
+were identical in the two environments; exact package versions are recorded with the outputs.
+
 \subsection{Matched positive rate}
 The matched threshold is searched over the distinct shifted scores of the test fold and one value above all of them.
 The candidate whose number of positive decisions is closest to that of the reference extractor is taken, and of
@@ -92,30 +101,23 @@ gives the share of positive decisions that was reached.
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Measurement panel. Every item is computed with the same formula for each extractor from the PTB-XL+
-feature tables (column names as released) or from the PTB-XL metadata. Durations are in milliseconds and amplitudes
-in millivolts; S-wave depths are absolute values. Physiologically impossible values (non-positive durations, RR
-intervals outside 200--3000~ms) are set to missing and written as ``not available'' in the prompt.}
+\caption{Measurement panel: the same formula for every extractor, from the PTB-XL+ columns as released. Durations in ms,
+amplitudes in mV; impossible values set to missing.}
 \label{tab:S1}
 \adjustbox{max width=\textwidth}{\tabin{S1_panel.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Numerical precision of the scoring path. For each model, the smoke-test prompts were scored with the
-transformer in fp16 and the output projection in fp32 (as in all runs), and again with the whole model in fp32
-($d_{32}$). Max.\ and median abs.\ diff.\ are the maximum and median of $|d - d_{32}|$; same sign is the share of
-prompts on which the two scores agree in sign; fp32 re-runs counts batches re-run because of a non-finite logit.
-Agreement in sign is not agreement of decisions, because the thresholds are generally not zero; the table is a check
-of the implementation on 16 prompts per model. Phi-4-mini is the model added after the test run.}
+\caption{Numerical check of the scoring path on 16 validation prompts per model: fp16 transformer with fp32 output
+projection against the whole model in fp32 ($d_{32}$).}
 \label{tab:S2}
 \adjustbox{max width=\textwidth}{\tabin{S2_precision.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Share of missing values (\%) per panel item and extractor in the paired cohort, after the plausibility
-rule. ECGDeli-h, ECGDeli after label-free quantile mapping onto 12SL.}
+\caption{Missing values (\%) per item and extractor in the paired cohort. ECGDeli-h, harmonised ECGDeli.}
 \label{tab:S3}
 \tabin{S3_missingness.tex}
 \end{table}
@@ -127,26 +129,22 @@ rule. ECGDeli-h, ECGDeli after label-free quantile mapping onto 12SL.}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Sensitivity analysis without uncertain positives (positives whose statements all have a likelihood below
-100). Thresholds are unchanged; flip rates are from 12SL to each other extractor.}
+\caption{Sensitivity analysis without uncertain positives; thresholds unchanged.}
 \label{tab:S6}
 \adjustbox{max width=\textwidth}{\tabin{S6_sensitivity.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Spearman correlation of the language-model score (canonical order, 12SL, test fold) with selected panel
-items and with the number of missing items. The ``Label'' rows give the correlation of the reference label with the
-same items; a model whose scores track the task would be expected to show a similar pattern. Correlations describe
-association and do not show which items a model used.}
+\caption{Spearman correlation of the language-model score (canonical order, 12SL) with selected items and with the
+number of missing items; ``Label'' rows, correlation of the reference label.}
 \label{tab:S7}
 \adjustbox{max width=\textwidth}{\tabin{S7_spearman.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{AUROC of the trained baselines on the test fold when trained on one extractor (rows) and evaluated on each
-extractor (columns). The main text uses the models trained on 12SL. The table is part of the pre-specified analysis.}
+\caption{AUROC of the trained baselines by training (rows) and evaluation extractor (columns); pre-specified.}
 \label{tab:S8}
 \adjustbox{max width=\textwidth}{\tabin{S8_baselines_by_extractor.tex}}
 \end{table}
@@ -156,19 +154,15 @@ extractor (columns). The main text uses the models trained on 12SL. The table is
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Share of all paired recordings on which a fixed clinical cut-off falls on different sides for 12SL and the
-other extractor (label-free). The absolute difference between the two shares of recordings that meet a criterion is a
-lower bound of this discordance (the relation between the flip rate and the share of positive decisions in the main
-text).}
+\caption{Recordings (\%) on which a clinical cut-off falls on different sides for 12SL and the other extractor. The
+difference of the positive shares is a lower bound of this discordance.}
 \label{tab:S10}
 \tabin{S10_cutoffs.tex}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Format check on the test fold for the four protocol models and for Phi-4-mini, the model added after the test run: probability mass that the full-vocabulary
-next-token distribution places on the two answer letters, over all scored prompts (all extractors, orders and the answer-letter control). The score
-$d = z_A - z_B$ compares the two letters only and is defined whatever this mass is.}
+\caption{Probability mass on the two answer letters (all test prompts), protocol models and Phi-4-mini.}
 \label{tab:S11}
 \tabin{S11_format_check.tex}
 \end{table}
@@ -184,54 +178,38 @@ $d = z_A - z_B$ compares the two letters only and is defined whatever this mass 
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{The four demonstrations of the four-shot prompts for each task, in prompt order, with their 12SL
-measurements. The demonstrations were drawn once per task from the training folds with a fixed seed; in the prompts
-they are measured with the same extractor as the query. PTB-XL record, the record number (\texttt{ecg\_id}) in
-PTB-XL.}
+\caption{The four demonstrations per task, in prompt order, with their 12SL measurements and PTB-XL record numbers.}
 \label{tab:S15}
 \tabin{S15_demonstrations.tex}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Replication model (Phi-4-mini-instruct, scored after the test results of the protocol models were known, on
-the same test fold):
-AUROC with 12SL and flip rate from 12SL to each other extractor on the test fold (\%), with 95\% patient-bootstrap
-intervals. Thresholds from the validation fold with 12SL, as for the protocol models.}
+\caption{Phi-4-mini (added post hoc): AUROC with 12SL and flip rate from 12SL (\%, 95\% CI).}
 \label{tab:S16}
 \adjustbox{max width=\textwidth}{\tabin{S16_replication.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Replication model: share of test decisions with 12SL that changed when the measurement order was reversed
-and when the answer letters were swapped (\%, with 95\% patient-bootstrap intervals), and Spearman correlation
-between the scores of the two orders.}
+\caption{Phi-4-mini: order and answer-letter flip rates with 12SL (\%, 95\% CI) and Spearman correlation between
+the orders.}
 \label{tab:S17}
 \tabin{S17_replication_order.tex}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Replication model: the contrasts C1--C3 of the flip rate from 12SL (difference in percentage points with
-95\% patient-bootstrap interval). These contrasts are a separate, exploratory family, added after the test run; the
-Holm adjustment is over this family only, with intervals from 2{,}000 and $p$-values from 100{,}000 patient-level
-resamples, as in Supplementary Table~S12. The intervals are not adjusted for multiplicity. The last column is a
-further check: Holm-adjusted $p$-values of a null-centred bootstrap-$t$ with a patient-level standard error
-(Supplementary Table~S24). LR, logistic regression trained on 12SL.}
+\caption{Phi-4-mini: contrasts C1--C3 (pp, 95\% CI), a separate post hoc family with its own Holm adjustment; last
+column, bootstrap-$t$ check.}
 \label{tab:S18}
 \tabin{S18_replication_contrasts.tex}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Sensitivity analysis with thresholds at a fixed specificity, added after the test run (exploratory). Each
-threshold gives 90\% specificity on the validation negatives measured with 12SL (whole validation fold for the
-trained baselines, calibration set for the language models) instead of maximising Youden's $J$: it is the lowest
-validation score for which the share of these negatives with a score at or above it does not exceed 10\%. Sens.\ and Spec.,
-sensitivity and specificity on the test fold with 12SL; flip rates from 12SL to each other extractor (\%) and the
-difference in the Uni-G flip rate from logistic regression (percentage points), with 95\% patient-bootstrap
-intervals. Language models in canonical order; Phi-4-mini is the replication model.}
+\caption{Thresholds at 90\% validation specificity (post hoc): test sensitivity and specificity with 12SL, flip rates
+from 12SL (\%), and the difference from logistic regression (pp), with 95\% CIs.}
 \label{tab:S19}
 \adjustbox{max width=\textwidth}{\tabin{S19_fixed_specificity.tex}}
 \end{table}
@@ -250,45 +228,31 @@ intervals. Language models in canonical order; Phi-4-mini is the replication mod
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Exploratory check of the contrast $p$-values, added after the test run. Number of contrasts with a
-Holm-adjusted $p < 0.05$ when the $p$-values are the percentile-bootstrap values used in the paper (Percentile) and
-when they come from a null-centred bootstrap-$t$ with a cluster-robust standard error over patients (Bootstrap-t),
-both from 100{,}000 patient-level resamples and adjusted within each family. Both, contrasts below 0.05 by both
-methods; Percentile only and Bootstrap-t only, by one of them. No $t$ statistic, contrasts whose standard error is
-zero; they receive no bootstrap-$t$ $p$-value and count as not rejected. In a resample, a zero standard error with an
-estimate equal to the observed one was left out, and with a different estimate it counted as exceeding the observed
-statistic.}
+\caption{Contrasts with Holm $p < 0.05$ by the percentile bootstrap and by the bootstrap-$t$ (both post hoc, 100{,}000
+resamples, Holm within each family).}
 \label{tab:S24}
 \tabin{S24_bootstrap_t.tex}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Source columns of the raw measurements of the panel, as named in the feature description released with
-PTB-XL+ (\texttt{feature\_description.csv}). X stands for a lead. A source that begins with \$ is a formula given in
-that file. Factor, the factor by which the release multiplied the values of Uni-G and 12SL to obtain the unit shown;
-the file lists no factor for ECGDeli.}
+\caption{Source columns of the panel items in the PTB-XL+ feature description; X, a lead. Factor, the release's
+conversion factor (none listed for ECGDeli).}
 \label{tab:S25}
 \adjustbox{max width=\textwidth}{\tabin{S25_source_columns.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Global durations and intervals of ECGDeli compared with its own per-lead values (all paired recordings, ms;
-label-free, added after the test run). Medians of the global value for the three extractors; Leads, number of
-per-lead columns that ECGDeli provides for the item; Median over leads and Longest lead, medians over recordings of
-the median and of the maximum of the per-lead values; Global at least longest lead, share of recordings in which the
-global value of ECGDeli is not below the longest per-lead value; Global minus longest lead, median difference; $r$,
-Pearson correlation between the global value and the longest per-lead value.}
+\caption{Global durations of ECGDeli against its own per-lead values (all paired recordings, ms; post hoc,
+label-free).}
 \label{tab:S26}
 \adjustbox{max width=\textwidth}{\tabin{S26_ecgdeli_durations.tex}}
 \end{table}
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Signs of selected wave amplitudes as released, before the panel takes absolute values of the S-wave depths
-(all paired recordings; label-free, added after the test run). Negative and Positive, shares of recordings with a
-value below and above zero; the remainder is zero or missing.}
+\caption{Signs of selected wave amplitudes as released (all paired recordings; post hoc, label-free).}
 \label{tab:S27}
 \tabin{S27_amplitude_signs.tex}
 \end{table}
@@ -298,13 +262,18 @@ value below and above zero; the remainder is zero or missing.}
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Audit of ties in Youden's $J$, added after the test run. Configurations in which several validation
-thresholds maximise $J$ and the frozen threshold is not the highest of them. For each tied threshold (on the scale of
-$p_{\mathrm{yes}}$): sensitivity and specificity on the test fold with 12SL, and flip rate from 12SL to each other
-extractor. The row marked ``yes'' is the frozen threshold used in all results; the other rows show what a different
-resolution of the tie would have given. The logit-scale average is exploratory.}
+\caption{Ties in Youden's $J$ (post hoc audit): decisions under each tied threshold; ``yes'' marks the frozen
+threshold used in all results.}
 \label{tab:S29}
 \adjustbox{max width=\textwidth}{\tabin{S29_threshold_ties.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Scoring cost of the four protocol models on one NVIDIA L4 GPU (test fold); time per prompt is total time
+divided by the number of prompts, not the latency of one query.}
+\label{tab:S30}
+\tabin{efficiency.tex}
 \end{table}
 
 \clearpage
@@ -313,8 +282,7 @@ resolution of the tie would have given. The logit-scale average is exploratory.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/figS1_auroc_test.pdf}
-\caption{Test-fold AUROC by method and extractor. The colour scale starts at 0.5: cells with an AUROC below 0.5 are
-white, and the value is printed in every cell.}
+\caption{Test-fold AUROC by method and extractor; cells below 0.5 are white.}
 \label{fig:S1}
 \end{figure}
 

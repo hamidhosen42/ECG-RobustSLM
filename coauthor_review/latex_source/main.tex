@@ -5,10 +5,16 @@
 
 \documentclass[utf8]{FrontiersinHarvard}
 \usepackage{url,hyperref,lineno,microtype,subcaption}
-\usepackage[onehalfspacing]{setspace}
+\usepackage[singlespacing]{setspace}
 \usepackage{booktabs,multirow,siunitx,amsmath,xcolor,adjustbox}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
+\definecolor{phA}{HTML}{2F6DB5}\definecolor{phB}{HTML}{6B4FB8}\definecolor{phC}{HTML}{3D4A5C}
+\definecolor{phD}{HTML}{2E8B57}\definecolor{phE}{HTML}{C0582B}
+\algrenewcommand\algorithmicrequire{\textbf{\color{phC}Input:}}
+\algrenewcommand\algorithmicensure{\textbf{\color{phC}Output:}}
+\algrenewcommand\alglinenumber[1]{\footnotesize\color{gray}#1:}
+\newcommand{\algphase}[2]{\Statex\hspace*{-1.6em}\colorbox{#1!12}{\makebox[\dimexpr\linewidth+1.6em-2\fboxsep][l]{\textbf{\color{#1}#2}}}}
 \sisetup{detect-all}
 \linenumbers
 
@@ -79,9 +85,9 @@ flip rates should be reported with discrimination, and thresholds checked with t
  algorithms, robustness, prompt sensitivity, flip rate}
 
 % Counted from Introduction to Conclusion, with every macro-inserted number counted as one word
-% (11000 words on 2026-12-12 after adding Algorithm 1, in-text citations and inline formulas included; algorithm, figures and tables excluded); Frontiers excludes
+% (10940 words on 2026-12-12, in-text citations and inline formulas included; algorithm, figures and tables excluded); Frontiers excludes
 % the abstract, headings, captions, tables, funding, acknowledgments and references. Recount if the text changes.
- \keyFont{ \section{Word count:} about 11{,}000 words (main text); 7 figures, 7 tables and 1 algorithm}
+ \keyFont{ \section{Word count:} about 10{,}900 words (main text); 7 figures, 6 tables and 1 algorithm}
 
  \keyFont{ \section{Language style:} British English}
 \end{abstract}
@@ -186,12 +192,8 @@ between the reference extractor and each of the others. Algorithm~\ref{alg:workf
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_design.pdf}
-\caption{Overview of the study. (A) Research problem, with the measurements of the recording in
-Figure~\ref{fig:example}. Steps 1--4: released measurements of the same recordings from three extractors, and ECGDeli
-mapped onto 12SL without labels (ECGDeli-h), are written into prompts and scored by frozen language models; decisions
-under a threshold fixed with 12SL are compared between extractors. The values in step 4 are test-fold results;
-asterisks mark exploratory analyses added after the test run. The line below the steps shows the use of the folds.
-(B) Contributions.}
+\caption{Overview of the study: research problem (A), the four steps with test-fold values (step 4; $^{*}$exploratory),
+the folds, and the contributions (B).}
 \label{fig:design}
 \end{figure}
 
@@ -223,8 +225,8 @@ Equation~\ref{eq:flip} estimates on the test fold. The same notation covers the 
 $T_c$ is the identity and $f_\theta$ a model trained on the reference measurements.
 
 \begin{algorithm}[t]
-\caption{Paired evaluation of decision changes under extractor shift. Steps 1--18 follow the frozen protocol, except
-the $p$-values from $B'$ resamples in step 18; steps 19--22 were added after the test run and are exploratory.}
+\caption{End-to-end workflow. Steps 1--18 follow the frozen protocol (the $p$-values of step 18 are post hoc); steps
+19--22 are exploratory.}
 \label{alg:workflow}
 \footnotesize
 \begin{algorithmic}[1]
@@ -235,14 +237,14 @@ measurements $E_e(r_i)$, $e \in \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$; 
 seed 2026.
 \Ensure AUROC, thresholded metrics and paired flip rates with 95\% intervals; contrasts C1--C3 with Holm-adjusted
 $p$-values.
-\Statex \textbf{Phase 1: data and measurements}
+\algphase{phA}{Phase 1: data and measurements}
 \State Download PTB-XL and PTB-XL+ and check every file against its published SHA-256 hash
 \State Keep the recordings measured by all three extractors; folds 1--8, 9 and 10 for training, validation and test,
 one patient per partition
 \State For each extractor $e$, compute the 18-item panel $x_i^{(e)} = H_e\bigl(E_e(r_i)\bigr)$ (Equation~\ref{eq:derived})
 \State Fit the quantile map of ECGDeli onto 12SL on disjoint halves of the training patients, without labels
 (ECGDeli-h, Equation~\ref{eq:qm})
-\Statex \textbf{Phase 2: baselines and thresholds, validation data}
+\algphase{phB}{Phase 2: baselines and thresholds, validation data}
 \State Train logistic regression and gradient boosting on the training folds with 12SL; set their thresholds by
 Youden's $J$ on fold 9
 \State Keep the clinical rules at their published cut-offs
@@ -253,13 +255,13 @@ Youden's $J$ on fold 9
 \State $\tau_{\theta,c} \gets$ threshold that maximises Youden's $J$ (Equation~\ref{eq:youden})
 \EndFor
 \State Serialise and hash the configuration; the test fold is scored only if the configuration reproduces the hash
-\Statex \textbf{Phase 3: test fold, scored once}
+\algphase{phC}{Phase 3: test fold, scored once}
 \For{each test recording $i$, extractor $e$ and configuration $c$}
 \State $s_{i,c}^{(e)} \gets f_{\theta}\bigl(T_c(x_i^{(e)}, D_c^{(e)})\bigr)$, and the mean of $p_{\mathrm{yes}}$ over the
 two orders
 \State $\hat{y}_{i,c}^{(e)} \gets \mathbf{1}\bigl[s_{i,c}^{(e)} \geq \tau_{\theta,c}\bigr]$ (Equation~\ref{eq:problem})
 \EndFor
-\Statex \textbf{Phase 4: evaluation}
+\algphase{phD}{Phase 4: evaluation}
 \For{each method and extractor $e \neq \text{12SL}$}
 \State AUROC, AUPRC, sensitivity, specificity, balanced accuracy and macro-F1
 \State Paired flip rate from 12SL to $e$ (Equation~\ref{eq:flip}); order and letter-swap flip rates
@@ -267,7 +269,7 @@ two orders
 \EndFor
 \State \result{ctr-n} contrasts C1--C3: intervals from $B$ resamples; Holm-adjusted $p$-values from $B'$ resamples
 (Equation~\ref{eq:pboot}; post hoc)
-\Statex \textbf{Phase 5: exploratory analyses, post hoc}
+\algphase{phE}{Phase 5: exploratory analyses, post hoc}
 \State Phi-4-mini with the frozen prompts and threshold rule; its \result{rep-ctr-n} contrasts as a separate family
 \State Thresholds at \result{fs-spec}\% specificity; logit-scale order average
 \State Parts of the flip rate; matched positive rate (Equation~\ref{eq:matched}); score margins; flips by reference
@@ -384,13 +386,9 @@ for it and the prompt built from them: its QRS duration was \result{example|qrs|
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_example_record.pdf}
-\caption{Example of the data. (A) One test-fold recording (PTB-XL record \result{example|id}, a
-\result{example|age}-year-old \result{example|sex}; diagnostic statements \result{example|statements}) in the usual
-printed layout, 2.5~s per lead. (B) The 18 prompt items for this recording as measured by each extractor and after
-harmonisation (ECGDeli-h), written as they appear in the prompt; the shaded row is the key measurement for the
-task. (C) The zero-shot prompt built from the 12SL column in canonical order. The recording was chosen by a fixed
-rule, the lowest record number among the certain CBBB positives of the test fold with a complete panel for every
-extractor, and not by its results. The waveform is shown for illustration only: the models receive the text in (C).}
+\caption{Example test recording (PTB-XL record \result{example|id}, \result{example|age}-year-old \result{example|sex};
+\result{example|statements}), chosen by a fixed rule. (A) ECG; (B) the 18 prompt items from each extractor
+(ECGDeli-h, harmonised); (C) the zero-shot prompt from 12SL.}
 \label{fig:example}
 \end{figure}
 
@@ -675,12 +673,8 @@ writes all tables and figures. Language-model scoring ran on Google Colab with o
 2.14.1, Transformers 5.24.1). The
 baselines, the evaluation and the statistics were then run from the cached scores with the same notebook on a CPU
 (Python 3.12, scikit-learn 1.10.0); the frozen protocol hash was verified again before this evaluation. All results of the four protocol models were identical in the two environments; the replication model was
-evaluated only in the second. The gradient-boosting baseline, which by default stops
-early on an internal random split of the training data, depends on the scikit-learn version: with version 1.6.1, used
-on Colab, its AUROCs differed by up to \result{altenv|hgb|max-dauroc}, and its flip rates after a change to Uni-G were
-\result{altenv|CBBB|HGB@12sl|12sl->unig|flip-pt}\% for CBBB and \result{altenv|LVH|HGB@12sl|12sl->unig|flip-pt}\% for LVH,
-against \result{CBBB|HGB@12sl|12sl->unig|flip-pt}\% and \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% here. No contrast
-involves this baseline, and no conclusion depends on the version. Exact package versions are recorded with the outputs. The analysis
+evaluated only in the second; the gradient-boosting baseline depends on the scikit-learn version, which affects no
+contrast or conclusion (Supplementary Methods). The analysis
 code was written with the assistance of a generative AI tool and checked by the authors.
 
 %======================================================================================================================
@@ -718,9 +712,7 @@ the Sokolow--Lyon voltage with 12SL fell from \result{agree|12sl->ecgdeli|sokolo
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Paired cohort by partition (official PTB-XL folds; every patient in one partition). Uncertain positives are
-positives whose statements all have a likelihood below 100. The thresholds of the language models were set on a
-calibration subset of the validation partition (Section~\ref{sec:freeze}).}
+\caption{Paired cohort by partition. Uncertain positives: all statements with a likelihood below 100.}
 \label{tab:cohort}
 \vspace{3pt}
 \tabin{cohort.tex}
@@ -729,23 +721,15 @@ calibration subset of the validation partition (Section~\ref{sec:freeze}).}
 \begin{figure}[t]
 \centering
 \figin{fig3_bland_altman.pdf}
-\caption{Agreement of Uni-G, ECGDeli and harmonised ECGDeli with 12SL on the same recordings for QRS duration, PR
-interval and Sokolow--Lyon voltage (Bland--Altman plots over all paired recordings: difference against mean of the two,
-hexagonal bins coloured by the number of recordings on a logarithmic scale common to all panels, central 99\% of
-values shown). Coloured solid line, mean difference
-(bias); dashed lines, 95\% limits of agreement; grey line, zero difference. Bias and limits are computed from all
-paired recordings; only the display is restricted to the central 99\%.}
+\caption{Agreement with 12SL (Bland--Altman, all paired recordings; colour, recordings per bin). Solid line, bias;
+dashed lines, 95\% limits of agreement.}
 \label{fig:ba}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \figin{fig4_harmonisation_distributions.pdf}
-\caption{Effect of the label-free harmonisation on the distributions of QRS duration, PR interval and Sokolow--Lyon
-voltage over all paired recordings: 12SL (reference), ECGDeli as delivered, and ECGDeli after quantile mapping onto
-12SL (dashed). Dotted lines, clinical cut-offs. The mapping aligns the distributions of the mapped measurements; the
-Sokolow--Lyon voltage is recomputed from mapped amplitudes and is not itself mapped, so its distribution need not
-coincide with that of 12SL. Figure~\ref{fig:ba} shows that individual recordings still disagree.}
+\caption{Distributions for 12SL, raw ECGDeli and harmonised ECGDeli (dashed); dotted lines, clinical cut-offs.}
 \label{fig:dist}
 \end{figure}
 
@@ -781,9 +765,8 @@ against \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|ecgdeli|auroc-pt}), 
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{AUROC on the test fold with 95\% patient-bootstrap confidence intervals, by extractor, for complete bundle
-branch block (A) and left ventricular hypertrophy (B). ECGDeli-h, ECGDeli after label-free quantile mapping onto
-12SL; order-avg., mean of $p_{\mathrm{yes}}$ over canonical and reversed order. Trained baselines were fitted on 12SL.}
+\caption{Test-fold AUROC (95\% CI) for CBBB (A) and LVH (B). ECGDeli-h, harmonised ECGDeli; order-avg., mean over the
+two orders.}
 \label{tab:auroc}
 \textbf{(A) CBBB}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{auroc_CBBB.tex}}\\[6pt]
 \textbf{(B) LVH}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{auroc_LVH.tex}}
@@ -843,10 +826,8 @@ because they gave nearly the same decision for every recording (Supplementary Ta
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Paired flip rate (\%) from 12SL to each other extractor on the test fold, with 95\% patient-bootstrap
-confidence intervals, for CBBB (A) and LVH (B). The flip rate is a share of recordings. Thresholds were fixed on the
-validation fold with 12SL, and the intervals are conditional on them. An interval of [0.0, 0.0] means that no test
-recording flipped, not that the flip rate is known to be zero.}
+\caption{Paired flip rate from 12SL (\%, 95\% CI) for CBBB (A) and LVH (B); [0.0, 0.0] means that no recording
+flipped.}
 \label{tab:flips}
 \textbf{(A) CBBB}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{flips_CBBB.tex}}\\[6pt]
 \textbf{(B) LVH}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{flips_LVH.tex}}
@@ -855,7 +836,7 @@ recording flipped, not that the flip rate is known to be zero.}
 \begin{figure}[t]
 \centering
 \figin{fig5_flip_rates_test.pdf}
-\caption{Paired flip rates from 12SL to each other extractor with 95\% patient-bootstrap confidence intervals. Open, faded markers show configurations whose AUROC with 12SL is below 0.60 (a display convention), for which a low flip rate does not indicate robustness. The horizontal scales of the two panels differ, so marker positions cannot be compared between the tasks.}
+\caption{Paired flip rates from 12SL (95\% CI). Faded markers: AUROC with 12SL below 0.60.}
 \label{fig:flips}
 \end{figure}
 
@@ -882,9 +863,7 @@ placed almost all of the probability on the two letters.
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Flip rate between canonical and reversed order (12SL), and under the answer-letter swap control, with the
-mean absolute change in $p_{\mathrm{yes}}$ and the Spearman correlation between the two presentations. Each
-presentation uses its own validation threshold (Equation~\ref{eq:orderflip}).}
+\caption{Order and answer-letter flip rates with 12SL, each presentation with its own threshold.}
 \label{tab:order}
 \vspace{3pt}
 \adjustbox{max width=\textwidth}{\tabin{order_control.tex}}
@@ -893,9 +872,8 @@ presentation uses its own validation threshold (Equation~\ref{eq:orderflip}).}
 \begin{figure}[t]
 \centering
 \figin{fig6_order_scatter_test.pdf}
-\caption{Score $d$ under canonical against reversed order for the same test recordings (12SL), for the protocol-model
-configuration with the highest AUROC among the canonical-order configurations of each task. Dashed lines, the frozen thresholds of the two orders; recordings
-in the upper-left and lower-right quadrants change their decision when the order is reversed. Grey line, identity.}
+\caption{Score $d$ in canonical against reversed order (12SL). Dashed lines, the two thresholds; points in the
+upper-left and lower-right quadrants change their decision.}
 \label{fig:order}
 \end{figure}
 
@@ -954,14 +932,9 @@ therefore depends on the operating point.
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Pre-specified paired contrasts of the flip rate from 12SL to each other extractor for \mbox{Qwen3-4B} (difference
-in percentage points with 95\% patient-bootstrap interval). C1, order aggregation minus canonical order; C2, four-shot
-minus zero-shot (canonical order); C3, order-aggregated language model minus logistic regression trained on 12SL.
-$^{*}$Holm-adjusted $p < 0.05$ (adjustment over all \result{ctr-n} contrasts; all models in Supplementary
-Table~S12). The intervals are not adjusted for multiplicity. The $p$-values were computed after the test run from
-\result{ctr-nbootp} resamples (Section~\ref{sec:deviations}); with the 2{,}000 resamples of the protocol no contrast
-could be marked. A bootstrap-$t$ check added later gave the same marks for this model (Supplementary Table~S12).
-ECGDeli-h, harmonised ECGDeli.}
+\caption{Pre-specified contrasts for Qwen3-4B (pp, 95\% CI). C1, order average minus canonical; C2, four-shot minus
+zero-shot; C3, order average minus logistic regression. $^{*}$Holm $p < 0.05$ over \result{ctr-n} contrasts
+($p$-values post hoc).}
 \label{tab:contrasts}
 \vspace{3pt}
 \adjustbox{max width=\textwidth}{\tabin{contrasts.tex}}
@@ -1006,12 +979,9 @@ raised zero-shot CBBB flips to raw ECGDeli from \result{CBBB|LLM:Phi-4-mini-inst
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Summary for the baselines and the two language models that reached an AUROC of 0.70 on both tasks in at
-least one configuration (canonical order). AUROC, sensitivity and specificity with 12SL; flip rate (\%) after a change
-to Uni-G, with 95\% patient-bootstrap intervals, over all recordings, among positive and among negative recordings, and
-with the share of positive decisions matched to that with 12SL (Equation~\ref{eq:matched}). The last three columns are
-exploratory analyses added after the test run. $^{\dagger}$Phi-4-mini was added after the test run and scored on the
-same test fold; it is a post hoc corroboration, not a protocol model.}
+\caption{Baselines and the two discriminating language models (canonical order): AUROC, sensitivity and specificity
+with 12SL, and flip rates (\%, 95\% CI) after a change to Uni-G. Last three columns exploratory; $^{\dagger}$added
+post hoc.}
 \label{tab:summary}
 \vspace{3pt}
 \adjustbox{max width=\textwidth}{\tabin{summary_main.tex}}
@@ -1091,34 +1061,19 @@ thus hold different quantities for ECGDeli; this does not show which program is 
 \begin{figure}[t]
 \centering
 \figin{fig7_score_margin_test.pdf}
-\caption{Score margins and flips after a change from 12SL to Uni-G (exploratory, added after the test run), for the
-canonical-order configuration with the highest AUROC of each task, for Qwen3-4B and for Phi-4-mini (the model added
-post hoc). Top: score $d$ with Uni-G against 12SL for the same test recordings; dashed lines, the frozen threshold;
-dotted line, the threshold on the Uni-G scores that restores the share of positive decisions; grey line, identity;
-triangles, recordings whose decision changed. The axes cover the central 99\% of the scores.
-Bottom: flip rate within fifths of the recordings ordered by the distance of the 12SL score from the threshold, for
-the language model at the frozen threshold, for the same model with the share of positive decisions matched
-(Equation~\ref{eq:matched}), and for logistic regression.}
+\caption{Score margins after a change from 12SL to Uni-G (exploratory). Top: dashed, frozen threshold; dotted,
+matched threshold; triangles, flips. Bottom: flip rate by fifth of distance from the threshold.}
 \label{fig:margin}
 \end{figure}
 
 \subsection{Cost}
 
 Scoring all test prompts of the four protocol models took \result{gpu-hours-test}~h on one L4 GPU, and scoring the validation
-calibration sets \result{gpu-hours-val}~h (Table~\ref{tab:cost}). Four-shot prompts were more than four times longer than
+calibration sets \result{gpu-hours-val}~h (Supplementary Table~S30). Four-shot prompts were more than four times longer than
 zero-shot prompts but, because the key--value cache of the shared prefix was reused, took only slightly longer per
 prompt. Order aggregation doubles the number of prompts per recording. These figures are throughput in batches on a
 GPU; they are not the latency of a single recording, the run time on local hardware or the energy used.
 
-\begin{table}[t]
-\centering\footnotesize
-\caption{Scoring cost of the four protocol models on one NVIDIA L4 GPU (test fold): throughput, time per prompt
-(total scoring time divided by the number of prompts, not the latency of a single query), mean prompt length in tokens
-and peak GPU memory.}
-\label{tab:cost}
-\vspace{3pt}
-\tabin{efficiency.tex}
-\end{table}
 
 %======================================================================================================================
 \section{Discussion}

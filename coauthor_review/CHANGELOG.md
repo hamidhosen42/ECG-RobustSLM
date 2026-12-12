@@ -11,7 +11,9 @@
 **Manuscript**
 - Threshold rule described as implemented (first maximum of J); tied alternatives reported.
 - Threshold notation includes the model (tau_{theta,c}).
-- Abstract 337 words; main text 10,993 words (from about 11,900) by removing repetition between Methods, Results and
+- Single spacing (Frontiers guidelines); short captions throughout; cost table moved to Supplementary Table S30;
+  main PDF 29 pages. Two co-authors and Algorithm 1 added.
+- Abstract 337 words; main text 10,940 words (from about 11,900) by removing repetition between Methods, Results and
   Discussion; implementation details moved to the Supplementary Methods.
 - Claims restricted: similar AUROC does not show unchanged rankings; missingness association not causal; the
   probability-saturation explanation restricted to the four-shot LVH prompts; shared definitions and recalibration
