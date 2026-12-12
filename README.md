@@ -234,8 +234,9 @@ protocol matches the configuration.
 **Licences.** The code (the notebook and the LaTeX sources written for this study) is released under the
 [MIT licence](LICENSE). The PhysioNet files in `data/raw/` keep their Creative Commons Attribution 4.0 licence, and
 `outputs/` (protocol, scores, tables, figures) is released under the same licence, as in the Zenodo archive. The text
-and figures in `manuscript/` are copyright of the authors and not licensed for reuse before publication. Details are
-in [`LICENSE`](LICENSE).
+and figures in `manuscript/` are copyright of the authors (Md. Hamid Hosen, Md. Shihabuzzaman and Md Saiyem Raiyan)
+and not licensed for reuse before publication; the Frontiers template files (`FrontiersinHarvard.cls`,
+`frontiers_suppmat.cls`, `Frontiers-Harvard.bst`, logo files) belong to Frontiers.
 
 This repository redistributes, unchanged, the files of two PhysioNet datasets that the analysis reads. Both are
 released under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/).
