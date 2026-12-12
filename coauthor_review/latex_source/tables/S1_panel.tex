@@ -1,0 +1,24 @@
+\begin{tabular}{llll}
+\toprule
+Item (as shown to the model) & Unit & Source or formula & Rounding \\
+\midrule
+Age & years & PTB-XL metadata (ages above 89 shown as 90 or older) & -- \\
+Sex & -- & PTB-XL metadata & -- \\
+Heart rate & bpm & 60000 / RR\_Mean\_Global & 1 \\
+P-wave duration & ms & P\_Dur\_Global & 1 \\
+PR interval & ms & PR\_Int\_Global & 1 \\
+QRS duration & ms & QRS\_Dur\_Global & 1 \\
+QT interval & ms & QT\_Int\_Global & 1 \\
+QTc (Bazett) & ms & QT\_Int\_Global / sqrt(RR\_Mean\_Global / 1000) & 1 \\
+R-wave amplitude in V1 & mV & R\_Amp\_V1 & 0.01 \\
+S-wave depth in V1 & mV & abs(S\_Amp\_V1) & 0.01 \\
+R-wave amplitude in V5 & mV & R\_Amp\_V5 & 0.01 \\
+R-wave amplitude in V6 & mV & R\_Amp\_V6 & 0.01 \\
+R-wave amplitude in aVL & mV & R\_Amp\_aVL & 0.01 \\
+S-wave depth in V3 & mV & abs(S\_Amp\_V3) & 0.01 \\
+Sokolow-Lyon voltage (SV1 + max RV5/RV6) & mV & S depth V1 + max(R V5, R V6) & 0.01 \\
+Cornell voltage (RaVL + SV3) & mV & R aVL + S depth V3 & 0.01 \\
+T-wave amplitude in V5 & mV & T\_Amp\_V5 & 0.01 \\
+T-wave amplitude in V6 & mV & T\_Amp\_V6 & 0.01 \\
+\bottomrule
+\end{tabular}

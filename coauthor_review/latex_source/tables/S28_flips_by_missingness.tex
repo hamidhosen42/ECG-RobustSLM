@@ -1,0 +1,60 @@
+\begin{longtable}{lllrcc}
+\caption{Exploratory analysis, added after the test run: flips from 12SL to each other extractor by change of missingness. Recordings with a change, number of test recordings in which the set of panel items that are missing differs between 12SL and the other extractor; flip rates (\%) with 95\% patient-bootstrap intervals among these recordings and among the others. Language models in canonical order. $^{\dagger}$Model added after the test run.} \label{tab:flipsmiss} \\
+\toprule
+Task & Method & To & Recordings with a change & Flip, missing items differ [95\% CI] & Flip, same items missing [95\% CI] \\
+\midrule
+\endfirsthead
+\caption[]{Exploratory analysis, added after the test run: flips from 12SL to each other extractor by change of missingness. Recordings with a change, number of test recordings in which the set of panel items that are missing differs between 12SL and the other extractor; flip rates (\%) with 95\% patient-bootstrap intervals among these recordings and among the others. Language models in canonical order. $^{\dagger}$Model added after the test run.} \\
+\toprule
+Task & Method & To & Recordings with a change & Flip, missing items differ [95\% CI] & Flip, same items missing [95\% CI] \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+CBBB & Clinical rule & Uni-G & 211 & 8.1 [4.5, 11.9] & 2.2 [1.5, 2.9] \\
+CBBB & Clinical rule & ECGDeli & 205 & 75.1 [68.2, 81.2] & 92.2 [90.8, 93.6] \\
+CBBB & Clinical rule & ECGDeli-h & 205 & 12.7 [8.4, 17.4] & 5.4 [4.5, 6.4] \\
+CBBB & Logistic regression & Uni-G & 211 & 13.3 [8.9, 18.1] & 1.6 [1.1, 2.2] \\
+CBBB & Logistic regression & ECGDeli & 205 & 69.8 [62.8, 76.4] & 88.2 [86.5, 89.8] \\
+CBBB & Logistic regression & ECGDeli-h & 205 & 20.0 [14.4, 25.9] & 6.1 [5.1, 7.3] \\
+CBBB & Gradient boosting & Uni-G & 211 & 12.3 [8.1, 17.1] & 1.2 [0.7, 1.7] \\
+CBBB & Gradient boosting & ECGDeli & 205 & 82.0 [75.7, 87.3] & 93.2 [92.0, 94.5] \\
+CBBB & Gradient boosting & ECGDeli-h & 205 & 18.5 [13.4, 24.2] & 4.2 [3.3, 5.3] \\
+CBBB & Qwen3-4B, 0-shot & Uni-G & 211 & 34.6 [27.8, 41.1] & 15.5 [13.9, 17.2] \\
+CBBB & Qwen3-4B, 0-shot & ECGDeli & 205 & 40.5 [33.0, 47.6] & 38.0 [35.9, 40.3] \\
+CBBB & Qwen3-4B, 0-shot & ECGDeli-h & 205 & 53.2 [45.6, 60.6] & 25.1 [23.3, 27.1] \\
+CBBB & Qwen3-4B, 4-shot & Uni-G & 211 & 10.9 [6.8, 15.4] & 9.3 [8.0, 10.6] \\
+CBBB & Qwen3-4B, 4-shot & ECGDeli & 205 & 24.4 [18.3, 30.4] & 22.0 [20.1, 24.1] \\
+CBBB & Qwen3-4B, 4-shot & ECGDeli-h & 205 & 23.4 [17.4, 29.7] & 28.8 [26.7, 30.8] \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 211 & 14.7 [10.0, 19.8] & 6.2 [5.2, 7.3] \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 205 & 32.2 [25.6, 38.8] & 14.6 [13.0, 16.2] \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 205 & 17.6 [12.3, 22.8] & 16.9 [15.3, 18.6] \\
+CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & Uni-G & 211 & 25.1 [18.9, 31.6] & 11.3 [9.9, 12.8] \\
+CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli & 205 & 27.8 [21.6, 34.4] & 23.6 [21.8, 25.5] \\
+CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli-h & 205 & 27.3 [20.8, 33.6] & 23.0 [21.2, 25.0] \\
+LVH & Clinical rule & Uni-G & 211 & 5.7 [2.8, 9.1] & 1.1 [0.7, 1.6] \\
+LVH & Clinical rule & ECGDeli & 205 & 30.7 [23.7, 38.0] & 14.5 [13.0, 16.2] \\
+LVH & Clinical rule & ECGDeli-h & 205 & 30.7 [23.6, 37.7] & 20.0 [18.2, 21.9] \\
+LVH & Logistic regression & Uni-G & 211 & 8.1 [4.5, 12.1] & 2.5 [1.8, 3.2] \\
+LVH & Logistic regression & ECGDeli & 205 & 22.0 [16.4, 27.7] & 14.5 [12.9, 16.0] \\
+LVH & Logistic regression & ECGDeli-h & 205 & 15.1 [10.6, 20.1] & 10.2 [8.8, 11.6] \\
+LVH & Gradient boosting & Uni-G & 211 & 9.5 [5.5, 14.1] & 2.8 [2.0, 3.6] \\
+LVH & Gradient boosting & ECGDeli & 205 & 18.5 [12.9, 24.9] & 12.5 [10.9, 14.2] \\
+LVH & Gradient boosting & ECGDeli-h & 205 & 14.6 [9.7, 20.2] & 9.0 [7.8, 10.3] \\
+LVH & Qwen3-4B, 0-shot & Uni-G & 211 & 18.5 [13.2, 24.1] & 10.4 [9.0, 11.8] \\
+LVH & Qwen3-4B, 0-shot & ECGDeli & 205 & 13.2 [8.5, 18.1] & 19.8 [18.0, 21.6] \\
+LVH & Qwen3-4B, 0-shot & ECGDeli-h & 205 & 24.4 [18.4, 30.8] & 27.0 [25.0, 29.0] \\
+LVH & Qwen3-4B, 4-shot & Uni-G & 211 & 13.3 [8.6, 18.2] & 7.1 [5.9, 8.4] \\
+LVH & Qwen3-4B, 4-shot & ECGDeli & 205 & 10.7 [6.4, 15.2] & 12.1 [10.7, 13.6] \\
+LVH & Qwen3-4B, 4-shot & ECGDeli-h & 205 & 13.7 [9.1, 18.6] & 18.2 [16.4, 19.9] \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 211 & 8.5 [4.9, 12.6] & 6.4 [5.3, 7.6] \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 205 & 13.7 [9.1, 18.6] & 17.9 [16.2, 19.7] \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 205 & 8.3 [4.9, 12.2] & 17.5 [15.9, 19.2] \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & Uni-G & 211 & 14.7 [10.0, 19.8] & 7.0 [5.8, 8.2] \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli & 205 & 28.8 [22.2, 35.9] & 11.8 [10.3, 13.3] \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli-h & 205 & 29.3 [22.7, 36.2] & 17.8 [16.0, 19.6] \\
+\end{longtable}

@@ -1,0 +1,138 @@
+\begin{longtable}{lllllcrr}
+\caption{All pre-specified contrasts of the flip rate from 12SL (difference in percentage points with 95\% patient-bootstrap interval; Holm adjustment over all contrasts). LR, logistic regression trained on 12SL. Intervals from the 2{,}000 pre-specified resamples; $p$-values from 100{,}000 patient-level resamples with the $+1$ correction. The last column is an exploratory check added later: Holm-adjusted $p$-values of a null-centred bootstrap-$t$ with a patient-level standard error; -- marks a contrast with zero standard error, for which no $t$ statistic exists.} \label{tab:contrastsall} \\
+\toprule
+Task & Pair & Contrast & Model & Shots & Difference, pp [95\% CI] & Holm $p$ & Holm $p$, bootstrap-$t$ \\
+\midrule
+\endfirsthead
+\caption[]{All pre-specified contrasts of the flip rate from 12SL (difference in percentage points with 95\% patient-bootstrap interval; Holm adjustment over all contrasts). LR, logistic regression trained on 12SL. Intervals from the 2{,}000 pre-specified resamples; $p$-values from 100{,}000 patient-level resamples with the $+1$ correction. The last column is an exploratory check added later: Holm-adjusted $p$-values of a null-centred bootstrap-$t$ with a patient-level standard error; -- marks a contrast with zero standard error, for which no $t$ statistic exists.} \\
+\toprule
+Task & Pair & Contrast & Model & Shots & Difference, pp [95\% CI] & Holm $p$ & Holm $p$, bootstrap-$t$ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +0.4 [+0.1, +0.6] & 0.018 & 0.821 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +0.7 [+0.4, +1.1] & 0.002 & 0.144 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +0.5 [+0.2, +0.8] & 0.002 & 0.331 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & \ensuremath{-}0.2 [\ensuremath{-}0.5, +0.1] & 1.000 & 1.000 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & \ensuremath{-}0.2 [\ensuremath{-}0.5, 0.0] & 1.000 & 1.000 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & \ensuremath{-}0.3 [\ensuremath{-}0.6, 0.0] & 1.000 & 1.000 \\
+CBBB & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & +0.5 [+0.2, +0.8] & 0.007 & 0.821 \\
+CBBB & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & +0.3 [+0.1, +0.5] & 0.104 & 1.000 \\
+CBBB & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & +0.4 [+0.1, +0.6] & 0.018 & 0.821 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & \ensuremath{-}2.4 [\ensuremath{-}3.1, \ensuremath{-}1.7] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & \ensuremath{-}85.7 [\ensuremath{-}87.4, \ensuremath{-}84.1] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & \ensuremath{-}6.9 [\ensuremath{-}8.1, \ensuremath{-}5.7] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}2.5 [\ensuremath{-}3.2, \ensuremath{-}1.8] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}86.4 [\ensuremath{-}88.0, \ensuremath{-}84.7] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}7.3 [\ensuremath{-}8.5, \ensuremath{-}6.1] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & \ensuremath{-}6.4 [\ensuremath{-}8.6, \ensuremath{-}4.1] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & \ensuremath{-}6.0 [\ensuremath{-}8.8, \ensuremath{-}3.2] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & \ensuremath{-}8.0 [\ensuremath{-}10.9, \ensuremath{-}5.1] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}1.7 [\ensuremath{-}2.6, \ensuremath{-}0.8] & 0.002 & 0.006 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}3.9 [\ensuremath{-}4.8, \ensuremath{-}3.0] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}3.6 [\ensuremath{-}4.6, \ensuremath{-}2.7] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & \ensuremath{-}13.3 [\ensuremath{-}15.2, \ensuremath{-}11.4] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & \ensuremath{-}18.1 [\ensuremath{-}20.4, \ensuremath{-}15.9] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & \ensuremath{-}19.9 [\ensuremath{-}22.1, \ensuremath{-}17.6] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & +8.5 [+7.1, +10.0] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & \ensuremath{-}66.8 [\ensuremath{-}69.2, \ensuremath{-}64.3] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & +12.0 [+9.9, +14.0] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & \ensuremath{-}0.1 [\ensuremath{-}1.0, +0.8] & 1.000 & 1.000 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & \ensuremath{-}82.8 [\ensuremath{-}84.6, \ensuremath{-}80.9] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & \ensuremath{-}3.5 [\ensuremath{-}4.9, \ensuremath{-}2.1] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & +8.1 [+6.8, +9.4] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & +8.1 [+6.8, +9.4] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & +8.1 [+6.8, +9.4] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}24.7 [\ensuremath{-}26.7, \ensuremath{-}22.7] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}40.8 [\ensuremath{-}43.0, \ensuremath{-}38.6] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}27.9 [\ensuremath{-}29.9, \ensuremath{-}25.9] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & +25.2 [+23.3, +27.1] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & +40.8 [+38.6, +43.0] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & +27.9 [+26.0, +29.9] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & +5.3 [+4.0, +6.7] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & \ensuremath{-}78.3 [\ensuremath{-}80.5, \ensuremath{-}76.1] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & +0.7 [\ensuremath{-}1.0, +2.3] & 1.000 & 1.000 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}2.3 [\ensuremath{-}3.0, \ensuremath{-}1.6] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}86.4 [\ensuremath{-}88.0, \ensuremath{-}84.8] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}7.4 [\ensuremath{-}8.5, \ensuremath{-}6.2] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}2.0 [\ensuremath{-}3.5, \ensuremath{-}0.6] & 0.129 & 0.154 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}3.6 [\ensuremath{-}5.3, \ensuremath{-}1.8] & 0.004 & 0.003 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}3.8 [\ensuremath{-}5.2, \ensuremath{-}2.3] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & \ensuremath{-}4.2 [\ensuremath{-}5.8, \ensuremath{-}2.7] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & \ensuremath{-}6.6 [\ensuremath{-}9.2, \ensuremath{-}4.2] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & \ensuremath{-}9.4 [\ensuremath{-}11.7, \ensuremath{-}7.1] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & \ensuremath{-}7.9 [\ensuremath{-}9.9, \ensuremath{-}6.0] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & \ensuremath{-}16.0 [\ensuremath{-}18.8, \ensuremath{-}13.3] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & +0.6 [\ensuremath{-}2.1, +3.4] & 1.000 & 1.000 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & +12.6 [+11.0, +14.2] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & \ensuremath{-}51.8 [\ensuremath{-}54.3, \ensuremath{-}49.4] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & +16.5 [+14.5, +18.7] & 0.002 & 0.001 \\
+CBBB & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & +2.5 [+1.4, +3.6] & 0.003 & 0.002 \\
+CBBB & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & \ensuremath{-}70.7 [\ensuremath{-}73.1, \ensuremath{-}68.3] & 0.002 & 0.001 \\
+CBBB & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & +11.5 [+9.4, +13.5] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +13.7 [+12.1, +15.3] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +29.8 [+27.8, +31.9] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 0-shot & +18.7 [+17.0, +20.5] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & +0.1 [0.0, +0.2] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & 0.0 [0.0, +0.1] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-0.5B & 4-shot & 0.0 [0.0, +0.1] & 1.000 & 1.000 \\
+LVH & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & \ensuremath{-}0.8 [\ensuremath{-}1.2, \ensuremath{-}0.4] & 0.002 & 0.097 \\
+LVH & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & \ensuremath{-}1.1 [\ensuremath{-}1.6, \ensuremath{-}0.6] & 0.002 & 0.022 \\
+LVH & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen2.5-0.5B & -- & \ensuremath{-}1.1 [\ensuremath{-}1.6, \ensuremath{-}0.7] & 0.002 & 0.024 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & +11.5 [+9.7, +13.2] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & +15.7 [+13.2, +18.5] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 0-shot & +9.2 [+7.1, +11.4] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}2.9 [\ensuremath{-}3.7, \ensuremath{-}2.2] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}15.2 [\ensuremath{-}16.7, \ensuremath{-}13.6] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-0.5B & 4-shot & \ensuremath{-}10.6 [\ensuremath{-}11.9, \ensuremath{-}9.3] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & +4.2 [+2.5, +5.9] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & \ensuremath{-}0.6 [\ensuremath{-}3.5, +2.3] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 0-shot & \ensuremath{-}5.5 [\ensuremath{-}8.2, \ensuremath{-}2.8] & 0.002 & 0.002 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}3.7 [\ensuremath{-}5.4, \ensuremath{-}2.1] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}14.9 [\ensuremath{-}17.2, \ensuremath{-}12.6] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen2.5-1.5B & 4-shot & \ensuremath{-}23.6 [\ensuremath{-}25.9, \ensuremath{-}21.3] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & +3.2 [+1.5, +4.9] & 0.006 & 0.006 \\
+LVH & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & +4.2 [+1.6, +6.8] & 0.036 & 0.047 \\
+LVH & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen2.5-1.5B & -- & +14.8 [+11.9, +17.6] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & +8.6 [+7.1, +10.1] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & +7.3 [+5.0, +9.9] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 0-shot & +9.6 [+7.5, +11.7] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & +3.9 [+2.6, +5.2] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & \ensuremath{-}2.8 [\ensuremath{-}4.7, \ensuremath{-}0.9] & 0.087 & 0.100 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen2.5-1.5B & 4-shot & +6.4 [+4.4, +8.2] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & +0.5 [\ensuremath{-}1.1, +2.3] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & +3.0 [+1.0, +4.9] & 0.053 & 0.067 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 0-shot & \ensuremath{-}0.6 [\ensuremath{-}2.5, +1.3] & 1.000 & 1.000 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}13.6 [\ensuremath{-}15.3, \ensuremath{-}11.8] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}6.5 [\ensuremath{-}7.6, \ensuremath{-}5.4] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & SmolLM2-1.7B & 4-shot & \ensuremath{-}6.0 [\ensuremath{-}7.1, \ensuremath{-}4.8] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & +7.6 [+5.5, +9.7] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & \ensuremath{-}4.7 [\ensuremath{-}6.6, \ensuremath{-}2.7] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & SmolLM2-1.7B & -- & \ensuremath{-}5.8 [\ensuremath{-}7.8, \ensuremath{-}4.0] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & +6.1 [+4.7, +7.6] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & \ensuremath{-}0.3 [\ensuremath{-}2.5, +2.1] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 0-shot & +1.7 [\ensuremath{-}0.3, +3.6] & 1.000 & 1.000 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}0.4 [\ensuremath{-}1.5, +0.6] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}14.5 [\ensuremath{-}16.1, \ensuremath{-}12.9] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & SmolLM2-1.7B & 4-shot & \ensuremath{-}9.5 [\ensuremath{-}10.9, \ensuremath{-}8.2] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}1.0 [\ensuremath{-}2.6, +0.5] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}0.6 [\ensuremath{-}2.2, +0.9] & 1.000 & 1.000 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen3-4B & 0-shot & \ensuremath{-}1.1 [\ensuremath{-}2.8, +0.6] & 1.000 & 1.000 \\
+LVH & 12SL to Uni-G & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & \ensuremath{-}2.4 [\ensuremath{-}3.7, \ensuremath{-}1.1] & 0.008 & 0.010 \\
+LVH & 12SL to ECGDeli & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & +8.4 [+7.0, +9.9] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C1 order-avg. $-$ canonical & Qwen3-4B & 4-shot & +4.0 [+2.6, +5.3] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & \ensuremath{-}3.5 [\ensuremath{-}5.2, \ensuremath{-}1.7] & 0.003 & 0.002 \\
+LVH & 12SL to ECGDeli & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & \ensuremath{-}7.2 [\ensuremath{-}9.1, \ensuremath{-}5.3] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C2 4-shot $-$ 0-shot & Qwen3-4B & -- & \ensuremath{-}9.1 [\ensuremath{-}11.1, \ensuremath{-}6.9] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & +7.1 [+5.7, +8.6] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & +3.4 [+1.2, +5.5] & 0.053 & 0.067 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen3-4B & 0-shot & +15.1 [+12.7, +17.1] & 0.002 & 0.001 \\
+LVH & 12SL to Uni-G & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & +2.3 [+1.1, +3.4] & 0.003 & 0.004 \\
+LVH & 12SL to ECGDeli & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & +5.2 [+3.4, +7.1] & 0.002 & 0.001 \\
+LVH & 12SL to ECGDeli-h & C3 order-avg. LLM $-$ LR & Qwen3-4B & 4-shot & +11.1 [+9.0, +13.1] & 0.002 & 0.001 \\
+\end{longtable}
