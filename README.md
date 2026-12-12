@@ -62,6 +62,14 @@ PDF and PNG in `figures/`, and run logs in `logs/`. After the test run, the last
 every number and table used in the paper as LaTeX (`outputs/manuscript/`), formatted from the CSV tables and nothing
 else.
 
+Two analyses were added after the test run and are not part of the frozen protocol; both are marked in the notebook:
+
+- The p-values of the pre-specified contrasts use 100,000 patient-level bootstrap resamples (`N_BOOT_P`), because the
+  2,000 resamples fixed in the protocol cannot resolve p-values small enough for a Holm adjustment over 120 contrasts.
+  All estimates and confidence intervals still use the frozen 2,000 resamples.
+- An exploratory order average on the logit scale (`aggl`) is reported next to the pre-specified average of
+  probabilities. No pre-specified contrast uses it.
+
 ## Data
 
 The notebook downloads the data from PhysioNet and verifies every file against its published SHA-256 hash:
