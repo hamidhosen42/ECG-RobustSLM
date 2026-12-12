@@ -181,8 +181,7 @@ The contributions of this study are the following:
 
 Figure~\ref{fig:design} summarises the design: the same recording is measured by three extractors, each version is
 written into the same prompt and scored by a frozen model, and the decision under one fixed threshold is compared
-between the reference extractor and each of the others. Figure~\ref{fig:method} shows this processing for one
-recording, and Algorithm~\ref{alg:workflow} lists the steps in order.
+between the reference extractor and each of the others. Algorithm~\ref{alg:workflow} lists the steps in order.
 
 \begin{figure}[t]
 \centering
@@ -273,14 +272,6 @@ label and by change of missingness
 \State Bootstrap-$t$ $p$-values; comparison of the ECGDeli definitions; audit of ties in Youden's $J$
 \end{algorithmic}
 \end{algorithm}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/Figure_2.png}
-\caption{Methodology for one recording: each extractor's measurements enter the same prompt template and a frozen
-model; the decision under a fixed threshold is compared with that for 12SL.}
-\label{fig:method}
-\end{figure}
 
 \subsection{Data, labels and splits}
 
@@ -389,7 +380,7 @@ for it and the prompt built from them: its QRS duration was \result{example|qrs|
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/Figure_3.png}
+\includegraphics[width=\textwidth]{figures/Figure_2.png}
 \caption{Example test recording (PTB-XL record \result{example|id}, \result{example|age}-year-old \result{example|sex};
 \result{example|statements}), chosen by a fixed rule. (A) ECG; (B) the 18 prompt items from each extractor
 (ECGDeli-h, harmonised); (C) the zero-shot prompt from 12SL.}
@@ -728,7 +719,7 @@ the Sokolow--Lyon voltage with 12SL fell from \result{agree|12sl->ecgdeli|sokolo
 
 \begin{figure}[t]
 \centering
-\figin{Figure_4.png}
+\figin{Figure_3.png}
 \caption{Agreement with 12SL (Bland--Altman; colour, recordings per bin). Statistics use all paired recordings; axes
 show the central 99\% (0.5th--99.5th percentiles). Coloured line, bias; dashed, 95\% limits of agreement; grey, zero.}
 \label{fig:ba}
@@ -736,7 +727,7 @@ show the central 99\% (0.5th--99.5th percentiles). Coloured line, bias; dashed, 
 
 \begin{figure}[t]
 \centering
-\figin{Figure_5.png}
+\figin{Figure_4.png}
 \caption{Distributions for 12SL, raw ECGDeli and harmonised ECGDeli (dashed); dotted lines, clinical cut-offs.}
 \label{fig:dist}
 \end{figure}
@@ -843,7 +834,7 @@ flipped.}
 
 \begin{figure}[t]
 \centering
-\figin{Figure_6.png}
+\figin{Figure_5.png}
 \caption{Paired flip rates from 12SL (95\% CI). Faded markers: AUROC with 12SL below 0.60.}
 \label{fig:flips}
 \end{figure}
@@ -881,7 +872,7 @@ presentations.}
 
 \begin{figure}[t]
 \centering
-\figin{Figure_7.png}
+\figin{Figure_6.png}
 \caption{Score $d$ in canonical against reversed order (12SL; axes show the central 99\%). Dashed lines, the two
 thresholds; points in the upper-left and lower-right quadrants change their decision.}
 \label{fig:order}
@@ -1070,7 +1061,7 @@ thus hold different quantities for ECGDeli; this does not show which program is 
 
 \begin{figure}[t]
 \centering
-\figin{Figure_8.png}
+\figin{Figure_7.png}
 \caption{Score margins after a change from 12SL to Uni-G (exploratory). Top (axes show the central 99\%): dashed,
 frozen threshold; dotted, matched threshold; triangles, flips. Bottom: flip rate by fifth of distance from the threshold.}
 \label{fig:margin}
