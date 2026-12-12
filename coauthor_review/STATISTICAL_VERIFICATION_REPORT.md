@@ -10,9 +10,7 @@ Final integrity audit, 2026-12-12. Every number below is read from output files.
 
 ## 2. CPU-only regeneration
 
-The analysis notebook was run from top to bottom (35 code cells, no error, 500 s) with torch, transformers, accelerate
-and huggingface_hub unavailable, writing to a separate folder. All 8,726 numbers written for the paper, all 28 result
-tables of the test run and all LaTeX tables were identical to the reported outputs.
+The analysis notebook was run from top to bottom (35 code cells, no error, 500 s) with torch, transformers, accelerate and huggingface_hub unavailable, writing to a separate folder. All 8,726 numbers written for the paper, all 28 result tables of the test run and all LaTeX tables were identical to the reported outputs.
 
 ## 3. Independent recomputation from raw data and score files
 
@@ -105,7 +103,7 @@ Tolerance for recomputed values: 5e-9 (tables are saved with ten significant dig
 
 ## 4. Every number in the main text
 
-`RESULT_PROVENANCE.csv`: 294 occurrences of 228 numbers in `main.tex`; 294 verified (displayed value = full-precision source value rounded once), 0 not verified. No number in the text is typed by hand: all come from `results_macros.tex`, which the notebook writes.
+`RESULT_PROVENANCE.csv`: 291 occurrences of 225 numbers in `main.tex`; 291 verified (displayed value = full-precision source value rounded once), 0 not verified. No number in the text is typed by hand: all come from `results_macros.tex`, which the notebook writes.
 
 ## 5. Contrasts
 

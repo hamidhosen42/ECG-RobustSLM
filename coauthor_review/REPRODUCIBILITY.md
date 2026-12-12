@@ -62,4 +62,4 @@ Run, from the repository root:
   identical to the reported outputs. (Four `val_*.csv` files in `outputs/tables/` come from the development run on the
   validation split and are not written by the test run.)
 - The independent verification: 80 checks, 118,757 comparisons, no failure.
-- The provenance check: all 294 numbers cited in the main text verified.
+- The provenance check: all 291 numbers cited in the main text verified.
