@@ -35,8 +35,12 @@ see whether its prediction changes.
 
 ## Running
 
-Everything is in one notebook, [`ECG_RobustSLM_experiments.ipynb`](ECG_RobustSLM_experiments.ipynb). It runs locally
-or on Google Colab or Kaggle; GPU stages need a T4 or L4 (an L4 or larger for the 4B model).
+Everything is in one notebook, [`notebook/ECG_RobustSLM_experiments.ipynb`](notebook/ECG_RobustSLM_experiments.ipynb).
+It runs locally or on Google Colab or Kaggle; GPU stages need a T4 or L4 (an L4 or larger for the 4B model). Opened
+locally from the `notebook/` folder, it reads `data/` and writes `outputs/` in the repository root.
+
+The committed notebook keeps the outputs of its final evaluation run: the GPU stages are off, so it reads the cached
+test-fold scores, checks them against the frozen protocol and regenerates every table and figure on CPU.
 
 Stages are switched on in section 1 of the notebook:
 
