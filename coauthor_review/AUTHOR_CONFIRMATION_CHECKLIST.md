@@ -14,7 +14,7 @@ Nothing below was filled in on the authors' behalf. Red `[PENDING: ...]` marks i
 | 8 | Research Topic 81705 and the fee waiver: the topic's dates have passed and the submission system shows the submission as delayed | open: confirm with the editorial office | first author | - |
 | 9 | Contribution-to-the-field statement (about 200 words), entered at submission | open | first author | submission form |
 | 10 | Licence of the code repository (no LICENSE file yet) | open | first author | GitHub |
-| 11 | Push of the final local commit; upload of the final notebook to Google Drive | open | first author | - |
+| 11 | Push of the two final local commits (the final notebook is already on Google Drive, 2026-12-12 22:40) | open | first author | - |
 | 12 | Whether to publish a further Zenodo version after the co-author review (version 2.0.0 is current) | decide after review | first author | Zenodo |
 
 ## Statements already in the manuscript (check that they are true)
