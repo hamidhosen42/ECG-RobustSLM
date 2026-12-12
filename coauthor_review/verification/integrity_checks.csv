@@ -1,0 +1,81 @@
+group,check,scope,n_tested,n_failed,detail
+data,ecg_id unique in PTB-XL,ptbxl_database.csv,21799,0,
+data,ecg_id unique in feature table,12sl,21799,0,
+data,ecg_id unique in feature table,unig,21795,0,
+data,ecg_id unique in feature table,ecgdeli,21799,0,
+data,paired cohort size,records measured by all three extractors,1,0,n = 21795
+data,no patient in more than one partition,train / val / test,18868,0,
+data,cohort table recomputed from PTB-XL metadata,"records, patients, positives, uncertain positives",18,0,
+scores,number of score files,outputs/scores,1,0,n = 360
+scores,ecg_id unique within every score file,360 files,360,0,
+scores,test files hold exactly the test fold; validation files exactly the frozen calibration records,360 files,360,0,
+scores,calibration records all lie in the validation fold (no test record used for thresholds),validation files,180,0,
+scores,scores finite,360 files,360,0,
+scores,d = log p(yes letter) - log p(no letter),360 files,360,0,
+scores,answer-letter mass = p(A) + p(B),360 files,360,0,
+scores,combined SHA-256 of the score files equals the value recorded before the final pass,360 files,1,0,847b4f85df11c590
+recomputation,"validation thresholds (Youden's J, first maximum in floating point)",language-model configurations,60,0,
+recomputation,configurations in which the frozen rule does not give the highest of tied thresholds (reported in Supplementary Table S29),"canonical, reversed and probability-average configurations",60,0,16 with ties; not highest in: LVH LLM:Qwen2.5-1.5B-Instruct:k4:canonical; LVH LLM:SmolLM2-1.7B-Instruct:k4:reversed
+recomputation,flip_neg equals the notebook's table,"exploratory: all language models, orders, shots, extractors",180,0,max diff 4.8e-11
+recomputation,flip_pos equals the notebook's table,"exploratory: all language models, orders, shots, extractors",180,0,max diff 4.8e-11
+recomputation,neg_to_pos equals the notebook's table,"exploratory: all language models, orders, shots, extractors",180,0,max diff 4.8e-11
+recomputation,pos_to_neg equals the notebook's table,"exploratory: all language models, orders, shots, extractors",180,0,max diff 4.8e-11
+recomputation,auroc equals the notebook's table,"performance: all language models, orders, shots, extractors",240,0,max diff 5.0e-11
+recomputation,sensitivity equals the notebook's table,"performance: all language models, orders, shots, extractors",240,0,max diff 5.0e-11
+recomputation,specificity equals the notebook's table,"performance: all language models, orders, shots, extractors",240,0,max diff 4.9e-11
+recomputation,correct_to_wrong equals the notebook's table,"robustness: all language models, orders, shots, extractors",180,0,max diff 0.0e+00
+recomputation,flip_rate equals the notebook's table,"robustness: all language models, orders, shots, extractors",180,0,max diff 5.0e-11
+recomputation,wrong_to_correct equals the notebook's table,"robustness: all language models, orders, shots, extractors",180,0,max diff 0.0e+00
+relations,no flip unless |change in d| >= |d_ref - threshold|,"language models, canonical and reversed",108,0,
+recomputation,"clinical rule: sensitivity, specificity and flip rate from the raw feature tables, with the published inequalities","CBBB and LVH; 12SL, Uni-G, ECGDeli",16,0,[]
+relations,flip rate = negative-to-positive + positive-to-negative,198 rows,198,0,
+relations,"flip rate = |change in positive rate| + 2 min(a, b)",198 rows,198,0,
+relations,flip rate >= |change in positive rate|,198 rows,198,0,
+relations,flip rate >= |change in accuracy|,198 rows,198,0,
+relations,flip rate <= share of recordings whose score change reaches the margin,198 rows,198,0,
+relations,flip rate = prevalence-weighted mean of the flip rates among positives and negatives,198 rows,198,0,
+relations,change in accuracy = (wrong-to-correct - correct-to-wrong) / n,198 rows,198,0,
+relations,flips among positives = their two directional shares; same for negatives,198 rows,396,0,
+relations,sensitivity change equals directional shares among positives; specificity among negatives,198 rows,396,0,
+relations,missingness groups partition the test fold,198 rows,198,0,
+relations,flip rate = weighted mean over the two missingness groups,198 rows,198,0,
+relations,margin fifths partition the test fold (sizes differ by at most one) and average to the flip rate,198 x 5 groups,198,0,
+relations,matched positive rate within one tied-score step of the reference rate,198 rows,198,0,"exact in 193, largest gap 0.0023"
+intervals,auroc: lower <= upper,test_performance,376,0,
+intervals,auroc: point estimate inside its interval,test_performance,376,0,
+intervals,balanced_accuracy: lower <= upper,test_performance,376,0,
+intervals,balanced_accuracy: point estimate inside its interval,test_performance,376,0,
+intervals,flip_rate: lower <= upper,extractor_robustness,376,0,
+intervals,flip_rate: point estimate inside its interval,extractor_robustness,376,0,
+intervals,delta_auroc: lower <= upper,extractor_robustness,376,0,
+intervals,delta_auroc: point estimate inside its interval,extractor_robustness,376,0,
+intervals,matched_flip_rate: lower <= upper,exploratory,198,0,
+intervals,matched_flip_rate: point estimate inside its interval,exploratory,198,0,
+intervals,flip_pos: lower <= upper,exploratory,198,0,
+intervals,flip_pos: point estimate inside its interval,exploratory,198,0,
+intervals,flip_neg: lower <= upper,exploratory,198,0,
+intervals,flip_neg: point estimate inside its interval,exploratory,198,0,
+intervals,dacc: lower <= upper,exploratory,198,0,
+intervals,dacc: point estimate inside its interval,exploratory,198,0,
+contrasts,number of contrasts,pre-specified (four protocol models),1,0,n = 120
+contrasts,Holm adjustment of the percentile p-values recomputed,pre-specified (four protocol models),120,0,
+contrasts,Holm adjustment of the bootstrap-t p-values recomputed,pre-specified (four protocol models),120,0,
+contrasts,"contrasts with Holm p < 0.05, percentile bootstrap",pre-specified (four protocol models),1,0,97
+contrasts,"contrasts with Holm p < 0.05, bootstrap-t",pre-specified (four protocol models),1,0,91
+contrasts,bootstrap-t significant only where the percentile bootstrap is,pre-specified (four protocol models),1,0,
+contrasts,interval contains the estimate; lower <= upper,pre-specified (four protocol models),120,0,
+contrasts,"p-values within (0, 1]; smallest attainable 1/100001 or 2/100001",pre-specified (four protocol models),120,0,"min 2e-05, 1e-05"
+contrasts,no contrast without a t statistic; no resample left out,pre-specified (four protocol models),120,0,
+contrasts,each contrast equals the difference of the two flip rates it names,pre-specified (four protocol models),120,0,
+contrasts,number of contrasts,Phi-4-mini (own family),1,0,n = 30
+contrasts,Holm adjustment of the percentile p-values recomputed,Phi-4-mini (own family),30,0,
+contrasts,Holm adjustment of the bootstrap-t p-values recomputed,Phi-4-mini (own family),30,0,
+contrasts,"contrasts with Holm p < 0.05, percentile bootstrap",Phi-4-mini (own family),1,0,18
+contrasts,"contrasts with Holm p < 0.05, bootstrap-t",Phi-4-mini (own family),1,0,18
+contrasts,bootstrap-t significant only where the percentile bootstrap is,Phi-4-mini (own family),1,0,
+contrasts,interval contains the estimate; lower <= upper,Phi-4-mini (own family),30,0,
+contrasts,"p-values within (0, 1]; smallest attainable 1/100001 or 2/100001",Phi-4-mini (own family),30,0,"min 2e-05, 1e-05"
+contrasts,no contrast without a t statistic; no resample left out,Phi-4-mini (own family),30,0,
+contrasts,each contrast equals the difference of the two flip rates it names,Phi-4-mini (own family),30,0,
+protocol,SHA-256 of outputs/protocol_frozen.json,file,1,0,
+protocol,frozen before the first test-fold score was written,frozen_at against outputs/logs/llm_timing.csv,1,0,frozen_at 2026-12-11 19:51:10 UTC
