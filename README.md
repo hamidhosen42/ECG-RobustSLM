@@ -63,7 +63,7 @@ PDF and PNG in `figures/`, and run logs in `logs/`. After the test run, the last
 every number and table used in the paper as LaTeX (`outputs/manuscript/`), formatted from the CSV tables and nothing
 else.
 
-Three things were added after the test run and are not part of the frozen protocol; all are marked in the notebook:
+Four things were added after the test run and are not part of the frozen protocol; all are marked in the notebook:
 
 - The p-values of the pre-specified contrasts use 100,000 patient-level bootstrap resamples (`N_BOOT_P`), because the
   2,000 resamples fixed in the protocol cannot resolve p-values small enough for a Holm adjustment over 120 contrasts.
@@ -75,6 +75,8 @@ Three things were added after the test run and are not part of the frozen protoc
   model and revision were fixed before any of its scores were computed. It is scored with the frozen prompts, records
   and threshold rule, reported in separate tables, and its contrasts form their own family with a separate Holm
   adjustment. The frozen model list and the 120 pre-specified contrasts are unchanged.
+- An exploratory sensitivity analysis with thresholds at 90% specificity on the validation negatives instead of
+  Youden's J (`SPEC_TARGET`). No pre-specified result uses these thresholds.
 
 ## Data
 
