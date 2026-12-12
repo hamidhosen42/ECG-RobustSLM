@@ -82,7 +82,9 @@
 | Primary endpoint | Paired flip rate: share of test recordings whose decision differs between 12SL and another extractor |
 | Uncertainty | 95% intervals from 2,000 patient-level bootstrap resamples; 120 pre-specified contrasts with Holm adjustment |
 
-![Example recording, its measurements from each extractor, and the prompt](manuscript/figures/Figure_2.png)
+![Methodology for one recording](manuscript/figures/Figure_2.png)
+
+![Example recording, its measurements from each extractor, and the prompt](manuscript/figures/Figure_3.png)
 
 ## Workflow
 
@@ -154,9 +156,9 @@ equals that with 12SL. A diagnostic, not a deployment rule.
 - **Matched positive rate (exploratory).** Over all 198 combinations of method, configuration and change of
   extractor, resetting the threshold lowered the flip rate in 89 and raised it in 84.
 
-![Paired flip rates from 12SL to each other extractor](manuscript/figures/Figure_5.png)
+![Paired flip rates from 12SL to each other extractor](manuscript/figures/Figure_6.png)
 
-![Score margins and flips after a change from 12SL to Uni-G](manuscript/figures/Figure_7.png)
+![Score margins and flips after a change from 12SL to Uni-G](manuscript/figures/Figure_8.png)
 
 ## What was fixed in advance and what was added later
 
@@ -195,7 +197,7 @@ None of these changes a score, a threshold or a pre-specified estimate.
 ```
 notebook/ECG_RobustSLM_experiments.ipynb   the complete analysis, executed, with outputs
 manuscript/                                main.tex, supplementary.tex, references.bib, compiled PDFs
-manuscript/figures/                        Figure_1.png ... Figure_7.png, Figure_S1.png (300 dpi) and the Figure 1 source
+manuscript/figures/                        Figure_1.png ... Figure_8.png, Figure_S1.png (300 dpi) and the Figure 1 and 2 sources
 manuscript/tables/, results_macros.tex     LaTeX tables and every number of the paper, written by the notebook
 data/raw/ptbxl/                            PTB-XL metadata, labels and the one waveform shown in Figure 2
 data/raw/ptbxlplus/                        PTB-XL+ feature tables of 12SL, Uni-G and ECGDeli

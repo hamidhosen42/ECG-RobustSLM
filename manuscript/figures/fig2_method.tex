@@ -1,0 +1,133 @@
+% Figure 2: methodology pipeline. Compile with pdflatex in this folder (standalone), then export the PDF as Figure_2.png
+% (300 dpi at 180 mm width: pdftoppm -png -singlefile -scale-to-x 2126 -scale-to-y -1 fig2_method.pdf Figure_2).
+% The trace is lead V1 of PTB-XL record 172, as in Figure 1. Numbers are read from ../results_macros.tex.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,siunitx}
+\sisetup{mode=text, reset-text-family=false, reset-text-series=false}
+\input{../results_macros.tex}
+\newcommand{\grp}[1]{\num[group-separator={,},group-minimum-digits=4]{#1}}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{ink}{HTML}{1A1A1A}\definecolor{ink2}{HTML}{5F5F5F}\definecolor{rule}{HTML}{B4B4B4}
+\definecolor{sl}{HTML}{257DE0}\definecolor{ug}{HTML}{F47230}\definecolor{dl}{HTML}{00B894}\definecolor{qm}{HTML}{6A4CE2}
+\definecolor{c1}{HTML}{2F6DB5}\definecolor{c2}{HTML}{6B4FB8}\definecolor{c3}{HTML}{3D4A5C}\definecolor{c4}{HTML}{2E8B57}
+\definecolor{cb}{HTML}{D9822B}\definecolor{ct}{HTML}{2A8C8C}\definecolor{cr}{HTML}{C0392B}
+\begin{document}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{tikzpicture}[x=1mm, y=1mm, text=ink, line cap=round, line join=round,
+  every node/.style={inner sep=0pt, outer sep=0pt, font=\fontsize{6.8}{8.2}\selectfont},
+  tt/.style={font=\fontsize{7.8}{9.4}\selectfont\bfseries},
+  bt/.style={font=\fontsize{7.2}{8.6}\selectfont\bfseries},
+  sm/.style={font=\fontsize{6.4}{7.7}\selectfont, text=ink2},
+  flow/.style={-{Stealth[length=1.7mm, width=1.4mm]}, draw=ink, line width=0.6pt},
+  box/.style={rounded corners=1.6pt, line width=0.6pt},
+  inner/.style={box, minimum height=13mm, align=center, text width=#1, inner sep=0.6mm},
+  inner/.default=13.4mm]
+
+\useasboundingbox (0,-7.5) rectangle (177,93);
+
+%======================================================================================== input
+\draw[box, draw=c1, fill=c1!6] (0,52) rectangle (20,92);
+\node[tt] at (10,88) {Input};
+\fill[white] (1.6,72) rectangle (18.4,84);
+\begin{scope}[xscale=0.64, shift={(3.6,28)}]
+\draw[draw=ink, line width=0.5pt] plot coordinates {(0.00,50.28) (0.40,50.45) (0.50,50.25) (0.70,50.97) (0.90,51.77) (1.00,52.78) (1.10,53.63) (1.20,53.74) (1.30,53.18) (1.40,51.75) (1.50,50.56) (1.60,50.16) (1.80,49.84) (2.20,49.62) (2.60,49.34) (3.00,48.95) (3.20,48.70) (3.40,48.75) (3.60,49.03) (3.80,49.45) (4.00,49.85) (4.30,50.09) (5.00,50.08) (6.00,50.14) (6.50,50.25) (6.90,49.94) (7.10,49.83) (7.40,50.01) (7.80,50.19) (8.00,49.98) (8.20,50.54) (8.40,51.55) (8.50,52.55) (8.60,53.30) (8.70,53.34) (8.80,52.86) (8.90,51.35) (9.00,50.24) (9.20,49.63) (9.60,49.48) (10.00,49.15) (10.40,48.79) (10.70,48.48) (10.90,48.52) (11.10,48.88) (11.40,49.51) (11.70,49.76) (12.20,49.87) (13.00,49.88) (13.80,49.93) (14.10,50.11) (14.50,49.75) (14.80,49.89) (15.40,50.18) (15.50,49.96) (15.70,50.80) (15.90,51.17) (16.00,52.17) (16.10,53.13) (16.20,53.42) (16.30,53.22) (16.40,52.03) (16.50,50.62) (16.70,49.78) (17.00,49.60) (17.50,49.38) (18.00,48.94) (18.20,48.73) (18.40,48.76) (18.70,49.20) (19.00,49.85) (19.30,50.12) (20.00,50.18) (21.00,50.16) (21.50,50.42) (22.00,50.07) (22.50,50.07) (23.00,50.09) (23.20,50.87) (23.40,51.62) (23.50,52.70) (23.60,53.58) (23.70,53.68) (23.80,53.05) (23.90,51.60) (24.00,50.45) (24.30,49.75) (24.90,49.42)};
+\end{scope}
+\node[sm, align=center, text=ink] at (10,67.6) {PTB-XL\\recording $r_i$};
+\node[sm, align=center] at (10,59.6) {test fold:\\\grp{\result{cohort|test|records}}\\recordings};
+
+\draw[flow] (20,72) -- (24,72);
+
+%======================================================================================== released measurements
+\draw[box, draw=c1, fill=c1!8] (24,52) rectangle (98,92);
+\node[tt] at (61,87.4) {Released measurements (PTB-XL+)};
+\node[sm] at (61,83.6) {three extractors on the same recordings; used as published};
+\foreach \x/\c/\name/\what in {33/sl/12SL/reference, 50.5/ug/Uni-G/Glasgow program, 68/dl/ECGDeli/open source,
+                               89/qm/ECGDeli-h/{mapped to 12SL}} {
+  \node[inner, draw=\c, fill=\c!14] (e\name) at (\x,71) {\textbf{\name}\\[0.6mm]{\fontsize{6.2}{7.4}\selectfont\color{ink2}\what}};
+}
+\draw[flow, draw=ink2, dash pattern=on 1.2pt off 1pt] (75.4,71) -- (81.4,71);
+\node[sm, anchor=south, align=center] at (78.4,72.4) {\fontsize{5.6}{6.6}\selectfont quantile\\\fontsize{5.6}{6.6}\selectfont map};
+% measurement vectors down to the prompt branch
+\foreach \x/\lab in {33/{\mathrm{12SL}}, 50.5/{\mathrm{Uni\text{-}G}}, 68/{\mathrm{ECGDeli}}, 89/{\mathrm{h}}} {
+  \draw[c2, line width=0.7pt] (\x,64.5) -- (\x,47);
+  \node[anchor=west, font=\fontsize{7.4}{9}\selectfont, text=c2] at (\x+1,57.6) {$x_i^{(\lab)}$};
+}
+\draw[c2, line width=0.7pt] (28.5,47) -- (89,47);
+\draw[-{Stealth[length=1.7mm, width=1.4mm]}, draw=c2, line width=0.7pt] (28.5,47) -- (28.5,32.6);
+
+%======================================================================================== baselines
+\draw[box, draw=cb, fill=cb!9] (104,60) rectangle (146,92);
+\node[tt] at (125,87.6) {Conventional baselines};
+\node[sm] at (125,83.8) {trained on 12SL, or published cut-offs};
+\draw[box, draw=cb!60, fill=white] (106,63) rectangle (144,80.5);
+\foreach \y/\txt in {76.6/{Clinical rules: QRS $\geq$ 120 ms,}, 73.6/{\hspace*{2mm}Sokolow--Lyon, Cornell},
+                     70.2/{Logistic regression}, 66.8/{Gradient boosting}} {
+  \node[anchor=base west, font=\fontsize{6.8}{8.2}\selectfont] at (108.8,\y) {\txt};
+}
+\foreach \y in {76.6,70.2,66.8} \fill[ink] (107.3,\y+0.8) circle (0.45);
+\draw[flow, draw=cb] (98,82) -- (104,82);
+
+%======================================================================================== prompt branch
+\draw[box, draw=c2, fill=c2!5, dash pattern=on 2.4pt off 1.6pt, line width=0.7pt] (16,6) rectangle (100,43);
+\node[inner=17mm, draw=c2, fill=c2!14] (p1) at (28.5,25) {\textbf{18 items as text}\\[0.6mm]{\fontsize{6.2}{7.4}\selectfont\color{ink2}rounded, with units}};
+\node[inner=17mm, draw=c2, fill=c2!14] (p2) at (49,25) {\textbf{Order}\\[0.6mm]{\fontsize{6.2}{7.4}\selectfont\color{ink2}canonical or reversed}};
+\node[inner=17mm, draw=c2, fill=c2!14] (p3) at (69.5,25) {\textbf{Demonstrations}\\[0.6mm]{\fontsize{6.2}{7.4}\selectfont\color{ink2}0 or 4, same extractor}};
+\node[inner=15mm, draw=c2, fill=c2!14] (p4) at (89.5,25) {\textbf{Answer letters}\\[0.6mm]{\fontsize{6.2}{7.4}\selectfont\color{ink2}A yes, B no; swap control}};
+\node[sm, text=c2, font=\fontsize{6.8}{8.2}\selectfont] at (58,38.6) {18 items per recording: age, sex, heart rate, intervals, amplitudes};
+\foreach \a/\b in {p1/p2, p2/p3, p3/p4} \draw[flow, draw=c2] (\a.east) -- (\b.west);
+\node[font=\fontsize{7.6}{9.2}\selectfont\bfseries, text=c2] at (58,10.4) {Prompt construction $T_c$ (one template for every extractor)};
+
+%======================================================================================== frozen language model
+\begin{scope}
+  \clip[rounded corners=1.6pt] (104,6) rectangle (146,52);
+  \fill[c3!8] (104,6) rectangle (146,52);
+  \fill[c3] (104,45) rectangle (146,52);
+\end{scope}
+\draw[box, draw=c3] (104,6) rectangle (146,52);
+% lock
+\draw[white, line width=0.75pt] (107.85,49.2) -- (107.85,49.9) arc[start angle=180, end angle=0, radius=1.2] -- (110.25,49.2);
+\fill[white, rounded corners=0.3pt] (107.1,46.4) rectangle (111,49.3);
+\node[anchor=west, font=\fontsize{7.6}{9.2}\selectfont\bfseries, text=white] at (112.4,48.4) {Frozen language model};
+\node[font=\fontsize{6.8}{8.2}\selectfont, align=center] at (125,40.6) {Qwen2.5-0.5B, Qwen2.5-1.5B,\\SmolLM2-1.7B, Qwen3-4B};
+\fill[c3!18, rounded corners=0.8pt] (110,32.2) rectangle (140,35.8);
+\node[font=\fontsize{6.6}{8}\selectfont] at (125,34) {post hoc: Phi-4-mini};
+\node[sm] at (125,29.4) {0.5--4B parameters; no fine-tuning};
+\draw[rule, line width=0.4pt] (107,26.8) -- (143,26.8);
+\node[font=\fontsize{8}{9.6}\selectfont] at (125,22.6) {score $d = z_{A} - z_{B}$};
+\node[sm] at (125,18.4) {logits of the two answer letters};
+\draw[rule, line width=0.4pt] (107,15.6) -- (143,15.6);
+\node[font=\fontsize{6.6}{8}\selectfont, align=center] at (125,11) {\textbf{Order averaging:} mean of\\$p_{\mathrm{yes}} = \sigma(d)$ over both orders};
+\draw[flow, draw=c2] (p4.east) -- (104,25);
+
+%======================================================================================== decision and comparison
+\draw[box, draw=ct, fill=ct!10] (150,62) rectangle (177,92);
+\node[tt] at (163.5,87.6) {Decision};
+\node[font=\fontsize{8.2}{9.8}\selectfont] at (163.5,81.4) {$\hat{y} = \mathbf{1}[\,s \geq \tau\,]$};
+\node[sm, align=center] at (163.5,73.4) {$\tau$: Youden's $J$ on\\validation data with\\12SL, then fixed for\\every extractor};
+\node[sm, align=center] at (163.5,65.2) {\fontsize{5.8}{7}\selectfont(rules: published cut-offs)};
+\draw[flow] (146,76) -- (150,76);
+\draw[flow] (142,52) -- (142,56.5) -- (156,56.5) -- (156,62);
+
+\draw[draw=c2, fill=c2!10, line width=0.6pt, line join=miter] (152,43.5) -- (163.5,52.5) -- (175,43.5) -- (163.5,34.5) -- cycle;
+\node[font=\fontsize{7}{8.4}\selectfont] at (163.5,43.6) {$\hat{y}^{(\mathrm{12SL})} \neq \hat{y}^{(e)}$\,?};
+\draw[flow] (163.5,62) -- (163.5,52.6);
+
+\node[box, draw=cr, fill=cr!12, minimum width=12.4mm, minimum height=11mm, align=center] (fl) at (154,15)
+  {\textbf{Flip}\\[0.4mm]{\fontsize{6}{7.2}\selectfont\color{ink2}decision}\\{\fontsize{6}{7.2}\selectfont\color{ink2}changed}};
+\node[box, draw=c4, fill=c4!12, minimum width=12.4mm, minimum height=11mm, align=center] (st) at (171,15)
+  {\textbf{Stable}\\[0.4mm]{\fontsize{6}{7.2}\selectfont\color{ink2}decision}\\{\fontsize{6}{7.2}\selectfont\color{ink2}kept}};
+\draw[flow] (152,43.5) -- (152,20.6);
+\draw[flow] (175,43.5) -- (175,20.6);
+\node[anchor=west, bt] at (152.9,36.5) {Yes};
+\node[anchor=east, bt] at (174.1,36.5) {No};
+\node[font=\fontsize{6.6}{8}\selectfont, align=center] at (163.5,4.4) {share of flips: \textbf{paired}\\\textbf{flip rate} (95\% CI)};
+
+%======================================================================================== note
+\draw[box, draw=rule, fill=black!3] (36,-7) rectangle (141,-1.6);
+\node[font=\fontsize{6.8}{8.2}\selectfont\itshape] at (88.5,-4.3) {Models, prompts and thresholds frozen; protocol hashed before the test fold was scored once.};
+
+\end{tikzpicture}
+\end{document}
