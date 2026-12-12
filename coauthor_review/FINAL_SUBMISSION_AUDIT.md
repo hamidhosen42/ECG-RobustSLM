@@ -68,11 +68,11 @@ extractor throughout. All PDF fonts are embedded.
 
 | Item | Value | Limit |
 |---|---|---|
-| Main text (Frontiers rule: body text and in-text citations) | 10,993 words | 12,000 |
+| Main text (Frontiers rule: body text and in-text citations) | 11,000 words | 12,000 |
 | Abstract | 337 words | 350 (no limit found on the journal pages; template value) |
-| Figures + tables | 14 | 15 |
+| Figures + tables (+ Algorithm 1) | 14 (15 with the algorithm) | 15 |
 | References | 46 | - |
-| Main PDF / supplement | 33 / 33 pages | - |
+| Main PDF / supplement | 34 / 33 pages | - |
 
 ## Remaining scientific issues (stated in the paper, not defects)
 

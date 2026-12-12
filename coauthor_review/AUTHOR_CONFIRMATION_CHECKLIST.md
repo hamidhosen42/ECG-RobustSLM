@@ -4,10 +4,10 @@ Nothing below was filled in on the authors' behalf. Red `[PENDING: ...]` marks i
 
 | # | Item | Status | Who | Where |
 |---|---|---|---|---|
-| 1 | Co-author name, affiliation, ORCID, e-mail; author order | open | co-author and first author | `main.tex` author block (`\Authors`, `\address`) |
-| 2 | Author contributions (CRediT roles for both authors) | open | both | `main.tex`, Author Contributions; also entered in the submission system |
-| 3 | Conflict of interest of the co-author | open (first author: none declared) | co-author | `main.tex`, Conflict of Interest Statement |
-| 4 | Funding | done: no funding (first author, 2026-12-12); co-author to confirm | co-author | `main.tex`, Funding |
+| 1 | Co-authors: names, affiliations and order added to `main.tex` (2026-12-12); ORCID iDs and e-mail addresses go into the submission system | partly done | co-authors | submission system |
+| 2 | Author contributions (CRediT roles for all three authors) | open | all authors | `main.tex`, Author Contributions; also entered in the submission system |
+| 3 | Conflict of interest of the co-authors (the statement now reads "The authors declare ...") | open: co-authors to confirm | co-authors | `main.tex`, Conflict of Interest Statement |
+| 4 | Funding | done: no funding (first author, 2026-12-12); co-authors to confirm | co-authors | `main.tex`, Funding |
 | 5 | Acknowledgments | done: none (first author, 2026-12-12) | - | section removed |
 | 6 | Generative AI statement | open: text describes the actual use; the author must add the version of each AI tool used and state what the authors themselves checked. Frontiers also asks this in the submission form | both | `main.tex`, Generative AI Statement |
 | 7 | Ethics statement, last sentence (no further approval needed for secondary analysis of public, pseudonymised data) | open: confirm with the institution's rules | first author | `main.tex`, Ethics Statement |
@@ -20,8 +20,7 @@ Nothing below was filled in on the authors' behalf. Red `[PENDING: ...]` marks i
 ## Statements already in the manuscript (check that they are true)
 
 - **Conflict of interest:** "The author declares that the research was conducted in the absence of any commercial or
-  financial relationships that could be construed as a potential conflict of interest." Change "author" to "authors"
-  once the co-author is added.
+  financial relationships that could be construed as a potential conflict of interest." Now in the plural ("The authors declare").
 - **Funding:** "The author declares that no financial support was received for the research or the publication of this
   article."
 - **Data availability:** PTB-XL 1.0.3 and PTB-XL+ 1.0.1 on PhysioNet (CC BY 4.0); code on GitHub (public); archive on
