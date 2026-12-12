@@ -263,8 +263,8 @@ commit.
 ## Archive
 
 The frozen protocol, the per-record scores and the result tables are also archived on Zenodo:
-[doi:10.5281/zenodo.25122667](https://doi.org/10.5281/zenodo.25122667) (all versions; version 2.0.0 is
-[doi:10.5281/zenodo.25127742](https://doi.org/10.5281/zenodo.25127742)).
+[doi:10.5281/zenodo.25122667](https://doi.org/10.5281/zenodo.25122667) (all versions; version 3.0.0 is
+[doi:10.5281/zenodo.25132792](https://doi.org/10.5281/zenodo.25132792)).
 
 ## Citation
 
