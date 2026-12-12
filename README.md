@@ -3,7 +3,7 @@
 Extractor-shift robustness of small language models for ECG classification: a paired study of prompt order and
 training-free aggregation on PTB-XL / PTB-XL+.
 
-> Status: experiments complete. The notebook in `notebook/` is the executed final run; the manuscript is in preparation.
+> Status: experiments and analysis complete. The notebook in `notebook/` is the executed final run.
 
 ## Overview
 
@@ -63,7 +63,8 @@ PDF and PNG in `figures/`, and run logs in `logs/`. After the test run, the last
 every number and table used in the paper as LaTeX (`outputs/manuscript/`), formatted from the CSV tables and nothing
 else.
 
-Four things were added after the test run and are not part of the frozen protocol; all are marked in the notebook:
+The following were added after the test run and are not part of the frozen protocol; all are marked in the notebook
+and are exploratory:
 
 - The p-values of the pre-specified contrasts use 100,000 patient-level bootstrap resamples (`N_BOOT_P`), because the
   2,000 resamples fixed in the protocol cannot resolve p-values small enough for a Holm adjustment over 120 contrasts.
@@ -77,6 +78,41 @@ Four things were added after the test run and are not part of the frozen protoco
   adjustment. The frozen model list and the 120 pre-specified contrasts are unchanged.
 - An exploratory sensitivity analysis with thresholds at 90% specificity on the validation negatives instead of
   Youden's J (`SPEC_TARGET`). No pre-specified result uses these thresholds.
+- Analyses of the flips from the saved scores (section 14e): the two directions of the flips and the change in the
+  share of positive decisions; the flip rate after a label-free reset of the threshold that restores this share
+  (fitted on the test scores, so a diagnostic and not a deployment rule); score margins; flips among positive and
+  negative recordings; and flips among recordings in which the two extractors differ in which items are missing.
+- A second set of p-values for the same contrasts from a null-centred bootstrap-t with a patient-level standard error
+  (`cluster_boot_t_p`), reported next to the percentile-bootstrap p-values. The significance marks still follow the
+  percentile p-values.
+- A label-free comparison of the ECGDeli measurement definitions with those of the commercial extractors
+  (section 14f), from the feature description and the feature tables released with PTB-XL+.
+- Further endpoints of Phi-4-mini from its saved scores. No model was scored again for any of these additions.
+
+## Reproducing the tables and figures without a GPU
+
+The per-record scores of every model are cached, so the evaluation needs no GPU and no model download:
+
+1. Install the packages in `requirements.txt` (Python 3.12).
+2. Put the archived run outputs (scores, frozen protocol, logs) under `outputs/`; without them the notebook runs only
+   the audit and the baselines.
+3. Leave all `RUN_LLM_*` switches off and run the notebook from top to bottom. It downloads PTB-XL and PTB-XL+ from
+   PhysioNet, verifies their SHA-256 hashes, checks the cached scores against `outputs/protocol_frozen.json`, and
+   writes every table (`outputs/tables/`, full precision), figure (`outputs/figures/`) and the LaTeX tables and
+   numbers of the paper (`outputs/manuscript/`). This takes about a quarter of an hour on a laptop.
+
+The notebook stops if the configuration no longer matches the frozen protocol. Random seeds are fixed (`SEED`), and
+`outputs/run_summary.json` records the package versions of the run. Result tables are written with full precision;
+numbers are rounded only when they are formatted for the paper.
+
+## Changes
+
+- Final analysis pass: exploratory analyses of the flips, bootstrap-t check of the contrasts, comparison of the
+  ECGDeli definitions, further Phi-4-mini endpoints; result tables written with full precision (one supplementary
+  table had rounded its flip rates twice); the AUROC heat map moved to the supplement and the figures renumbered.
+- Post-freeze replication with Phi-4-mini; fixed-specificity sensitivity analysis; logit-scale order average;
+  contrast p-values from 100,000 resamples.
+- Frozen protocol and test run of the four protocol models.
 
 ## Data
 
