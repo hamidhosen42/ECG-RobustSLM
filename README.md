@@ -3,7 +3,7 @@
 Extractor-shift robustness of small language models for ECG classification: a paired study of prompt order and
 training-free aggregation on PTB-XL / PTB-XL+.
 
-> Status: work in progress. Results will be added after the final test run under a frozen protocol.
+> Status: experiments complete. The notebook in `notebook/` is the executed final run; the manuscript is in preparation.
 
 ## Overview
 
@@ -52,6 +52,7 @@ Stages are switched on in section 1 of the notebook:
 | `RUN_LLM_CALIBRATION` | GPU | validation calibration set; decision thresholds are fixed here |
 | `FREEZE_PROTOCOL` | CPU | writes `outputs/protocol_frozen.json`: config, prompts, demonstrations, model revisions and data hashes |
 | `RUN_LLM_TEST` | GPU | test fold; refuses to run unless the frozen protocol matches the current configuration |
+| `RUN_LLM_REPLICATION` | GPU | one model from another family, added after the test run; same records, prompts and threshold rule, analysed in its own section |
 
 Splits follow the official PTB-XL stratified folds: folds 1–8 for training, fold 9 for validation and fold 10 for
 testing. Folds are assigned per patient. The test fold is not evaluated until the protocol is frozen, and LLM scores
@@ -62,13 +63,18 @@ PDF and PNG in `figures/`, and run logs in `logs/`. After the test run, the last
 every number and table used in the paper as LaTeX (`outputs/manuscript/`), formatted from the CSV tables and nothing
 else.
 
-Two analyses were added after the test run and are not part of the frozen protocol; both are marked in the notebook:
+Three things were added after the test run and are not part of the frozen protocol; all are marked in the notebook:
 
 - The p-values of the pre-specified contrasts use 100,000 patient-level bootstrap resamples (`N_BOOT_P`), because the
   2,000 resamples fixed in the protocol cannot resolve p-values small enough for a Holm adjustment over 120 contrasts.
   All estimates and confidence intervals still use the frozen 2,000 resamples.
 - An exploratory order average on the logit scale (`aggl`) is reported next to the pre-specified average of
   probabilities. No pre-specified contrast uses it.
+- A replication with a model from another family,
+  [microsoft/Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) (`REPLICATION_MODELS`). Its
+  model and revision were fixed before any of its scores were computed. It is scored with the frozen prompts, records
+  and threshold rule, reported in separate tables, and its contrasts form their own family with a separate Holm
+  adjustment. The frozen model list and the 120 pre-specified contrasts are unchanged.
 
 ## Data
 
