@@ -82,8 +82,10 @@ Four things were added after the test run and are not part of the frozen protoco
 
 The notebook downloads the data from PhysioNet and verifies every file against its published SHA-256 hash:
 
-- [PTB-XL v1.0.3](https://physionet.org/content/ptb-xl/1.0.3/): metadata and labels
-- [PTB-XL+ v1.0.1](https://physionet.org/content/ptb-xl-plus/1.0.1/): extractor feature tables
+- [PTB-XL v1.0.3](https://physionet.org/content/ptb-xl/1.0.3/) (https://doi.org/10.13026/kfzx-aw45): metadata and
+  labels, and the waveform of one recording, which is shown in the example figure and used for nothing else
+- [PTB-XL+ v1.0.1](https://physionet.org/content/ptb-xl-plus/1.0.1/) (https://doi.org/10.13026/g6h6-7g88): extractor
+  feature tables
 
 Both are distributed under CC BY 4.0. The data are not redistributed in this repository.
 
