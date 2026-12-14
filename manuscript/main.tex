@@ -36,7 +36,7 @@ $^{3}$Department of Computer Science and Engineering, North South University, Dh
 \onecolumn
 \firstpage{1}
 
-\title[Extractor shift in language models]{Extractor-Shift Robustness of Small Language Models for ECG
+\title[Extractor shift in language models]{Extractor-Shift Robustness of Small Language Models for Electrocardiogram
 Classification: A Paired Study of Prompt Order and Training-Free Aggregation}
 
 \author[\firstAuthorLast ]{\Authors}
@@ -48,11 +48,11 @@ Classification: A Paired Study of Prompt Order and Training-Free Aggregation}
 
 \begin{abstract}
 \section{}
-\textbf{Introduction:} Automated 12-lead ECG measurements differ between analysis programs, so a model that reads them may decide differently for the same recording. We measured how
+\textbf{Introduction:} Automated 12-lead electrocardiogram measurements differ between signal-processing programs, so a model that reads them may decide differently for the same recording. We measured how
 often this extractor shift changes the decisions of frozen small language models that classify text-serialised
 measurements.
 
-\textbf{Methods:} PTB-XL+ provides measurements of the same PTB-XL recordings from three extractors, 12SL, Uni-G
+\textbf{Methods:} PTB-XL+ provides measurements of the same recordings from three extractors: 12SL, Uni-G
 and open-source ECGDeli. We used 21{,}795 recordings, patient-wise folds and two tasks, complete bundle branch block (CBBB) and left ventricular hypertrophy (LVH). Four instruction-tuned models (0.5--4B
 parameters) were scored without fine-tuning from answer-letter logits, zero- and four-shot, with measurements in canonical or reversed order. Thresholds set on validation data with 12SL were
 applied unchanged to Uni-G, ECGDeli and label-free quantile-mapped ECGDeli. The protocol was frozen before test scoring; Phi-4-mini was added afterwards on the same fold. The primary endpoint was the paired flip rate, the share of decisions that change with the extractor.
@@ -62,8 +62,8 @@ applied unchanged to Uni-G, ECGDeli and label-free quantile-mapped ECGDeli. The 
 (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl|auroc-pt} CBBB zero-shot, \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt}
 LVH four-shot). Changing 12SL to Uni-G
 flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\%
-of these decisions, against at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for baselines. With the share of positive decisions
-restored on the test scores (exploratory), Qwen3-4B flipped
+of these decisions, against at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for baselines. With the positive-decision rate
+matched on the test scores (exploratory), Qwen3-4B flipped
 \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|matched}\% and
 \result{x|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|matched}\%. Reversing
 the measurement order flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl|orderflip-pt}\% of its zero-shot CBBB decisions, more than
@@ -84,6 +84,9 @@ flip rates should be reported with discrimination, and thresholds checked with t
  algorithms, robustness, prompt sensitivity, flip rate}
 
  \keyFont{ \section{Language style:} British English}
+
+ \keyFont{ \section{Manuscript size:} 11{,}119 words in the main text (Introduction to Conclusion, without captions,
+ tables and Algorithm~1); 7 figures, 6 tables and 1 algorithm}
 \end{abstract}
 
 %======================================================================================================================
@@ -338,7 +341,11 @@ Derived items are recomputed from the mapped raw values.
 
 Four openly licensed, ungated instruction-tuned models were used without any fine-tuning: Qwen2.5-0.5B-Instruct and
 Qwen2.5-1.5B-Instruct \citep{qwen25}, SmolLM2-1.7B-Instruct \citep{smollm2} and Qwen3-4B-Instruct-2507 \citep{qwen3}.
-Each model was pinned to a Hugging Face commit, recorded in the frozen protocol. Every prompt was scored with a single
+Each model was pinned to a Hugging Face commit, recorded in the frozen protocol. We chose openly licensed models of
+at most four billion parameters, used without fine-tuning and scored with one forward pass per prompt, because this
+matches a deployment on local hardware in which patient data stay on site and the model is not retrained; the reuse
+of the key--value cache for four-shot prompts (below) serves the same aim. The scoring itself ran on a data-centre
+GPU, and run time on local hardware was not measured. Every prompt was scored with a single
 forward pass and no text generation. With the model's chat template applied, the question ends in ``Answer:'' and the
 answer options are ``A. Yes'' and ``B. No''. We read the next-token logits $z_A$ and $z_B$ of the two answer letters
 and used their difference as the score:
@@ -396,7 +403,8 @@ Each recording was presented under the following conditions:
   folds. The demonstrations were drawn once per task with a fixed seed, among certain positives and negatives whose
   panel was complete in every extractor, and were always measured with the same extractor and written in the same
   order as the query. One set of demonstrations was used per task (Supplementary Table~S15), so the four-shot results
-  describe these particular prompts.
+  describe these particular prompts. Demonstrations and query form one user message, each demonstration followed by
+  its answer letter (Supplementary Methods).
   \item \textbf{Control:} for the reference extractor in canonical order, the answer letters were swapped (``A. No'',
   ``B. Yes'') and $d$ was negated, so that it still measures support for ``yes''. The swap leaves the measurements
   and their order unchanged; it changes which letter stands for which answer and, with it, which option is listed
@@ -410,7 +418,8 @@ The aggregated prediction averages $p_{\mathrm{yes}}$ over the canonical (can) a
 \end{equation}
 An exploratory alternative, added after the test run (Section~\ref{sec:deviations}), averages the scores instead,
 $\bar{d} = \tfrac{1}{2}(d^{\mathrm{can}} + d^{\mathrm{rev}})$, with its own threshold set by the same rule on the same
-validation scores.
+validation scores. Supplementary Table~S31 lists every scored condition with its research question, extractors and
+threshold rule, and the Supplementary Methods give the prompt templates verbatim.
 
 
 \subsection{Baselines}
@@ -482,8 +491,8 @@ test scores.
 \subsection{Post hoc check with a model from another family}\label{sec:replication}
 
 Three of the four protocol models come from one family. After the test results were known, we therefore scored one
-further model from a different developer, Phi-4-mini-instruct \citep{phi4mini}, with 3.8 billion parameters. This is a
-deviation from the frozen protocol. The model was loaded at one Hugging Face commit, pinned in the
+further model from a different developer, Phi-4-mini-instruct \citep{phi4mini}, with 3.8 billion parameters. This
+model lies outside the frozen protocol. It was loaded at one Hugging Face commit, pinned in the
 notebook (a pin that, unlike those of the protocol models, is not covered by the protocol hash); the scoring log shows
 no other candidate model, and its results are reported whatever they showed. The model received the
 frozen prompts, demonstrations, calibration and test recordings and numeric settings, and its thresholds were set on
@@ -589,7 +598,7 @@ and at or above zero, and adjusted with Holm's procedure \citep{Holm_1979} acros
 percentile-bootstrap approximation, not an exact test. The 2{,}000 resamples fixed
 in the protocol are too few for this adjustment: the smallest attainable $p$-value, about 0.001, exceeds 0.05 once it
 is multiplied by the number of contrasts. After the test run we therefore computed the $p$-values of the contrasts,
-and only these, from \result{ctr-nbootp} patient-level resamples. This is a deviation from the frozen protocol
+and only these, from \result{ctr-nbootp} patient-level resamples, a post hoc change to the frozen protocol
 (Section~\ref{sec:deviations}). Every interval still comes from the pre-specified 2{,}000 resamples, and the
 interpretation rests mainly on the effect sizes and intervals. Discrimination and extractor flips were
 recomputed without uncertain positives as a sensitivity analysis. A second sensitivity analysis, with thresholds
@@ -643,10 +652,12 @@ the source column of every panel item across extractors, the global durations of
 durations, and the signs of the wave amplitudes (Supplementary Tables~S25--S27), on all paired recordings and
 without labels.
 
-\subsection{Deviations from the frozen protocol}\label{sec:deviations}
+\subsection{Pre-specified protocol and post hoc analyses}\label{sec:deviations}
 
-The following analyses were added after the test results of the protocol models were known. None of them changed a
-score, a threshold, a point estimate or an interval of the pre-specified analysis.
+The models, prompts, thresholds and test configuration were fixed by the protocol hash, and the endpoints and
+contrasts C1--C3 by the analysis code committed before the freeze (Section~\ref{sec:freeze}). The following analyses were
+added after the test results of the protocol models were known. None of them changed a score, a threshold, a point
+estimate or an interval of the pre-specified analysis.
 \begin{itemize}
   \item \textbf{More resamples for the contrast $p$-values} (\result{ctr-nbootp} instead of 2{,}000); the $p$-values
   from 2{,}000 resamples are kept in the released table of contrasts.
@@ -1137,11 +1148,14 @@ point to differences of definition (Supplementary Tables~S25--S27): the commerci
 whereas ECGDeli delineates every beat and PTB-XL+ stores the median over beats \citep{Strodthoff_2023}; a global
 duration that spans all leads is expected to exceed one measured on a median beat; and in lead V1 the wave labels of
 ECGDeli do not follow the polarity convention of the commercial programs. These differences are in the released
-features, which we used without renaming or rescaling; we did not trace them in the ECGDeli source code. The quantile
+features, which we used without renaming or rescaling; we did not trace them in the ECGDeli source code. In
+signal-processing terms, the shift thus arises before any model sees the data: in the beat on which the fiducial
+points are located, in the way points from different leads are combined into one global value, and in the convention
+that names the waves of a lead. A language model that reads the measurements inherits all three. The quantile
 mapping removed the interval offsets and restored the CBBB discrimination of zero-shot Qwen3-4B, but a mapping of
 marginal distributions cannot restore agreement on individual recordings or recover information that a measurement
 does not share with the reference: rescaling the S amplitude of ECGDeli in V1, which was almost uncorrelated with
-that of 12SL, lowered the agreement of the Sokolow--Lyon voltage and the LVH discrimination of the rule and of
+that of 12SL ($r = \result{agree|12sl->ecgdeli|s_v1|r}$), lowered the agreement of the Sokolow--Lyon voltage and the LVH discrimination of the rule and of
 four-shot Qwen3-4B. A label-free reset of the threshold lowered the disagreement in some comparisons and not in others
 (Supplementary Table~S21) and cannot guarantee correct decisions. Measurements with shared definitions and
 recalibration on labelled recordings from the new software are further options that we did not test; earlier work
@@ -1168,47 +1182,51 @@ not test such a design.
 
 \subsection{Limitations}
 
-The study has several limitations. First, all recordings come from one archive collected in one country between 1989
-and 1996 and analysed retrospectively by three programs; the shift studied here is a change of measurement software on
-identical signals, and does not include the changes of hardware, filtering and population that accompany a change of
-device in practice. Second, the three extractors do not share the same measurement definitions: several ECGDeli quantities are not
-interchangeable with the commercial ones (Figure~\ref{fig:ba}; Supplementary Tables~S9, S10 and S25--S27). We have not
-checked any extractor against a manual reference, so we describe these differences as a lack of comparability, not as
-errors of one program, and report the Uni-G and ECGDeli comparisons separately. Third, the protocol contained four
-frozen models of up to four billion parameters, three of them from one model family, and only one discriminated both
-tasks. Phi-4-mini, from another family, was
-added after the test results were known and scored on the same test recordings, so it is not an independent
-replication, and the effects of demonstrations and of order averaging differed between the two models. We
-used one prompt format, one serialisation of 18 measurements, two tasks, and four demonstrations per task drawn once
-with a single seed. The demonstrations are not representative of the cohort: the two positive CBBB demonstrations
-were the two oldest of the four patients, and all four LVH demonstrations came from women (Supplementary Table~S15).
-Larger models, fine-tuned models, other prompt designs or other demonstrations may behave
-differently. Fourth, two presentation orders are the
-smallest possible permutation ensemble, chosen to keep the cost of scoring low. Fifth, the thresholds were fixed on
-12SL by design, and 12SL was the only reference: every flip rate is measured from 12SL, and the results may differ
-with another reference or in the opposite direction. Re-estimating the thresholds for each extractor
-needs labelled data measured with the new software, which an existing deployment does not have when the software
-changes. The difference
-from the baselines also depends on the threshold rule: with thresholds at \result{fs-spec}\% specificity it remained, in the best-discriminating configurations, for
-Qwen3-4B in both tasks and for Phi-4-mini in LVH, but not for Phi-4-mini in CBBB. The confidence intervals are
-conditional on the thresholds and do not include the uncertainty of estimating them, which is larger for the language
-models, whose calibration sets were smaller than the validation fold used for the baselines. Sixth, the labels are
-the diagnostic statements of PTB-XL. The rules we used are simplified proxies of the clinical criteria,
-\result{cohort|test|LVH_uncertain} of the \result{cohort|test|LVH_pos} LVH positives of the test fold are uncertain,
-and no imaging reference is available, so the LVH results measure agreement with ECG statements, not anatomical
-hypertrophy. Because CBBB and LVH are present in about 5\% and 10\% of the recordings, the flip rate is dominated by
-recordings without the condition; sensitivity, specificity, the direction of the flips and the flip rates by
-reference label (Supplementary Tables~S4, S5, S13 and S22) show how the positives are affected, with wide intervals
-because the test fold contains only \result{cohort|test|CBBB_pos} and \result{cohort|test|LVH_pos} of them. Seventh, PTB-XL and PTB-XL+ are public, so we cannot exclude that
-text derived from them was part of the pretraining data of the language models. Eighth, the reported run times are
-batched GPU throughput, not latency or energy use on local hardware. Ninth, the model
-panel was extended once after the validation pilot, before the freeze and before any test-fold data were seen. Finally, the $p$-values of the
-contrasts use more bootstrap resamples than the protocol specified, and the logit-scale average, the fixed-specificity
-thresholds, Phi-4-mini and the analyses of the flips are post hoc additions
-(Section~\ref{sec:deviations}); all are marked as such, and the pre-specified estimates and intervals are the primary
-summary. The matched positive rate uses a threshold fitted on the test scores. The bootstrap $p$-values are
-approximate: the bootstrap-$t$ check confirmed \result{stud-both} of the \result{ctr-sig} marked contrasts, and the
-remaining \result{stud-only-pct} should be read as not established.
+The limitations fall into five groups.
+\begin{itemize}
+  \item \textbf{Data and measurement source.} All recordings come from one archive collected in one country between
+  1989 and 1996 and analysed retrospectively by three programs. The shift studied here is a change of measurement
+  software on identical signals; it does not include the changes of hardware, filtering and population that accompany
+  a change of device in practice. The extractors do not share all measurement definitions, and several ECGDeli
+  quantities are not interchangeable with the commercial ones (Figure~\ref{fig:ba}; Supplementary Tables~S9, S10 and
+  S25--S27). No extractor was checked against a manual reference, so we describe these differences as a lack of
+  comparability, not as errors of one program. The reported run times are batched GPU throughput, not latency or
+  energy use on local hardware.
+  \item \textbf{Models, prompts and demonstrations.} The protocol contained four frozen models of up to four billion
+  parameters, three of them from one family, and only one discriminated both tasks. Phi-4-mini, from another family,
+  was added after the test results were known and scored on the same recordings, so it is not an independent
+  replication, and the effects of demonstrations and of order averaging differed between the two models. We used one
+  prompt format, one serialisation of 18 measurements, two tasks, two presentation orders (the smallest permutation
+  ensemble) and one set of four demonstrations per task, drawn once with a single seed. The demonstrations are not
+  representative of the cohort: the two positive CBBB demonstrations were the two oldest of the four patients, and
+  all four LVH demonstrations came from women (Supplementary Table~S15). Larger or fine-tuned models, other prompts
+  and other demonstrations may behave differently. PTB-XL and PTB-XL+ are public, so text derived from them may have
+  been part of the pretraining data of the models.
+  \item \textbf{Thresholds, calibration and input precision.} The thresholds were fixed on 12SL by design, and 12SL
+  was the only reference; the results may differ with another reference or in the opposite direction. Re-estimating
+  the thresholds for each extractor needs labelled data measured with the new software, which an existing deployment
+  does not have when the software changes. The excess of flips over the baselines depends on the threshold rule: with
+  thresholds at \result{fs-spec}\% specificity it remained, in the best-discriminating configurations, for Qwen3-4B in
+  both tasks and for Phi-4-mini in LVH, but not for Phi-4-mini in CBBB. The confidence intervals are conditional on
+  the thresholds and omit the uncertainty of estimating them, which is larger for the language models, whose
+  calibration sets were smaller than the validation fold of the baselines. The trained baselines received the
+  measurements at full precision and the language models as rounded text, so the inputs were not identical.
+  \item \textbf{Labels.} The targets are the diagnostic statements of PTB-XL, and the rules are simplified proxies of
+  the clinical criteria. \result{cohort|test|LVH_uncertain} of the \result{cohort|test|LVH_pos} LVH positives of the
+  test fold are uncertain and no imaging reference is available, so the LVH results measure agreement with ECG
+  statements, not anatomical hypertrophy. Because CBBB and LVH are present in about 5\% and 10\% of the recordings,
+  the flip rate is dominated by recordings without the condition; sensitivity, specificity, the direction of the
+  flips and the flip rates by reference label (Supplementary Tables~S4, S5, S13 and S22) show how the positives are
+  affected, with wide intervals because the test fold contains only \result{cohort|test|CBBB_pos} and
+  \result{cohort|test|LVH_pos} of them.
+  \item \textbf{Post hoc scope.} The model panel was extended once after the validation pilot, before the freeze and
+  before any test-fold data were seen. The $p$-values of the contrasts use more bootstrap resamples than the protocol
+  specified, and the logit-scale average, the fixed-specificity thresholds, Phi-4-mini and the analyses of the flips
+  are post hoc additions (Section~\ref{sec:deviations}); all are marked as such, and the pre-specified estimates and
+  intervals are the primary summary. The matched positive rate uses a threshold fitted on the test scores. The
+  bootstrap $p$-values are approximate: the bootstrap-$t$ check confirmed \result{stud-both} of the \result{ctr-sig}
+  marked contrasts, and the remaining \result{stud-only-pct} should be read as not established.
+\end{itemize}
 
 \subsection{Conclusion}
 
@@ -1240,13 +1258,14 @@ The authors declare that no financial support was received for the research or t
 \section*{Generative AI Statement}
 The authors declare that generative AI was used in the creation of this manuscript. Claude (Anthropic; Claude Opus 5.5
 and Claude Fable 5.2, used through the Claude Code application) assisted in writing and testing the analysis notebook,
-in searching the literature and checking the reference list, in drawing the figures, and in drafting and editing the
-text. ChatGPT (OpenAI) was used for a critical pre-submission review of the manuscript. The language models evaluated
+in searching the literature and checking the reference list, in writing the plotting code of the figures and the
+drawing code of Figure~\ref{fig:design}, and in drafting and editing the text; every figure is generated from this
+code and was checked by the authors. ChatGPT (OpenAI) was used for a critical pre-submission review of the manuscript. The language models evaluated
 in this study (Qwen2.5, SmolLM2, Qwen3 and Phi-4-mini) are the subject of the experiments and were not used to prepare
 the manuscript. Every reported number is written by the analysis notebook from the cached model scores and was checked
 by automated consistency tests and by an independent recomputation from the score files; the references were checked
-against publisher, proceedings or preprint records. \pending{To be completed by the authors: the ChatGPT model version,
-confirmation of the Claude versions, and a statement of what each author checked.} The authors take full
+against publisher, proceedings or preprint records. \pending{To be completed by the authors: the ChatGPT model version and a
+statement of what each author checked.} The authors take full
 responsibility for the content.
 
 \section*{Data Availability Statement}

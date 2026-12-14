@@ -32,6 +32,76 @@ cache reproduced the full prompts, and measured how far fp16 scores were from sc
 32-bit precision (Supplementary Table~\ref{tab:S2}). This is a check of the implementation on a few prompts, not a validation
 of the decisions.
 
+\subsection{Prompt templates}
+Each prompt consisted of a system message and one user message, passed through the chat template of the model with
+the generation prompt of the assistant turn appended; the score was read from the next-token logits of the two
+answer letters (Equation~4 of the main text). Supplementary Table~\ref{tab:S31} lists the conditions in which the
+templates were used. The system message was
+
+\begin{quote}\small
+You are an expert cardiologist. You are given automated measurements from a resting 10-second 12-lead ECG. Answer
+the multiple-choice question with a single letter.
+\end{quote}
+
+\noindent The zero-shot user message in canonical order was (Figure~2C of the main text shows a filled example):
+
+{\footnotesize
+\begin{verbatim}
+ECG measurements:
+- Age: <age> years
+- Sex: <male | female>
+- Heart rate: <value> bpm
+- P-wave duration: <value> ms
+- PR interval: <value> ms
+- QRS duration: <value> ms
+- QT interval: <value> ms
+- QTc (Bazett): <value> ms
+- R-wave amplitude in V1: <value> mV
+- S-wave depth in V1: <value> mV
+- R-wave amplitude in V5: <value> mV
+- R-wave amplitude in V6: <value> mV
+- R-wave amplitude in aVL: <value> mV
+- S-wave depth in V3: <value> mV
+- Sokolow-Lyon voltage (SV1 + max RV5/RV6): <value> mV
+- Cornell voltage (RaVL + SV3): <value> mV
+- T-wave amplitude in V5: <value> mV
+- T-wave amplitude in V6: <value> mV
+
+Question: <question>
+A. Yes
+B. No
+Answer:
+\end{verbatim}
+}
+
+\noindent Here \texttt{<question>} is ``Does this ECG show a complete bundle branch block (left or right)?'' for CBBB
+and ``Does this ECG show left ventricular hypertrophy?'' for LVH. Durations and the heart rate were written as whole
+numbers and amplitudes with two decimals; a missing value was written as ``not available'', and an age above 89 as
+``90 years or older''. In reversed order the 18 lines appear from the last to the first (T-wave amplitude in V6 first,
+age last). In the answer-letter control the options read ``A. No'' and ``B. Yes'', and the score was negated so that
+it still measures support for ``yes''. The four-shot user message was
+
+{\footnotesize
+\begin{verbatim}
+Here are 4 solved examples.
+
+Example 1
+<zero-shot block of demonstration 1> <A | B>
+
+  ... Examples 2 and 3 in the same form ...
+
+Example 4
+<zero-shot block of demonstration 4> <A | B>
+
+Now the new case.
+<zero-shot block of the query>
+\end{verbatim}
+}
+
+\noindent Each block is the zero-shot message above, and the letter after ``Answer:'' of a demonstration is its
+correct answer under the letters in use. The demonstrations are those of Supplementary Table~\ref{tab:S15}, in that
+order, and always share extractor, order of items and answer letters with the query.
+
 \subsection{Quantile mapping}
 The two empirical distribution functions of the mapping are each represented by 1{,}001 equally spaced quantiles
 estimated on the training folds. The map interpolates linearly between the paired quantiles. Quantiles of ECGDeli with
@@ -280,6 +350,33 @@ threshold used in all results.}
 divided by the number of prompts, not the latency of one query.}
 \label{tab:S30}
 \tabin{efficiency.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Scored conditions (test cases), each for both tasks. Language models: threshold by Youden's $J$ on the 12SL
+calibration scores of the same model and condition, applied unchanged to every extractor; trained baselines: the same
+rule on the whole validation fold; clinical rules: published cut-offs. The sensitivity analysis without uncertain
+positives re-evaluates the same scores. All four, 12SL, Uni-G, ECGDeli and ECGDeli-h (harmonised ECGDeli); RQ, research question; C1--C3, pre-specified
+contrasts.}
+\label{tab:S31}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.055\textwidth}p{0.2\textwidth}p{0.38\textwidth}p{0.14\textwidth}p{0.15\textwidth}@{}}
+\toprule
+ID & Condition & Prompt or method & Extractors & Used for \\
+\midrule
+TC-1 & Zero-shot, canonical order & 18 items in canonical order; A.~Yes, B.~No & All four & RQ1; C2 \\
+TC-2 & Zero-shot, reversed order & As TC-1, items in reverse order & All four & RQ2; TC-7 \\
+TC-3 & Zero-shot, letters swapped & As TC-1 with A.~No, B.~Yes; score negated & 12SL & RQ2 (control) \\
+TC-4 & Four-shot, canonical order & Four demonstrations and the query in one user message, same extractor and order & All four & RQ1, RQ3; C2 \\
+TC-5 & Four-shot, reversed order & As TC-4, demonstrations and query reversed & All four & RQ2; TC-7 \\
+TC-6 & Four-shot, letters swapped & As TC-4, letters swapped in demonstrations and query & 12SL & RQ2 (control) \\
+TC-7 & Order average & Mean $p_{\mathrm{yes}}$ of TC-1 and TC-2, or of TC-4 and TC-5, with its own threshold & All four & RQ4; C1, C3 \\
+TC-8 & Baselines & Clinical rules; logistic regression and gradient boosting trained on 12SL & All four & RQ1; C3 \\
+TC-9 & Post hoc additions & Phi-4-mini under TC-1 to TC-7; logit-scale order average; thresholds at \result{fs-spec}\%
+specificity & All four & Exploratory \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \clearpage

@@ -5,7 +5,7 @@
 [![Data: PTB-XL 1.0.3](https://img.shields.io/badge/data-PTB--XL%201.0.3-blue)](https://physionet.org/content/ptb-xl/1.0.3/)
 [![Data: PTB-XL+ 1.0.1](https://img.shields.io/badge/data-PTB--XL%2B%201.0.1-blue)](https://physionet.org/content/ptb-xl-plus/1.0.1/)
 
-## Extractor-Shift Robustness of Small Language Models for ECG Classification: A Paired Study of Prompt Order and Training-Free Aggregation
+## Extractor-Shift Robustness of Small Language Models for Electrocardiogram Classification: A Paired Study of Prompt Order and Training-Free Aggregation
 
 **Md. Hamid Hosen**<sup>1,*</sup>, **Md. Shihabuzzaman**<sup>2</sup> and **Md Saiyem Raiyan**<sup>3</sup>
 
