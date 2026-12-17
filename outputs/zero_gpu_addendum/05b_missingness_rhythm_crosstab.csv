@@ -1,0 +1,18 @@
+analysis,category,rhythm_code,n_total_test,n_in_changed_211,pct_of_changed_211,n_in_unchanged_1987,pct_of_unchanged_1987,pct_of_code_with_changed_miss,odds_ratio,fisher_exact_p
+post_hoc_exploratory_missingness_rhythm_crosstab,composite,NON_SR_RHYTHM,302,182,86.25592417,120,6.039255159,60.26490066,97.64195402,3.3527382e-150
+post_hoc_exploratory_missingness_rhythm_crosstab,composite,ANY_AFIB_AFLT_PACE,185,166,78.67298578,19,0.9562154001,89.72972973,382.0912281,4.593539413e-183
+post_hoc_exploratory_missingness_rhythm_crosstab,composite,ANY_AFIB_AFLT,157,143,67.77251185,14,0.7045797685,91.08280255,296.3644958,2.719417658e-153
+post_hoc_exploratory_missingness_rhythm_crosstab,composite,SR_FAMILY (SR/SARRH/SBRAD/STACH),1896,29,13.74407583,1867,93.96074484,1.529535865,0.01024149926,3.3527382e-150
+post_hoc_exploratory_missingness_rhythm_crosstab,composite,NO_RHYTHM_CODE_RECORDED,100,13,6.161137441,87,4.37845999,13,1.43387902,0.2252788664
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,AFIB,152,139,65.87677725,13,0.6542526422,91.44736842,293.1474359,1.248940876e-148
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,PACE,28,23,10.90047393,5,0.2516356316,82.14285714,48.49574468,8.059461153e-20
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,SR,1674,20,9.478672986,1654,83.24106694,1.19474313,0.02108168679,3.899216064e-107
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,STACH,82,8,3.791469194,74,3.724207348,9.756097561,1.018772467,0.850358218
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,AFLT,7,6,2.843601896,1,0.05032712632,85.71428571,58.12682927,4.722355089e-06
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,SVARR,14,2,0.9478672986,12,0.6039255159,14.28571429,1.574960128,0.6373161321
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,BIGU,8,2,0.9478672986,6,0.3019627579,25,3.159489633,0.1748428458
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,SVTAC,3,2,0.9478672986,1,0.05032712632,66.66666667,19.00478469,0.02578082633
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,SBRAD,64,1,0.4739336493,63,3.170608958,1.5625,0.1454270597,0.02759782566
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,PSVT,2,1,0.4739336493,1,0.05032712632,50,9.457142857,0.1828169193
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,SARRH,77,0,0,77,3.875188727,0,0,0.0005874571841
+post_hoc_exploratory_missingness_rhythm_crosstab,scp_rhythm,TRIGU,2,0,0,2,0.1006542526,0,0,1

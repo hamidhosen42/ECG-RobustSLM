@@ -1,0 +1,24 @@
+{
+  "status": "post_hoc_exploratory",
+  "elapsed_seconds": 26.76,
+  "seed": 2026,
+  "n_boot": 2000,
+  "python_version": "3.12.10",
+  "numpy_version": "2.5.2",
+  "pandas_version": "3.1.1",
+  "sklearn_version": "1.9.0",
+  "sha256_raw_matches": 0,
+  "sha256_lf_matches": 6,
+  "outputs_written": [
+    "00_sha256_lf_verification.csv",
+    "01_equalized_baselines.csv",
+    "02a_two_stage_bootstrap.csv",
+    "02b_two_stage_contrasts.csv",
+    "03_inductive_recalibration.csv",
+    "04a_mab_stratification.csv",
+    "04b_threshold_free_and_calibration.csv",
+    "05a_missingness_feature_drivers.csv",
+    "05b_missingness_rhythm_crosstab.csv",
+    "05c_missingness_flip_gaps.csv"
+  ]
+}

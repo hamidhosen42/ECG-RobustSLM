@@ -170,6 +170,30 @@ The candidate whose number of positive decisions is closest to that of the refer
 several such candidates the highest. Tied scores can prevent an exact match; Supplementary Table~\ref{tab:flipparts}
 gives the share of positive decisions that was reached.
 
+\subsection{Post hoc zero-GPU hardening audits}
+Five exploratory CPU-only audits were executed from the archived validation and test score files
+(\texttt{scripts/phase\_audit\_zero\_gpu.py}; outputs in \texttt{outputs/zero\_gpu\_addendum/},
+Python~3.12.10, scikit-learn~1.9.0, seed~2026) without re-scoring any language model or altering any frozen output:
+(i)~equalised logistic-regression and gradient-boosting baselines trained and evaluated on features rounded to the exact
+prompt text precision (1~bpm, 1~ms, 0.01~mV) and calibrated on the exact 327 (CBBB) and 600 (LVH) validation
+recordings used for the language models (Supplementary Table~\ref{tab:S32});
+(ii)~a two-stage unconditional patient-clustered bootstrap ($B = 2{,}000$) resampling both validation calibration patients
+(re-estimating Youden's~$J$ threshold in each draw) and test patients (Supplementary Table~\ref{tab:S33});
+(iii)~inductive label-free recalibration fitting the shifted threshold $\tau'_{\mathrm{ind}}$ strictly on unlabelled
+validation shifted scores to match the validation 12SL positive rate, then applying $\tau'_{\mathrm{ind}}$ unchanged
+to test fold~10 (Supplementary Table~\ref{tab:S34});
+(iv)~stratification of Qwen3-4B zero-shot flips by canonical 12SL answer-letter mass $m_{\mathrm{AB}}$
+($\ge 0.8$, $0.5$--$0.8$, $<0.5$), alongside threshold-free Spearman/Kendall rank stability, 10-bin expected calibration
+error (ECE), Brier score, paired McNemar exact tests of net accuracy change, and shared-threshold order flip rates
+(Supplementary Tables~\ref{tab:S35} and~\ref{tab:S36}); and
+(v)~cross-tabulation of the 211 test recordings with changed 12SL-to-Uni-G missingness against PTB-XL rhythm SCP codes
+(Fisher's exact test) and a $2 \times 2$ flip stratification by missingness change and atrial fibrillation, atrial
+flutter or paced rhythm (Supplementary Tables~\ref{tab:S37} and~\ref{tab:S38}).
+Because gradient boosting uses an internal random split for early stopping, its fixed CBBB raw-ECGDeli flip rate in the
+scikit-learn~1.9.0 addendum run is 92.1\% (2{,}025/2{,}198) compared with 92.2\% (2{,}026/2{,}198) in the main
+scikit-learn~1.10.0 build and 91.4\% in the Colab scikit-learn~1.6.1 environment; logistic regression, clinical rules
+and all language-model scores are identical across environments.
+
 \section{Supplementary Tables}
 
 \begin{table}[htbp]
@@ -377,6 +401,64 @@ TC-9 & Post hoc additions & Phi-4-mini under TC-1 to TC-7; logit-scale order ave
 specificity & All four & Exploratory \\
 \bottomrule
 \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Equalised baselines on 12SL$\to$Uni-G (post hoc, exploratory; scikit-learn~1.9.0): logistic regression and
+gradient boosting evaluated with full floating-point vs.\ prompt-rounded features (1~bpm, 1~ms, 0.01~mV) and calibrated
+on all 2{,}183 validation recordings vs.\ the exact 327 (CBBB) and 600 (LVH) language-model calibration subsets.
+Frozen, flip rate in the main scikit-learn~1.10.0 table; $^{\dagger}$model added post hoc.}
+\label{tab:S32}
+\adjustbox{max width=\textwidth}{\tabin{S32_equalized_baselines.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Two-stage unconditional patient-clustered bootstrap on 12SL$\to$Uni-G ($B = 2{,}000$; post hoc, exploratory):
+conditional 95\% CIs (fixed $\hat{\tau}$) against unconditional 95\% CIs propagating validation threshold estimation
+variance, width inflation ratio, and unconditional paired contrasts against equalised rounded logistic regression
+(LR$_{\text{eq}}$). $^{\dagger}$Model added post hoc.}
+\label{tab:S33}
+\adjustbox{max width=\textwidth}{\tabin{S33_two_stage_bootstrap.tex}}
+\end{table}
+
+\clearpage
+{\fontsize{7}{8.5}\selectfont\setlength{\tabcolsep}{3pt}\tabin{S34_inductive_recalibration.tex}}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Answer-letter probability mass ($m_{\mathrm{AB}}$) stratification for Qwen3-4B zero-shot test prompts
+(post hoc, exploratory): 12SL$\to$Uni-G, order-reversal (per-order and shared canonical threshold) and A/B letter-swap
+flip rates across $m_{\mathrm{AB}}$ strata defined on canonical 12SL prompts.}
+\label{tab:S35}
+\adjustbox{max width=\textwidth}{\tabin{S35_mab_stratification.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Threshold-free rank stability (Spearman $\rho$, Kendall $\tau$ between 12SL and Uni-G scores), raw 12SL
+calibration (Brier score, 10-bin ECE), paired McNemar net accuracy change on 12SL$\to$Uni-G, and order-reversal flip
+rates under per-order vs.\ shared canonical thresholds (post hoc, exploratory). $^{\dagger}$Model added post hoc.}
+\label{tab:S36}
+\adjustbox{max width=\textwidth}{\tabin{S36_threshold_free_calibration.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Rhythm SCP code enrichment among the 211 test recordings with changed 12SL-to-Uni-G panel missingness versus
+the 1{,}987 unchanged recordings (post hoc, exploratory; two-sided Fisher's exact test).}
+\label{tab:S37}
+\adjustbox{max width=\textwidth}{\tabin{S37_missingness_rhythm.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{12SL$\to$Uni-G flip rates (\%) stratified by missingness change and atrial fibrillation, atrial flutter or
+paced rhythm (AFIB/AFLT/PACE; post hoc, exploratory). Note the small unchanged-missingness AFIB/PACE subgroup ($n=19$).
+$^{\dagger}$Model added post hoc.}
+\label{tab:S38}
+\adjustbox{max width=\textwidth}{\tabin{S38_missingness_2x2.tex}}
 \end{table}
 
 \clearpage

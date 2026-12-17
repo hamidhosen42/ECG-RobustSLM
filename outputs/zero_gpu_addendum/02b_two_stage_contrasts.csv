@@ -1,0 +1,17 @@
+analysis,task,slm_method,comparator,pair,diff_obs_pp,cond_ci_lo_pp,cond_ci_hi_pp,uncond_ci_lo_pp,uncond_ci_hi_pp,uncond_excludes_zero,uncond_boot_p
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Qwen3-4B-Instruct-2507:k0:canonical,"LR@12sl (val=2183, float)",12sl->unig,14.60418562,12.92211417,16.33982264,13.10848664,21.93165548,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Qwen3-4B-Instruct-2507:k0:canonical,"LR@12sl (val=327, rounded)",12sl->unig,15.2411283,13.63001642,16.93404576,13.2238092,21.99741351,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Qwen3-4B-Instruct-2507:k4:canonical,"LR@12sl (val=2183, float)",12sl->unig,6.687898089,5.23488711,8.180301908,3.301124598,10.43444205,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Qwen3-4B-Instruct-2507:k4:canonical,"LR@12sl (val=327, rounded)",12sl->unig,7.324840764,5.996163391,8.807752758,3.181546624,10.48797977,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Phi-4-mini-instruct:k0:canonical,"LR@12sl (val=2183, float)",12sl->unig,4.32211101,3.02467869,5.59599636,2.82685655,6.267101157,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Phi-4-mini-instruct:k0:canonical,"LR@12sl (val=327, rounded)",12sl->unig,4.959053685,3.735508503,6.199927151,2.870094133,6.457740904,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Phi-4-mini-instruct:k4:canonical,"LR@12sl (val=2183, float)",12sl->unig,9.91810737,8.393354422,11.48474228,7.870638207,12.41486062,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,CBBB,LLM:Phi-4-mini-instruct:k4:canonical,"LR@12sl (val=327, rounded)",12sl->unig,10.55505005,9.008086851,12.10865562,8.005352242,12.51178127,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Qwen3-4B-Instruct-2507:k0:canonical,"LR@12sl (val=2183, float)",12sl->unig,8.189262966,6.644446249,9.71094234,6.266725755,10.12256015,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Qwen3-4B-Instruct-2507:k0:canonical,"LR@12sl (val=600, rounded)",12sl->unig,8.189262966,6.614906555,9.724277613,6.203064415,10.04592433,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Qwen3-4B-Instruct-2507:k4:canonical,"LR@12sl (val=2183, float)",12sl->unig,4.686078253,3.351417059,6.073337177,3.043829612,6.601344684,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Qwen3-4B-Instruct-2507:k4:canonical,"LR@12sl (val=600, rounded)",12sl->unig,4.686078253,3.346562641,6.053813519,2.972849562,6.648532572,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Phi-4-mini-instruct:k0:canonical,"LR@12sl (val=2183, float)",12sl->unig,3.639672429,2.367941712,5.027723341,1.038433014,4.979122273,True,0.004997501249
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Phi-4-mini-instruct:k0:canonical,"LR@12sl (val=600, rounded)",12sl->unig,3.639672429,2.358183994,5.023053565,0.9932167858,4.984251793,True,0.00299850075
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Phi-4-mini-instruct:k4:canonical,"LR@12sl (val=2183, float)",12sl->unig,4.731574158,3.355939804,6.064820651,3.273485045,6.175295089,True,0.0009995002499
+post_hoc_exploratory_two_stage_contrast,LVH,LLM:Phi-4-mini-instruct:k4:canonical,"LR@12sl (val=600, rounded)",12sl->unig,4.731574158,3.39171044,6.058036781,3.173036097,6.187454432,True,0.0009995002499

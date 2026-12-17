@@ -1,4 +1,4 @@
-\begin{thebibliography}{46}
+\begin{thebibliography}{53}
 \providecommand{\natexlab}[1]{#1}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
@@ -19,25 +19,27 @@ Abouelenin, A., Ashfaq, A., Atkinson, A., Awadalla, H., Bach, N., Bao, J.,
 \newblock {Phi-4-Mini} technical report: Compact yet powerful multimodal
   language models via mixture-of-{LoRAs}.
 \newblock \emph{arXiv preprint arXiv:2503.01743}
-  \doi{10.48550/arxiv.2503.01743}
+  \doi{10.48550/arXiv.2503.01743}
 \bibAnnoteFile{phi4mini}
-
-\bibitem[{Allal et~al.(2025)Allal, Lozhkov, Bakouch, Blázquez, Penedo,
-  Tunstall et~al.}]{smollm2}
-Allal, L.~B., Lozhkov, A., Bakouch, E., Blázquez, G.~M., Penedo, G., Tunstall,
-  L., et~al. (2025).
-\newblock {SmolLM2}: When smol goes big --- data-centric training of a fully
-  open small language model.
-\newblock In \emph{Second Conference on Language Modeling}
-\bibAnnoteFile{smollm2}
 
 \bibitem[{Bateni and Abdolali(2026)}]{bateni2026hybrid}
 Bateni, S. and Abdolali, M. (2026).
 \newblock Language models as interfaces, not oracles: A hybrid {LLM-ML} system
   for pediatric appendicitis.
 \newblock \emph{arXiv preprint arXiv:2606.19183}
-  \doi{10.48550/arxiv.2606.19183}
+  \doi{10.48550/arXiv.2606.19183}
 \bibAnnoteFile{bateni2026hybrid}
+
+\bibitem[{Ben~Allal et~al.(2025)Ben~Allal, Lozhkov, Bakouch, Bl{\'a}zquez,
+  Penedo, Tunstall et~al.}]{smollm2}
+Ben~Allal, L., Lozhkov, A., Bakouch, E., Bl{\'a}zquez, G.~M., Penedo, G.,
+  Tunstall, L., et~al. (2025).
+\newblock {SmolLM2}: When smol goes big --- data-centric training of a fully
+  open small language model.
+\newblock In \emph{Second Annual Conference on Language Modeling ({COLM} 2025)}
+  ({COLM} (Conference on Language Modeling)), 3316--3346.
+\newblock \doi{10.52202/087201-0130}
+\bibAnnoteFile{smollm2}
 
 \bibitem[{Bland and Altman(1986)}]{Bland_1986}
 Bland, J.~M. and Altman, D.~G. (1986).
@@ -46,6 +48,14 @@ Bland, J.~M. and Altman, D.~G. (1986).
 \newblock \emph{The Lancet} 327, 307--310.
 \newblock \doi{10.1016/S0140-6736(86)90837-8}
 \bibAnnoteFile{Bland_1986}
+
+\bibitem[{Cai et~al.(2025)Cai, Gao, Lian, Li, and Chen}]{cai2025tabxllm}
+Cai, P., Gao, Z., Lian, W., Li, G., and Chen, J. (2025).
+\newblock {TabXLLM}: Unlocking zero- and few-shot tabular prediction in {LLMs}
+  via structural-prior reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2510.17385}
+  \doi{10.48550/arXiv.2510.17385}
+\bibAnnoteFile{cai2025tabxllm}
 
 \bibitem[{Casale et~al.(1987)Casale, Devereux, Alonso, Campo, and
   Kligfield}]{Casale_1987}
@@ -57,6 +67,16 @@ Casale, P.~N., Devereux, R.~B., Alonso, D.~R., Campo, E., and Kligfield, P.
 \newblock \emph{Circulation} 75, 565--572.
 \newblock \doi{10.1161/01.CIR.75.3.565}
 \bibAnnoteFile{Casale_1987}
+
+\bibitem[{Chung et~al.(2026)Chung, Oh, Kyung, Kim, Kwon, Kim
+  et~al.}]{chung2026ecgagent}
+Chung, H., Oh, J., Kyung, D., Kim, J., Kwon, Y., Kim, M.-G., et~al. (2026).
+\newblock {ECG-Agent}: On-device tool-calling agent for {ECG} multi-turn
+  dialogue.
+\newblock In \emph{{ICASSP} 2026 -- 2026 {IEEE} International Conference on
+  Acoustics, Speech and Signal Processing ({ICASSP})} (IEEE), 8032--8036.
+\newblock \doi{10.1109/icassp55912.2026.11464123}
+\bibAnnoteFile{chung2026ecgagent}
 
 \bibitem[{De~Bie et~al.(2020)De~Bie, Diemberger, and
   Mason}]{debie2020intervals}
@@ -73,7 +93,7 @@ Dong, X., Chen, H., Liu, X., Chen, S., Wang, H., Xie, S., et~al. (2026).
 \newblock The power of order: Fooling {LLMs} with adversarial table
   permutations.
 \newblock \emph{arXiv preprint arXiv:2605.00445}
-  \doi{10.48550/arxiv.2605.00445}
+  \doi{10.48550/arXiv.2605.00445}
 \bibAnnoteFile{dong2026order}
 
 \bibitem[{Dutta et~al.(2024)Dutta, Krishnan, Kwatra, and
@@ -87,8 +107,22 @@ Dutta, A., Krishnan, S., Kwatra, N., and Ramjee, R. (2024).
 
 \bibitem[{Efron and Tibshirani(1993)}]{Efron_1993}
 Efron, B. and Tibshirani, R.~J. (1993).
-\newblock \emph{An Introduction to the Bootstrap} (New York: Chapman \& Hall)
+\newblock \emph{An Introduction to the Bootstrap}, vol.~57 of \emph{Monographs
+  on Statistics and Applied Probability} (New York: Chapman \& Hall).
+\newblock \doi{10.1007/978-1-4899-4541-9}
 \bibAnnoteFile{Efron_1993}
+
+\bibitem[{Errica et~al.(2025)Errica, Sanvito, Siracusano, and
+  Bifulco}]{errica2025sensitivity}
+Errica, F., Sanvito, D., Siracusano, G., and Bifulco, R. (2025).
+\newblock What did {I} do wrong? {Quantifying} {LLMs}' sensitivity and
+  consistency to prompt engineering.
+\newblock In \emph{Proceedings of the 2025 Conference of the Nations of the
+  Americas Chapter of the Association for Computational Linguistics: Human
+  Language Technologies (Volume 1: Long Papers)} (Association for Computational
+  Linguistics), 1543--1558.
+\newblock \doi{10.18653/v1/2025.naacl-long.73}
+\bibAnnoteFile{errica2025sensitivity}
 
 \bibitem[{Fan et~al.(2026)Fan, Zhang, Wang, Geng, Lu, Sang
   et~al.}]{fan2025featuredb}
@@ -104,7 +138,8 @@ Fan, S., Zhang, D., Wang, Y., Geng, S., Lu, K., Sang, M., et~al. (2026).
 Fang, X., Xu, W., Tan, F.~A., Zhang, J., Hu, Z., Qi, Y., et~al. (2024).
 \newblock Large language models ({LLMs}) on tabular data: prediction,
   generation, and understanding -- a survey.
-\newblock \emph{Transactions on Machine Learning Research} {arXiv}:2402.17944
+\newblock \emph{Transactions on Machine Learning Research} ({ISSN} 2835-8856),
+  \url{https://openreview.net/forum?id=IZnrCGF9WI}
 \bibAnnoteFile{fang2024tabular}
 
 \bibitem[{Fornacon-Wood et~al.(2020)Fornacon-Wood, Mistry, Ackermann,
@@ -120,11 +155,20 @@ Fornacon-Wood, I., Mistry, H., Ackermann, C.~J., Blackhall, F., McPartlin, A.,
 \bibitem[{Gardner et~al.(2024)Gardner, Perdomo, and Schmidt}]{Gardner_2024}
 Gardner, J., Perdomo, J.~C., and Schmidt, L. (2024).
 \newblock Large scale transfer learning for tabular data via language modeling.
-\newblock In \emph{Advances in Neural Information Processing Systems 37}
-  (Neural Information Processing Systems Foundation, Inc. (NeurIPS)),
-  45155--45205.
+\newblock In \emph{Advances in Neural Information Processing Systems} (Curran
+  Associates, Inc.), vol.~37, 45155--45205.
 \newblock \doi{10.52202/079017-1435}
 \bibAnnoteFile{Gardner_2024}
+
+\bibitem[{Hager et~al.(2024)Hager, Jungmann, Holland, Bhagat, Hubrecht, Knauer
+  et~al.}]{hager2024clinical}
+Hager, P., Jungmann, F., Holland, R., Bhagat, K., Hubrecht, I., Knauer, M.,
+  et~al. (2024).
+\newblock Evaluation and mitigation of the limitations of large language models
+  in clinical decision-making.
+\newblock \emph{Nature Medicine} 30, 2613--2622.
+\newblock \doi{10.1038/s41591-024-03097-1}
+\bibAnnoteFile{hager2024clinical}
 
 \bibitem[{Hancock et~al.(2009)Hancock, Deal, Mirvis, Okin, Kligfield, and
   Gettes}]{Hancock_2009}
@@ -160,8 +204,17 @@ Irankhah, E., Salehzehi, S., and Hosseini, P. (2026).
 \newblock {RAG-TRACE}: Tracing measurement evidence and diagnostic completeness
   in {AI}-generated {ECG} reports.
 \newblock \emph{arXiv preprint arXiv:2611.01409}
-  \doi{10.48550/arxiv.2611.01409}
+  \doi{10.48550/arXiv.2611.01409}
 \bibAnnoteFile{irankhah2026ragtrace}
+
+\bibitem[{Jin et~al.(2026)Jin, Wang, Wu, Fang, Lan, Wang et~al.}]{jin2026ecgr1}
+Jin, J., Wang, H., Wu, X., Fang, X., Lan, X., Wang, Z., et~al. (2026).
+\newblock {ECG-R1}: Protocol-guided and modality-agnostic {MLLM} for reliable
+  {ECG} interpretation.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}. vol. 306 of \emph{Proceedings of Machine Learning Research},
+  54089--54130
+\bibAnnoteFile{jin2026ecgr1}
 
 \bibitem[{Kligfield et~al.(2018)Kligfield, Badilini, Denjoy, Babaeizadeh,
   Clark, De~Bie et~al.}]{Kligfield_2018}
@@ -189,7 +242,7 @@ Kligfield, P., Badilini, F., Rowlandson, I., Xue, J., Clark, E., Devine, B.,
 Kolbeinsson, A., Timbie, D., Narsinghani, S., and Hariharan, S. (2026).
 \newblock Stability-aware prompt optimization for clinical data abstraction.
 \newblock \emph{arXiv preprint arXiv:2601.22373}
-  \doi{10.48550/arxiv.2601.22373}
+  \doi{10.48550/arXiv.2601.22373}
 \bibAnnoteFile{kolbeinsson2026stability}
 
 \bibitem[{Liu et~al.(2024)Liu, Wang, and Chen}]{Liu_2024}
@@ -214,7 +267,7 @@ Lu, Y., Bartolo, M., Moore, A., Riedel, S., and Stenetorp, P. (2022).
 
 \bibitem[{Macfarlane et~al.(2005)Macfarlane, Devine, and
   Clark}]{Macfarlane_2005}
-Macfarlane, P., Devine, B., and Clark, E. (2005).
+Macfarlane, P.~W., Devine, B., and Clark, E. (2005).
 \newblock The {University of Glasgow} ({Uni-G}) {ECG} analysis program.
 \newblock In \emph{Computers in Cardiology, 2005} (IEEE), 451--454.
 \newblock \doi{10.1109/cic.2005.1588134}
@@ -225,16 +278,16 @@ Macfarlane, P., Devine, B., and Clark, E. (2005).
 Milani~Fard, M., Cormier, Q., Canini, K., and Gupta, M. (2016).
 \newblock Launch and iterate: Reducing prediction churn.
 \newblock In \emph{Advances in Neural Information Processing Systems} (Curran
-  Associates, Inc.), vol.~29
+  Associates, Inc.), vol.~29, 3179--3187
 \bibAnnoteFile{milanifard2016launch}
 
 \bibitem[{Nguyen et~al.(2026)Nguyen, Shiri, Li, and
   Verspoor}]{nguyen2026numeracy}
 Nguyen, M.-V., Shiri, F., Li, Z., and Verspoor, K. (2026).
-\newblock How robust are large language models for clinical numeracy? an
+\newblock How robust are large language models for clinical numeracy? {An}
   empirical study on numerical reasoning abilities in clinical contexts.
 \newblock In \emph{Findings of the Association for Computational Linguistics:
-  ACL 2026} (Association for Computational Linguistics), 18113--18129.
+  {ACL} 2026} (Association for Computational Linguistics), 18113--18129.
 \newblock \doi{10.18653/v1/2026.findings-acl.901}
 \bibAnnoteFile{nguyen2026numeracy}
 
@@ -247,10 +300,11 @@ Pezeshkpour, P. and Hruschka, E. (2024).
 \newblock \doi{10.18653/v1/2024.findings-naacl.130}
 \bibAnnoteFile{Pezeshkpour_2024}
 
-\bibitem[{Pilia et~al.(2021)Pilia, Nagel, Lenis, Becker, Dössel, and
+\bibitem[{Pilia et~al.(2021)Pilia, Nagel, Lenis, Becker, D{\"o}ssel, and
   Loewe}]{Pilia_2021}
-Pilia, N., Nagel, C., Lenis, G., Becker, S., Dössel, O., and Loewe, A. (2021).
-\newblock {ECGdeli} - an open source {ECG} delineation toolbox for {MATLAB}.
+Pilia, N., Nagel, C., Lenis, G., Becker, S., D{\"o}ssel, O., and Loewe, A.
+  (2021).
+\newblock {ECGdeli} -- {An} open source {ECG} delineation toolbox for {MATLAB}.
 \newblock \emph{SoftwareX} 13, 100639.
 \newblock \doi{10.1016/j.softx.2020.100639}
 \bibAnnoteFile{Pilia_2021}
@@ -263,6 +317,16 @@ Pollard, T., Moody, B.~E., Lehman, L.-w.~H., Gow, B.~J., Fernandes, C., Xie,
 \newblock \emph{Nature Health} 1, 792--795.
 \newblock \doi{10.1038/s44360-026-00096-z}
 \bibAnnoteFile{pollard2026physionet}
+
+\bibitem[{Sclar et~al.(2024)Sclar, Choi, Tsvetkov, and
+  Suhr}]{sclar2024quantifying}
+Sclar, M., Choi, Y., Tsvetkov, Y., and Suhr, A. (2024).
+\newblock Quantifying language models' sensitivity to spurious features in
+  prompt design or: How {I} learned to start worrying about prompt formatting.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations ({ICLR} 2024)}. 25055--25083.
+\newblock {arXiv}:2310.11324
+\bibAnnoteFile{sclar2024quantifying}
 
 \bibitem[{Sokolow and Lyon(1949)}]{Sokolow_1949}
 Sokolow, M. and Lyon, T.~P. (1949).
@@ -277,6 +341,7 @@ Sokolow, M. and Lyon, T.~P. (1949).
 [Dataset] Strodthoff, N., Mehari, T., Nagel, C., Aston, P., Sundar, A., Graff,
   C., et~al. (2023{\natexlab{a}}).
 \newblock {PTB-XL+}, a comprehensive electrocardiographic feature dataset.
+\newblock PhysioNet.
 \newblock \doi{10.13026/g6h6-7g88}.
 \newblock Version 1.0.1
 \bibAnnoteFile{ptbxlplus_physionet}
@@ -335,6 +400,7 @@ Wagner, P., Strodthoff, N., Bousseljot, R.-D., Kreiseler, D., Lunze, F.~I.,
 [Dataset] Wagner, P., Strodthoff, N., Bousseljot, R.-D., Samek, W., and
   Schaeffter, T. (2022).
 \newblock {PTB-XL}, a large publicly available electrocardiography dataset.
+\newblock PhysioNet.
 \newblock \doi{10.13026/kfzx-aw45}.
 \newblock Version 1.0.3
 \bibAnnoteFile{ptbxl_physionet}
@@ -353,14 +419,14 @@ Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., et~al.
   (2025{\natexlab{a}}).
 \newblock {Qwen3} technical report.
 \newblock \emph{arXiv preprint arXiv:2505.09388}
-  \doi{10.48550/arxiv.2505.09388}
+  \doi{10.48550/arXiv.2505.09388}
 \bibAnnoteFile{qwen3}
 
 \bibitem[{Yang et~al.(2024)Yang, Yang, Zhang, Hui, Zheng, Yu et~al.}]{qwen25}
 Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., et~al. (2024).
 \newblock {Qwen2.5} technical report.
 \newblock \emph{arXiv preprint arXiv:2412.15115}
-  \doi{10.48550/arxiv.2412.15115}
+  \doi{10.48550/arXiv.2412.15115}
 \bibAnnoteFile{qwen25}
 
 \bibitem[{Yang et~al.(2025{\natexlab{b}})Yang, Hong, Zhang, Luo, Zhao, Zhang
@@ -388,6 +454,13 @@ Yu, H., Guo, P., and Sano, A. (2023).
   Symposium}. vol. 225 of \emph{Proceedings of Machine Learning Research},
   650--663
 \bibAnnoteFile{yu2023zeroshot}
+
+\bibitem[{Yu et~al.(2025)Yu, Park, Park, Kim, Lee, Lee et~al.}]{yu2025alfred}
+Yu, J., Park, J., Park, T., Kim, G., Lee, J., Lee, M.~S., et~al. (2025).
+\newblock {ALFRED}: Ask a large-language model for reliable {ECG} diagnosis.
+\newblock \emph{arXiv preprint arXiv:2505.03781}
+  \doi{10.48550/arXiv.2505.03781}
+\bibAnnoteFile{yu2025alfred}
 
 \bibitem[{Zhao et~al.(2021)Zhao, Wallace, Feng, Klein, and
   Singh}]{zhao2021calibrate}

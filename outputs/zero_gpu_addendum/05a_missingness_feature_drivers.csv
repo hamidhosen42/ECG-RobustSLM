@@ -1,0 +1,14 @@
+feature,n_missing_12sl,n_missing_unig,n_changed
+hr,0,10,10
+p_dur,195,0,195
+pr,194,0,194
+qtc,0,10,10
+r_v1,0,4,4
+s_v1,0,4,4
+r_v5,0,1,1
+r_v6,0,2,2
+r_avl,0,1,1
+sokolow,0,4,4
+cornell,0,1,1
+t_v5,0,1,1
+t_v6,0,2,2

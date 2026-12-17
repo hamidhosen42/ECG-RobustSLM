@@ -1,0 +1,33 @@
+\begin{tabular}{llllrrccr}
+\toprule
+Task & Method & Precision & Val.\ cal.\ ($n$) & AUROC & Pos.\ rate (\%) & Flip [95\% CI] (\%) & Frozen (\%) & $\Delta$ (pp) \\
+\midrule
+CBBB & Logistic regression & Float & Full (2{,}183) & 0.985 & 9.4 & 2.73 [2.07, 3.44] & 2.73 & 0.00 \\
+CBBB & Logistic regression & Float & Subsample (327) & 0.985 & 8.3 & 2.09 [1.50, 2.67] & 2.73 & -0.64 \\
+CBBB & Gradient boosting & Float & Full (2{,}183) & 0.976 & 7.0 & 2.55 [1.87, 3.32] & 2.23 & +0.32 \\
+CBBB & Gradient boosting & Float & Subsample (327) & 0.976 & 9.7 & 3.37 [2.61, 4.16] & 2.23 & +1.14 \\
+CBBB & Logistic regression & Rounded & Full (2{,}183) & 0.985 & 9.5 & 2.73 [2.06, 3.45] & 2.73 & 0.00 \\
+CBBB & Logistic regression & Rounded & Subsample (327) & 0.985 & 8.3 & 2.09 [1.50, 2.67] & 2.73 & -0.64 \\
+CBBB & Gradient boosting & Rounded & Full (2{,}183) & 0.985 & 7.7 & 2.59 [1.90, 3.36] & 2.23 & +0.36 \\
+CBBB & Gradient boosting & Rounded & Subsample (327) & 0.985 & 9.3 & 2.96 [2.24, 3.72] & 2.23 & +0.73 \\
+\midrule
+LVH & Logistic regression & Float & Full (2{,}183) & 0.923 & 24.2 & 3.00 [2.26, 3.78] & 3.00 & 0.00 \\
+LVH & Logistic regression & Float & Subsample (600) & 0.923 & 19.5 & 3.05 [2.30, 3.89] & 3.00 & +0.05 \\
+LVH & Gradient boosting & Float & Full (2{,}183) & 0.949 & 17.1 & 3.41 [2.59, 4.29] & 3.41 & 0.00 \\
+LVH & Gradient boosting & Float & Subsample (600) & 0.949 & 17.1 & 3.41 [2.59, 4.29] & 3.41 & 0.00 \\
+LVH & Logistic regression & Rounded & Full (2{,}183) & 0.923 & 24.4 & 3.00 [2.26, 3.80] & 3.00 & 0.00 \\
+LVH & Logistic regression & Rounded & Subsample (600) & 0.923 & 24.4 & 3.00 [2.26, 3.80] & 3.00 & 0.00 \\
+LVH & Gradient boosting & Rounded & Full (2{,}183) & 0.950 & 18.9 & 3.59 [2.78, 4.48] & 3.41 & +0.18 \\
+LVH & Gradient boosting & Rounded & Subsample (600) & 0.950 & 18.8 & 3.59 [2.76, 4.49] & 3.41 & +0.18 \\
+\midrule
+CBBB & Qwen3-4B, 0-shot & Rounded & Subsample (327) & 0.811 & 26.0 & 17.33 [15.73, 18.92] & 17.33 & 0.00 \\
+CBBB & Qwen3-4B, 4-shot & Rounded & Subsample (327) & 0.657 & 45.1 & 9.42 [8.20, 10.75] & 9.42 & 0.00 \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & Rounded & Subsample (327) & 0.779 & 32.1 & 7.05 [6.00, 8.18] & 7.05 & 0.00 \\
+CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & Rounded & Subsample (327) & 0.796 & 36.5 & 12.65 [11.22, 14.11] & 12.65 & 0.00 \\
+\midrule
+LVH & Qwen3-4B, 0-shot & Rounded & Subsample (600) & 0.707 & 20.8 & 11.19 [9.83, 12.55] & 11.19 & 0.00 \\
+LVH & Qwen3-4B, 4-shot & Rounded & Subsample (600) & 0.867 & 20.4 & 7.69 [6.54, 8.96] & 7.69 & 0.00 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & Rounded & Subsample (600) & 0.618 & 62.5 & 6.64 [5.60, 7.76] & 6.64 & 0.00 \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & Rounded & Subsample (600) & 0.886 & 23.4 & 7.73 [6.61, 8.91] & 7.73 & 0.00 \\
+\bottomrule
+\end{tabular}
