@@ -1,25 +1,25 @@
-\begin{tabular}{llrrccrcc}
+\begin{tabular}{llrrccrcrc}
 \toprule
-Task & Method & Flip (\%) & Cond.\ 95\% CI & Uncond.\ 95\% CI & Width ratio & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{eq}}$ (pp)} \\
-\cmidrule(lr){7-8}
- &  &  & (fixed $\hat{\tau}$) & (val + test) &  & $\Delta$ [95\% CI] & $p$ \\
+Task & Method & Flip (\%) & Cond.\ 95\% CI & Uncond.\ 95\% CI & Width & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{eq}}$ (pp)} & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{full}}$ (pp)} \\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ &  &  & (fixed $\hat{\tau}$) & (val + test) & ratio & $\Delta$ [95\% CI] & $p$ & $\Delta$ [95\% CI] & $p$ \\
 \midrule
-CBBB & Logistic regression (val 2{,}183, float) & 2.73 & [2.07, 3.44] & [1.55, 3.31] & 1.28$\times$ & --- & --- \\
-CBBB & Logistic regression (val 327, rounded) & 2.09 & [1.50, 2.67] & [1.47, 3.26] & 1.54$\times$ & --- & --- \\
-CBBB & Gradient boosting (val 2{,}183, float) & 2.55 & [1.87, 3.32] & [1.78, 3.85] & 1.43$\times$ & --- & --- \\
-CBBB & Gradient boosting (val 327, rounded) & 2.96 & [2.24, 3.72] & [1.67, 3.55] & 1.27$\times$ & --- & --- \\
-CBBB & Qwen3-4B, 0-shot & 17.33 & [15.73, 18.92] & [15.60, 24.16] & 2.68$\times$ & +15.24 [+13.22, +22.00] & 0.001 \\
-CBBB & Qwen3-4B, 4-shot & 9.42 & [8.20, 10.75] & [5.74, 12.73] & 2.73$\times$ & +7.32 [+3.18, +10.49] & 0.001 \\
-CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & 7.05 & [6.00, 8.18] & [5.35, 8.44] & 1.42$\times$ & +4.96 [+2.87, +6.46] & 0.001 \\
-CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & 12.65 & [11.22, 14.11] & [10.45, 14.63] & 1.45$\times$ & +10.56 [+8.01, +12.51] & 0.001 \\
+CBBB & Logistic regression (val 2{,}183, float) & 2.73 & [2.07, 3.44] & [1.55, 3.31] & 1.28$\times$ & --- & --- & --- & --- \\
+CBBB & Logistic regression (val 327, rounded) & 2.09 & [1.50, 2.67] & [1.47, 3.26] & 1.54$\times$ & --- & --- & --- & --- \\
+CBBB & Gradient boosting (val 2{,}183, float) & 2.55 & [1.87, 3.32] & [1.78, 3.85] & 1.43$\times$ & --- & --- & --- & --- \\
+CBBB & Gradient boosting (val 327, rounded) & 2.96 & [2.24, 3.72] & [1.67, 3.55] & 1.27$\times$ & --- & --- & --- & --- \\
+CBBB & Qwen3-4B, 0-shot & 17.33 & [15.73, 18.92] & [15.60, 24.16] & 2.68$\times$ & +15.24 [+13.22, +22.00] & 0.001 & +14.60 [+13.11, +21.93] & 0.001 \\
+CBBB & Qwen3-4B, 4-shot & 9.42 & [8.20, 10.75] & [5.74, 12.73] & 2.73$\times$ & +7.32 [+3.18, +10.49] & 0.001 & +6.69 [+3.30, +10.43] & 0.001 \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & 7.05 & [6.00, 8.18] & [5.35, 8.44] & 1.42$\times$ & +4.96 [+2.87, +6.46] & 0.001 & +4.32 [+2.83, +6.27] & 0.001 \\
+CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & 12.65 & [11.22, 14.11] & [10.45, 14.63] & 1.45$\times$ & +10.56 [+8.01, +12.51] & 0.001 & +9.92 [+7.87, +12.41] & 0.001 \\
 \midrule
-LVH & Logistic regression (val 2{,}183, float) & 3.00 & [2.26, 3.78] & [2.20, 3.88] & 1.10$\times$ & --- & --- \\
-LVH & Logistic regression (val 600, rounded) & 3.00 & [2.26, 3.80] & [2.09, 4.00] & 1.24$\times$ & --- & --- \\
-LVH & Gradient boosting (val 2{,}183, float) & 3.41 & [2.59, 4.29] & [2.51, 4.78] & 1.33$\times$ & --- & --- \\
-LVH & Gradient boosting (val 600, rounded) & 3.59 & [2.76, 4.49] & [2.57, 4.48] & 1.11$\times$ & --- & --- \\
-LVH & Qwen3-4B, 0-shot & 11.19 & [9.83, 12.55] & [9.46, 12.94] & 1.28$\times$ & +8.19 [+6.20, +10.05] & 0.001 \\
-LVH & Qwen3-4B, 4-shot & 7.69 & [6.54, 8.96] & [6.26, 9.46] & 1.33$\times$ & +4.69 [+2.97, +6.65] & 0.001 \\
-LVH & Phi-4-mini, 0-shot$^{\dagger}$ & 6.64 & [5.60, 7.76] & [4.27, 7.67] & 1.58$\times$ & +3.64 [+0.99, +4.98] & 0.003 \\
-LVH & Phi-4-mini, 4-shot$^{\dagger}$ & 7.73 & [6.61, 8.91] & [6.56, 8.96] & 1.04$\times$ & +4.73 [+3.17, +6.19] & 0.001 \\
+LVH & Logistic regression (val 2{,}183, float) & 3.00 & [2.26, 3.78] & [2.20, 3.88] & 1.10$\times$ & --- & --- & --- & --- \\
+LVH & Logistic regression (val 600, rounded) & 3.00 & [2.26, 3.80] & [2.09, 4.00] & 1.24$\times$ & --- & --- & --- & --- \\
+LVH & Gradient boosting (val 2{,}183, float) & 3.41 & [2.59, 4.29] & [2.51, 4.78] & 1.33$\times$ & --- & --- & --- & --- \\
+LVH & Gradient boosting (val 600, rounded) & 3.59 & [2.76, 4.49] & [2.57, 4.48] & 1.11$\times$ & --- & --- & --- & --- \\
+LVH & Qwen3-4B, 0-shot & 11.19 & [9.83, 12.55] & [9.46, 12.94] & 1.28$\times$ & +8.19 [+6.20, +10.05] & 0.001 & +8.19 [+6.27, +10.12] & 0.001 \\
+LVH & Qwen3-4B, 4-shot & 7.69 & [6.54, 8.96] & [6.26, 9.46] & 1.33$\times$ & +4.69 [+2.97, +6.65] & 0.001 & +4.69 [+3.04, +6.60] & 0.001 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & 6.64 & [5.60, 7.76] & [4.27, 7.67] & 1.58$\times$ & +3.64 [+0.99, +4.98] & 0.003 & +3.64 [+1.04, +4.98] & 0.005 \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & 7.73 & [6.61, 8.91] & [6.56, 8.96] & 1.04$\times$ & +4.73 [+3.17, +6.19] & 0.001 & +4.73 [+3.27, +6.18] & 0.001 \\
 \bottomrule
 \end{tabular}

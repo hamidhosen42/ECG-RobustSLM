@@ -179,8 +179,10 @@ prompt text precision (1~bpm, 1~ms, 0.01~mV) and calibrated on the exact 327 (CB
 recordings used for the language models (Supplementary Table~\ref{tab:S32});
 (ii)~a two-stage unconditional patient-clustered bootstrap ($B = 2{,}000$) resampling both validation calibration patients
 (re-estimating Youden's~$J$ threshold in each draw) and test patients (Supplementary Table~\ref{tab:S33});
-(iii)~inductive label-free recalibration fitting the shifted threshold $\tau'_{\mathrm{ind}}$ strictly on unlabelled
-validation shifted scores to match the validation 12SL positive rate, then applying $\tau'_{\mathrm{ind}}$ unchanged
+(iii)~inductive label-free recalibration fitting the shifted threshold $\tau'_{\mathrm{ind}}$ on unlabelled
+validation shifted scores to match the validation 12SL positive rate (using all 2{,}183 validation recordings for
+baselines and the existing label-stratified 1:2 case-control validation calibration subsets of 327 CBBB and 600 LVH
+recordings, 33.3\% positive rate, for language models), then applying $\tau'_{\mathrm{ind}}$ unchanged
 to test fold~10 (Supplementary Table~\ref{tab:S34});
 (iv)~stratification of Qwen3-4B zero-shot flips by canonical 12SL answer-letter mass $m_{\mathrm{AB}}$
 ($\ge 0.8$, $0.5$--$0.8$, $<0.5$), alongside threshold-free Spearman/Kendall rank stability, 10-bin expected calibration
@@ -417,8 +419,9 @@ Frozen, flip rate in the main scikit-learn~1.10.0 table; $^{\dagger}$model added
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Two-stage unconditional patient-clustered bootstrap on 12SL$\to$Uni-G ($B = 2{,}000$; post hoc, exploratory):
 conditional 95\% CIs (fixed $\hat{\tau}$) against unconditional 95\% CIs propagating validation threshold estimation
-variance, width inflation ratio, and unconditional paired contrasts against equalised rounded logistic regression
-(LR$_{\text{eq}}$). $^{\dagger}$Model added post hoc.}
+variance, width inflation ratio, and all 16 unconditional paired contrasts against equalised rounded logistic regression
+(LR$_{\text{eq}}$) and full-validation floating-point logistic regression (LR$_{\text{full}}$). $^{\dagger}$Model added
+post hoc.}
 \label{tab:S33}
 \adjustbox{max width=\textwidth}{\tabin{S33_two_stage_bootstrap.tex}}
 \end{table}

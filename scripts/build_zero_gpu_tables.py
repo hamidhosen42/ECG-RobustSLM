@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate LaTeX Supplementary Tables S32-S36 directly from outputs/zero_gpu_addendum/*.csv.
+"""Generate LaTeX Supplementary Tables S32-S38 directly from outputs/zero_gpu_addendum/*.csv.
 
 Guarantees zero manual transcription and zero double-rounding: every percentage is
 rounded once from full-precision floats in outputs/zero_gpu_addendum/.
@@ -90,13 +90,14 @@ def build_s33():
     df = df[df["pair"] == "12sl->unig"].copy()
     ctr = pd.read_csv(ADD / "02b_two_stage_contrasts.csv")
     ctr_eq = ctr[ctr["comparator"].str.contains("rounded")].set_index(["task", "slm_method"])
+    ctr_full = ctr[ctr["comparator"].str.contains("float")].set_index(["task", "slm_method"])
 
     lines = [
-        r"\begin{tabular}{llrrccrcc}",
+        r"\begin{tabular}{llrrccrcrc}",
         r"\toprule",
-        r"Task & Method & Flip (\%) & Cond.\ 95\% CI & Uncond.\ 95\% CI & Width ratio & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{eq}}$ (pp)} \\",
-        r"\cmidrule(lr){7-8}",
-        r" &  &  & (fixed $\hat{\tau}$) & (val + test) &  & $\Delta$ [95\% CI] & $p$ \\",
+        r"Task & Method & Flip (\%) & Cond.\ 95\% CI & Uncond.\ 95\% CI & Width & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{eq}}$ (pp)} & \multicolumn{2}{c}{Uncond.\ SLM $-$ LR$_{\text{full}}$ (pp)} \\",
+        r"\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
+        r" &  &  & (fixed $\hat{\tau}$) & (val + test) & ratio & $\Delta$ [95\% CI] & $p$ & $\Delta$ [95\% CI] & $p$ \\",
         r"\midrule",
     ]
     prev_task = None
@@ -108,16 +109,21 @@ def build_s33():
         key = (r["task"], r["method"])
         if key in ctr_eq.index:
             cr = ctr_eq.loc[key]
-            c_str = f"{cr['diff_obs_pp']:+.2f} [{cr['uncond_ci_lo_pp']:+.2f}, {cr['uncond_ci_hi_pp']:+.2f}]"
-            p_str = f"{cr['uncond_boot_p']:.3f}"
+            c_eq = f"{cr['diff_obs_pp']:+.2f} [{cr['uncond_ci_lo_pp']:+.2f}, {cr['uncond_ci_hi_pp']:+.2f}]"
+            p_eq = f"{cr['uncond_boot_p']:.3f}"
+            cf = ctr_full.loc[key]
+            c_full = f"{cf['diff_obs_pp']:+.2f} [{cf['uncond_ci_lo_pp']:+.2f}, {cf['uncond_ci_hi_pp']:+.2f}]"
+            p_full = f"{cf['uncond_boot_p']:.3f}"
         else:
-            c_str = "---"
-            p_str = "---"
+            c_eq = "---"
+            p_eq = "---"
+            c_full = "---"
+            p_full = "---"
         lines.append(
             f"{r['task']} & {m} & {pct2(r['flip_rate'])} & "
             f"[{pct2(r['cond_ci_lo'])}, {pct2(r['cond_ci_hi'])}] & "
             f"[{pct2(r['uncond_ci_lo'])}, {pct2(r['uncond_ci_hi'])}] & "
-            f"{r['width_inflation_ratio']:.2f}$\\times$ & {c_str} & {p_str} \\\\"
+            f"{r['width_inflation_ratio']:.2f}$\\times$ & {c_eq} & {p_eq} & {c_full} & {p_full} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "S33_two_stage_bootstrap.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -127,7 +133,7 @@ def build_s34():
     df = pd.read_csv(ADD / "03_inductive_recalibration.csv")
     lines = [
         r"\begin{longtable}{lllrrrrrr}",
-        r"\caption{Inductive label-free recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted strictly on unlabeled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB ECGDeli flip rate is 92.1\% (2{,}025/2{,}198) vs.\ 92.2\% (2{,}026/2{,}198) in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\",
+        r"\caption{Inductive label-free recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted on unlabelled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Baselines fitted $\tau'_{\mathrm{ind}}$ on the full 2{,}183-recording validation fold (natural prevalence), whereas language models fitted $\tau'_{\mathrm{ind}}$ on their existing label-stratified 1:2 case-control validation calibration subsets ($n = 327$ CBBB, $n = 600$ LVH; 33.3\% positive rate, using unlabelled shifted scores only). Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB ECGDeli flip rate is 92.1\% (2{,}025/2{,}198) vs.\ 92.2\% (2{,}026/2{,}198) in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\",
         r"\toprule",
         r"Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\Delta$ Ind. (pp) & Ind.\ Sens/Spec (\%) & Ind.\ Acc (\%) \\",
         r"\midrule",
