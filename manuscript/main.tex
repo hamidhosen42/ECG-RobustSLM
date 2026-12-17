@@ -6,9 +6,16 @@
 \documentclass[utf8]{FrontiersinHarvard}
 \usepackage[T1]{fontenc}
 \usepackage{url,hyperref,lineno,microtype,subcaption}
-\hypersetup{hidelinks}
 \usepackage[singlespacing]{setspace}
 \usepackage{booktabs,multirow,siunitx,amsmath,xcolor,adjustbox}
+\definecolor{citationblue}{RGB}{0,75,148}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citationblue,
+    linkcolor=citationblue,
+    urlcolor=citationblue,
+    filecolor=citationblue
+}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
