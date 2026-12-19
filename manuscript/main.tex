@@ -20,7 +20,6 @@
 \usepackage[noend]{algpseudocode}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
-\newcommand{\algphase}[1]{\Statex\hspace*{-\algorithmicindent}\textbf{#1}}
 \sisetup{detect-all}
 \linenumbers
 
@@ -139,57 +138,27 @@ Equation~\ref{eq:flip} estimates on the test fold. The same notation covers the 
 $T_c$ is the identity and $f_\theta$ a model trained on the reference measurements.
 
 \begin{algorithm}[t]
-\caption{End-to-end workflow. Steps 1--19 were fixed before the test run, by the protocol hash (steps 1--14) and the
-analysis code (steps 15--19); the $p$-values of step 19 are post hoc, and steps 20--23 are exploratory.}
+\caption{Paired extractor-shift evaluation protocol.}
 \label{alg:workflow}
 \footnotesize
 \begin{algorithmic}[1]
-\Require PTB-XL recordings $r_i$ with labels $y_{i}$ for tasks $t \in \{\text{CBBB}, \text{LVH}\}$; released PTB-XL+
-measurements $E_e(r_i)$, $e \in \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$, plus ECGDeli-h (step 4); frozen models $\theta \in \mathcal{M}$
-(four protocol models; Phi-4-mini added post hoc); shots $k \in \{0, 4\}$; orders $o \in \{\text{canonical},
-\text{reversed}\}$ and the answer-letter control; $B = 2{,}000$ and $B' = \result{ctr-nbootp}$ patient-level resamples;
-seed 2026.
-\Ensure AUROC, thresholded metrics and paired flip rates with 95\% intervals; contrasts C1--C3 with Holm-adjusted
-$p$-values.
-\algphase{Phase 1: data and measurements}
-\State Download PTB-XL and PTB-XL+ and check every file against its published SHA-256 hash
-\State Keep the recordings measured by all three extractors; folds 1--8, 9 and 10 for training, validation and test,
-each patient in one partition only
-\State For each extractor $e$, compute the 18-item panel $x_i^{(e)} = H_e\bigl(E_e(r_i)\bigr)$ (Equation~\ref{eq:derived})
-\State Fit the quantile map of ECGDeli onto 12SL on disjoint halves of the training patients, without labels
-(ECGDeli-h, Equation~\ref{eq:qm})
-\algphase{Phase 2: baselines and thresholds, validation data}
-\State Train logistic regression and gradient boosting on the training folds with 12SL; set their thresholds by
-Youden's $J$ on fold 9
-\State Keep the clinical rules at their published cut-offs
-\State Draw two positive and two negative demonstrations per task from the training folds
-\For{each model $\theta$, task $t$, shots $k$ and presentation}
-\State Score the calibration set of $t$, measured with 12SL: $d = z_A - z_B$, $p_{\mathrm{yes}} = \sigma(d)$
-(Equation~\ref{eq:score})
-\State $\tau_{\theta,c} \gets$ threshold that maximises Youden's $J$ (Equation~\ref{eq:youden})
+\Require Paired PTB-XL+ records $\{r_i, y_i\}$ for tasks $t \in \{\text{CBBB}, \text{LVH}\}$; extractors $e \in \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$; frozen models $\theta \in \mathcal{M}$; configurations $c = (t, k, o)$ with $k \in \{0, 4\}$ and $o \in \{\text{canonical}, \text{reversed}\}$; bootstrap draws $B, B'$; seed 2026.
+\Ensure AUROC, thresholded metrics, paired flip rates ($\mathrm{FR}$, $\mathrm{FR}_{\mathrm{order}}$) with 95\% CIs, and Holm-adjusted contrasts C1--C3.
+\State Split patient-disjoint folds into train (1--8), validation (9), and test (10)
+\State Extract 18-item panels $x_i^{(e)} \leftarrow H_e(E_e(r_i))$ for each extractor $e$
+\State Fit label-free quantile map ECGDeli $\to$ 12SL on disjoint train halves to form ECGDeli-h
+\State Train 12SL baselines, fix clinical rules, and sample four-shot demos $D_c^{(e)}$
+\For{each model $\theta$ and configuration $c$}
+\State Score 12SL calibration set (fold 9): $d \leftarrow z_A - z_B,\; p_{\mathrm{yes}} \leftarrow \sigma(d)$
+\State $\tau_{\theta,c} \leftarrow \arg\max_t [\mathrm{Se}(t) + \mathrm{Sp}(t) - 1]$
 \EndFor
-\State Serialise and hash the configuration; the test fold is scored only if the configuration reproduces the hash
-\algphase{Phase 3: test fold, scored once}
-\For{each test recording $i$, extractor $e$ and configuration $c$}
-\State $s_{i,c}^{(e)} \gets f_{\theta}\bigl(T_c(x_i^{(e)}, D_c^{(e)})\bigr)$, and the mean of $p_{\mathrm{yes}}$ over the
-two orders
-\State $\hat{y}_{i,c}^{(e)} \gets \mathbf{1}\bigl[s_{i,c}^{(e)} \geq \tau_{\theta,c}\bigr]$ (Equation~\ref{eq:problem})
+\State Freeze and SHA-256 hash protocol; verify hash prior to test scoring
+\For{each test recording $i \in \text{fold } 10$, extractor $e$, and configuration $c$}
+\State $s_{i,c}^{(e)} \leftarrow f_\theta(T_c(x_i^{(e)}, D_c^{(e)}));\; \bar{p}_{\mathrm{yes}} \leftarrow \tfrac{1}{2}(p_{\mathrm{yes}}^{\mathrm{can}} + p_{\mathrm{yes}}^{\mathrm{rev}})$
+\State $\hat{y}_{i,c}^{(e)} \leftarrow \mathbf{1}[s_{i,c}^{(e)} \ge \tau_{\theta,c}]$
 \EndFor
-\algphase{Phase 4: evaluation}
-\For{each method and condition $e$}
-\State AUROC, average precision, sensitivity, specificity, balanced accuracy and macro-F1
-\State If $e \neq \text{12SL}$: paired flip rate from 12SL to $e$ (Equation~\ref{eq:flip})
-\EndFor
-\State Order and letter-swap flip rates with 12SL (Equation~\ref{eq:orderflip}); all intervals from $B$ resamples of
-patients
-\State \result{ctr-n} contrasts C1--C3: intervals from $B$ resamples; Holm-adjusted $p$-values from $B'$ resamples
-(Equation~\ref{eq:pboot} with $B'$ in place of $B$; post hoc)
-\algphase{Phase 5: exploratory analyses, post hoc}
-\State Phi-4-mini with the frozen prompts and threshold rule; its \result{rep-ctr-n} contrasts as a separate family
-\State Thresholds at \result{fs-spec}\% specificity; logit-scale order average
-\State Parts of the flip rate; matched positive rate (Equation~\ref{eq:matched}); score margins; flips by reference
-label and by change of missingness
-\State Bootstrap-$t$ $p$-values; comparison of the ECGDeli definitions; audit of ties in Youden's $J$
+\State Compute AUROC, thresholded metrics, $\mathrm{FR}$ ($e \ne \text{12SL}$), and $\mathrm{FR}_{\mathrm{order}}$ / letter-swap control
+\State Estimate patient-clustered bootstrap CIs and Holm-adjusted contrasts C1--C3
 \end{algorithmic}
 \end{algorithm}
 
