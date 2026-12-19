@@ -1,210 +1,242 @@
-% Figure 1: study design. Compile with pdflatex in this folder (standalone), then export the PDF as Figure_1.png
-% (300 dpi at 180 mm width: pdftoppm -png -singlefile -scale-to-x 2126 -scale-to-y -1 fig1_design.pdf Figure_1).
-% The numbers shown (QRS durations, age, PR interval, fold sizes) are read from ../results_macros.tex, which the
-% experiment notebook writes. The trace is lead V1 of PTB-XL record 172 (5.0-7.5 s, 100 Hz), the recording of Figure 2;
-% 10 mm = 1 s and 4.2 mm = 1 mV.
-\documentclass[tikz,border=2pt]{standalone}
+% Figure 1: Paired extractor-shift evaluation pipeline.
+% Compile inside manuscript/figures/ with: pdflatex fig1_design.tex
+% Exact 2-column Frontiers width = 180 mm (177 mm canvas + 1.5 mm border on each side).
+% Fold counts are read dynamically from ../results_macros.tex.
+\documentclass[tikz,border=1.5mm]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage[scaled=0.92]{helvet}
-\usepackage[scaled=0.95]{zi4}
+\usepackage{helvet}
+\usepackage{zi4}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage{amsmath,siunitx}
+\usepackage{amsmath,amssymb,siunitx}
 \sisetup{mode=text, reset-text-family=false, reset-text-series=false}
 \input{../results_macros.tex}
 \newcommand{\grp}[1]{\num[group-separator={,},group-minimum-digits=4]{#1}}
 \usetikzlibrary{arrows.meta,calc}
-\definecolor{ink}{HTML}{1A1A1A}\definecolor{ink2}{HTML}{5F5F5F}\definecolor{rule}{HTML}{B4B4B4}
-\definecolor{paper}{HTML}{F5F5F3}
-\definecolor{sl}{HTML}{257DE0}\definecolor{ug}{HTML}{F47230}\definecolor{dl}{HTML}{00B894}\definecolor{qm}{HTML}{6A4CE2}
+
+% Muted Okabe-Ito & slate scientific palette (white canvas, dark ink, restrained fills)
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{inkSub}{HTML}{334155}
+\definecolor{slate}{HTML}{334E68}
+\definecolor{border}{HTML}{94A3B8}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiTeal}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{7B5EA7}
+\definecolor{oiAmber}{HTML}{B45309}
+
 \begin{document}
-\hyphenpenalty=10000 \exhyphenpenalty=10000 
-\begin{tikzpicture}[x=1mm, y=1mm, text=ink, line cap=round, line join=round,
-  every node/.style={inner sep=0pt, outer sep=0pt, font=\fontsize{7}{8.6}\selectfont},
-  pan/.style={font=\fontsize{9}{10}\selectfont\bfseries, anchor=base west},
-  ttl/.style={font=\fontsize{8}{9.5}\selectfont\bfseries, anchor=base west},
-  sm/.style={font=\fontsize{6.3}{7.6}\selectfont, text=ink2},
-  mono/.style={font=\fontsize{6.2}{7.9}\selectfont\ttfamily, anchor=base west},
-  flow/.style={-{Stealth[length=1.6mm, width=1.3mm]}, draw=ink2, line width=0.45pt},
-  thin/.style={draw=rule, line width=0.4pt}]
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{tikzpicture}[
+  x=1mm, y=1mm, text=ink, line cap=round, line join=round,
+  every node/.style={inner sep=0pt, outer sep=0pt, font=\fontsize{8.0}{9.6}\selectfont},
+  hdr/.style={font=\fontsize{8.8}{10.5}\selectfont\bfseries, text=ink, anchor=mid west},
+  lbl/.style={font=\fontsize{8.0}{9.6}\selectfont, text=ink, anchor=mid},
+  lblb/.style={font=\fontsize{8.0}{9.6}\selectfont\bfseries, text=ink, anchor=mid},
+  lblsub/.style={font=\fontsize{8.0}{9.6}\selectfont\itshape, text=inkSub, anchor=mid},
+  mathlbl/.style={font=\fontsize{8.2}{9.8}\selectfont, text=ink, anchor=mid},
+  card/.style={draw=border, line width=0.7pt, fill=white, rounded corners=1.8pt},
+  pill/.style={draw=border, line width=0.6pt, fill=slate!6, rounded corners=1.4pt},
+  mainflow/.style={-{Stealth[length=2.1mm, width=1.6mm]}, draw=slate, line width=0.95pt},
+  subflow/.style={-{Stealth[length=1.7mm, width=1.3mm]}, draw=inkSub, line width=0.65pt},
+  bypass/.style={-{Stealth[length=1.9mm, width=1.45mm]}, draw=slate!85, line width=0.8pt}
+]
 
-\useasboundingbox (0,0) rectangle (177,128);
-\definecolor{cA}{HTML}{23395D}\definecolor{c1}{HTML}{2F6DB5}\definecolor{c2}{HTML}{6B4FB8}
-\definecolor{c3}{HTML}{3D4A5C}\definecolor{c4}{HTML}{2E8B57}
-\colorlet{t1}{c1!9}\colorlet{t2}{c2!9}\colorlet{t3}{c3!9}\colorlet{t4}{c4!10}\colorlet{tp}{red!55!orange!9}
-\tikzset{sm/.style={font=\fontsize{6.4}{7.7}\selectfont, text=ink2},
-  ti/.style={font=\fontsize{5.8}{7}\selectfont, text=ink2},
-  b7/.style={font=\fontsize{7}{8.6}\selectfont\bfseries, anchor=base west},
-  mono/.style={font=\fontsize{5.9}{7.4}\selectfont\ttfamily, anchor=base west},
-  para/.style={font=\fontsize{6.8}{8.4}\selectfont, align=flush left, anchor=north west},
-  hdt/.style={font=\fontsize{7.6}{9}\selectfont\bfseries, text=white, anchor=base west},
-  fr/.style={draw=rule, line width=0.45pt, rounded corners=1.6pt}}
-\newcommand{\ok}[2]{\draw[c4, line width=0.9pt, line cap=round, line join=round] (#1-0.9,#2+0.05) -- (#1-0.25,#2-0.65) -- (#1+0.95,#2+0.85);}
+\useasboundingbox (0,0) rectangle (177,101);
 
-%======================================================================================== A: overview strip
-\draw[fr] (0,97.5) rectangle (177,127.5);
-\fill[cA, rounded corners=0.8pt] (2,121.3) rectangle (6.4,125.7);
-\node[anchor=base, font=\fontsize{7.6}{9}\selectfont\bfseries, text=white] at (4.2,122.25) {A};
-\node[anchor=base west, font=\fontsize{8.2}{10}\selectfont\bfseries] at (8.6,122.1) {Study overview and research problem};
-
-\fill[tp, rounded corners=1.4pt] (2,99.3) rectangle (79,119.6);
-\node[b7] at (4,115.6) {Extractor shift: same recording, different measurement program};
-\begin{scope}[shift={(4,56.2)}]
-\draw[draw=ink, line width=0.5pt] plot coordinates {(0.00,50.28) (0.10,50.30) (0.20,50.29) (0.30,50.35) (0.40,50.45) (0.50,50.25) (0.60,50.65) (0.70,50.97) (0.80,51.07) (0.90,51.77) (1.00,52.78) (1.10,53.63) (1.20,53.74) (1.30,53.18) (1.40,51.75) (1.50,50.56) (1.60,50.16) (1.70,49.90) (1.80,49.84) (1.90,49.79) (2.00,49.74) (2.10,49.71) (2.20,49.62) (2.30,49.58) (2.40,49.51) (2.50,49.39) (2.60,49.34) (2.70,49.25) (2.80,49.14) (2.90,49.05) (3.00,48.95) (3.10,48.80) (3.20,48.70) (3.30,48.70) (3.40,48.75) (3.50,48.87) (3.60,49.03) (3.70,49.24) (3.80,49.45) (3.90,49.65) (4.00,49.85) (4.10,49.96) (4.20,50.05) (4.30,50.09) (4.40,50.06) (4.50,50.06) (4.60,50.03) (4.70,50.04) (4.80,50.12) (4.90,50.11) (5.00,50.08) (5.10,50.07) (5.20,50.04) (5.30,50.04) (5.40,50.04) (5.50,50.04) (5.60,50.04) (5.70,50.03) (5.80,50.09) (5.90,50.14) (6.00,50.14) (6.10,50.14) (6.20,50.14) (6.30,50.14) (6.40,50.17) (6.50,50.25) (6.60,50.21) (6.70,50.17) (6.80,50.07) (6.90,49.94) (7.00,49.89) (7.10,49.83) (7.20,49.91) (7.30,49.99) (7.40,50.01) (7.50,49.96) (7.60,49.99) (7.70,49.99) (7.80,50.19) (7.90,50.16) (8.00,49.98) (8.10,50.49) (8.20,50.54) (8.30,50.75) (8.40,51.55) (8.50,52.55) (8.60,53.30) (8.70,53.34) (8.80,52.86) (8.90,51.35) (9.00,50.24) (9.10,49.89) (9.20,49.63) (9.30,49.59) (9.40,49.53) (9.50,49.51) (9.60,49.48) (9.70,49.38) (9.80,49.32) (9.90,49.26) (10.00,49.15) (10.10,49.06) (10.20,48.99) (10.30,48.88) (10.40,48.79) (10.50,48.67) (10.60,48.53) (10.70,48.48) (10.80,48.49) (10.90,48.52) (11.00,48.67) (11.10,48.88) (11.20,49.05) (11.30,49.28) (11.40,49.51) (11.50,49.65) (11.60,49.71) (11.70,49.76) (11.80,49.79) (11.90,49.81) (12.00,49.83) (12.10,49.85) (12.20,49.87) (12.30,49.86) (12.40,49.85) (12.50,49.85) (12.60,49.85) (12.70,49.85) (12.80,49.85) (12.90,49.87) (13.00,49.88) (13.10,49.89) (13.20,49.90) (13.30,49.91) (13.40,49.92) (13.50,49.93) (13.60,49.93) (13.70,49.93) (13.80,49.93) (13.90,49.97) (14.00,50.07) (14.10,50.11) (14.20,50.09) (14.30,50.11) (14.40,49.95) (14.50,49.75) (14.60,49.66) (14.70,49.75) (14.80,49.89) (14.90,49.89) (15.00,49.89) (15.10,49.88) (15.20,49.91) (15.30,50.02) (15.40,50.18) (15.50,49.96) (15.60,50.16) (15.70,50.80) (15.80,50.86) (15.90,51.17) (16.00,52.17) (16.10,53.13) (16.20,53.42) (16.30,53.22) (16.40,52.03) (16.50,50.62) (16.60,50.05) (16.70,49.78) (16.80,49.72) (16.90,49.63) (17.00,49.60) (17.10,49.63) (17.20,49.56) (17.30,49.53) (17.40,49.47) (17.50,49.38) (17.60,49.30) (17.70,49.23) (17.80,49.15) (17.90,49.04) (18.00,48.94) (18.10,48.84) (18.20,48.73) (18.30,48.72) (18.40,48.76) (18.50,48.83) (18.60,48.98) (18.70,49.20) (18.80,49.44) (18.90,49.65) (19.00,49.85) (19.10,50.01) (19.20,50.09) (19.30,50.12) (19.40,50.13) (19.50,50.14) (19.60,50.14) (19.70,50.14) (19.80,50.14) (19.90,50.14) (20.00,50.18) (20.10,50.21) (20.20,50.20) (20.30,50.20) (20.40,50.20) (20.50,50.20) (20.60,50.18) (20.70,50.18) (20.80,50.18) (20.90,50.16) (21.00,50.16) (21.10,50.17) (21.20,50.23) (21.30,50.25) (21.40,50.32) (21.50,50.42) (21.60,50.41) (21.70,50.42) (21.80,50.28) (21.90,50.11) (22.00,50.07) (22.10,50.01) (22.20,50.12) (22.30,50.13) (22.40,50.10) (22.50,50.07) (22.60,50.04) (22.70,50.12) (22.80,50.28) (22.90,50.35) (23.00,50.09) (23.10,50.48) (23.20,50.87) (23.30,50.95) (23.40,51.62) (23.50,52.70) (23.60,53.58) (23.70,53.68) (23.80,53.05) (23.90,51.60) (24.00,50.45) (24.10,50.06) (24.20,49.84) (24.30,49.75) (24.40,49.69) (24.50,49.68) (24.60,49.62) (24.70,49.58) (24.80,49.51) (24.90,49.42)};
-\end{scope}
-\node[ti, anchor=base west] at (4,101.4) {PTB-XL recording \result{example|id}, lead V1};
-\draw[flow] (30,107.4) -- (33.8,107.4);
-% measurements of the example recording
-\foreach \xa/\xb/\c/\name in {49/58/sl/12SL, 58/67/ug/Uni-G, 67/77/dl/ECGDeli} {
-  \fill[\c] (\xa,110.4) rectangle (\xb,113.7);
-  \node[anchor=base, font=\fontsize{6.2}{7.5}\selectfont\bfseries, text=white] at ({(\xa+\xb)/2},111.2) {\name};
-}
-\fill[white] (35,103.2) rectangle (77,110.4);
-\foreach \y/\lab/\k in {107.6/{QRS duration}/qrs, 104.0/{PR interval}/pr} {
-  \node[sm, anchor=base west, text=ink] at (36,\y) {\lab};
-  \foreach \x/\e in {53.5/12sl, 62.5/unig, 72/ecgdeli}
-    \node[anchor=base, font=\fontsize{6.6}{8}\selectfont] at (\x,\y) {\result{example|\k|\e}~ms};
-}
-\draw[thin] (35,103.2) rectangle (77,113.7); \draw[thin] (35,106.8) -- (77,106.8); \draw[thin] (35,110.4) -- (77,110.4);
-\foreach \x in {49,58,67} \draw[thin] (\x,103.2) -- (\x,113.7);
-
-\fill[c2] (84.3,116.5) circle (1.9);
-\node[anchor=base, font=\fontsize{7.4}{9}\selectfont\bfseries, text=white] at (84.3,115.55) {?};
-\node[b7] at (87.6,115.6) {Key question};
-\node[para, text width=36.5mm] at (82.4,112.4) {Does a frozen small language model change its decision for the same ECG
-  when the measurements come from a \textbf{different extractor}?};
-
-\draw[thin] (121.5,100) -- (121.5,119);
-\draw[c2, line width=0.7pt] (126,116.5) circle (1.7); \fill[c2] (126,116.5) circle (0.7);
-\node[b7] at (129.2,115.6) {Our approach};
-\foreach \y/\txt in {111.2/{Paired evaluation: same ECG, three extractors}, 107.8/{Frozen models; thresholds fixed with 12SL},
-                     104.4/{Prompt order, demonstrations, order averaging}, 101.0/{Protocol frozen and hashed before the test}} {
-  \ok{125.6}{\y+0.8}
-  \node[sm, anchor=base west, text=ink] at (128.6,\y) {\txt};
-}
-
-%======================================================================================== four stages
-\foreach \xa/\xb/\num/\titl/\c/\tc in {0/40/1/{Data and measurements}/c1/t1, 43/87/2/{Prompt construction}/c2/t2,
-                                      90/127/3/{Small language model}/c3/t3, 130/177/4/{Evaluation and analysis}/c4/t4} {
+%========================================================================================
+% 4 UNIFORM MAIN STAGE CONTAINERS (shared top y=100.5, shared bottom y=38.0, H=62.5 mm)
+%========================================================================================
+\foreach \xa/\xb/\titl in {
+  0.0/40.5/{1. Paired Inputs},
+  45.0/84.0/{2. Prompt \& Controls},
+  88.5/134.0/{3. Frozen Scoring},
+  138.5/177.0/{4. Paired Evaluation}%
+} {
   \begin{scope}
-    \clip[rounded corners=1.6pt] (\xa,43) rectangle (\xb,93.6);
-    \fill[\tc] (\xa,43) rectangle (\xb,93.6);
-    \fill[\c] (\xa,88) rectangle (\xb,93.6);
+    \clip[rounded corners=1.8pt] (\xa,38.0) rectangle (\xb,100.5);
+    \fill[white] (\xa,38.0) rectangle (\xb,100.5);
+    \fill[slate!9] (\xa,93.0) rectangle (\xb,100.5);
+    \draw[draw=border!80, line width=0.5pt] (\xa,93.0) -- (\xb,93.0);
   \end{scope}
-  \draw[draw=\c, line width=0.5pt, rounded corners=1.6pt] (\xa,43) rectangle (\xb,93.6);
-  \fill[white] (\xa+3.6,90.8) circle (1.8);
-  \node[anchor=base, font=\fontsize{7.2}{9}\selectfont\bfseries, text=\c] at (\xa+3.6,89.9) {\num};
-  \node[hdt] at (\xa+6.8,89.85) {\titl};
+  \draw[draw=border, line width=0.75pt, rounded corners=1.8pt] (\xa,38.0) rectangle (\xb,100.5);
+  \node[hdr] at (\xa+2.4,96.75) {\titl};
 }
-\foreach \x in {40.4,87.4,127.4} \draw[flow, line width=0.8pt, draw=ink] (\x,66) -- (\x+2.3,66);
 
-% ---- 1 data and measurements
-\draw[draw=c1, line width=0.5pt, fill=white] (3,79.2) -- (3,83.4) arc[start angle=180, end angle=0, x radius=2.6, y radius=0.9]
-  -- (8.2,79.2) arc[start angle=0, end angle=-180, x radius=2.6, y radius=0.9];
-\draw[draw=c1, line width=0.5pt] (3,83.4) arc[start angle=180, end angle=360, x radius=2.6, y radius=0.9];
-\draw[draw=c1, line width=0.5pt] (3,81.3) arc[start angle=180, end angle=360, x radius=2.6, y radius=0.9];
-\node[b7] at (10.6,82.2) {PTB-XL+};
-\node[sm, anchor=base west] at (10.6,79.2) {features of the same};
-\node[sm, anchor=base west] at (10.6,76.5) {PTB-XL recordings};
-\draw[flow] (20,75.4) -- (20,73.2);
-\fill[white] (2,66.2) rectangle (38,72.8); \draw[thin] (2,66.2) rectangle (38,72.8);
-\node[anchor=base, font=\fontsize{7}{8.6}\selectfont\bfseries] at (20,70.0) {Released measurements};
-\node[ti, anchor=base] at (20,67.4) {PTB-XL+ tables of three programs};
-\foreach \x in {7,18.5,31.5} \draw[flow] (\x,65.8) -- (\x,63.6);
-\foreach \xa/\xb/\c/\name/\what in {2/12/sl/12SL/reference, 13/24/ug/Uni-G/Glasgow, 25/38/dl/ECGDeli/{open source}} {
-  \fill[\c!14] (\xa,56.8) rectangle (\xb,63.2); \draw[draw=\c, line width=0.5pt] (\xa,56.8) rectangle (\xb,63.2);
-  \node[anchor=base, font=\fontsize{6.8}{8.2}\selectfont\bfseries] at ({(\xa+\xb)/2},60.3) {\name};
-  \node[ti, anchor=base] at ({(\xa+\xb)/2},57.7) {\what};
+% Main horizontal pipeline connectors (strictly straight, midline y=69.25)
+\draw[mainflow] (40.5,69.25) -- (45.0,69.25);
+\draw[mainflow] (84.0,69.25) -- (88.5,69.25);
+\draw[mainflow] (134.0,69.25) -- (138.5,69.25);
+
+%========================================================================================
+% STAGE 1: 1. Paired Inputs (x = 0.0 .. 40.5, center = 20.25)
+%========================================================================================
+% PTB-XL+ badge + real lead-V1 ECG waveform glyph (2 beats from PTB-XL #172)
+\node[lblb, anchor=mid west] at (2.4,88.0) {PTB-XL+};
+\begin{scope}[shift={(17.8,86.7)}, xscale=1.20, yscale=1.12]
+  \draw[draw=oiBlue, line width=0.7pt] plot coordinates {
+    (0.0,0.28) (0.3,0.32) (0.6,0.45) (0.9,0.25) (1.2,0.85) (1.5,1.77) (1.8,3.63)
+    (2.0,3.74) (2.3,1.75) (2.6,0.16) (3.0,-0.21) (3.6,-0.49) (4.4,-1.05) (5.0,-1.30)
+    (5.6,-1.13) (6.3,-0.35) (7.0,0.06) (7.8,0.04) (8.6,0.09) (9.4,0.14)
+    (10.0,0.07) (10.5,-0.17) (11.0,0.01) (11.6,0.19) (12.0,0.54) (12.4,1.55)
+    (12.8,3.34) (13.1,1.35) (13.4,-0.11) (13.9,-0.47) (14.6,-0.94) (15.3,-1.48)
+    (16.0,-0.95) (16.6,-0.24)
+  };
+\end{scope}
+
+% Branch connector into extractor chips
+\draw[subflow] (20.25,83.8) -- (20.25,80.4);
+
+% Extractor chips (uniform width 35.7 mm, x = 2.4 .. 38.1)
+\draw[draw=oiBlue, line width=0.7pt, fill=oiBlue!10, rounded corners=1.3pt] (2.4,73.9) rectangle (38.1,80.2);
+\node[lbl] at (20.25,77.05) {\textbf{12SL} \textit{(ref)}};
+
+\draw[draw=oiOrange, line width=0.7pt, fill=oiOrange!10, rounded corners=1.3pt] (2.4,66.6) rectangle (38.1,72.9);
+\node[lblb] at (20.25,69.75) {Uni-G};
+
+\draw[draw=oiTeal, line width=0.7pt, fill=oiTeal!10, rounded corners=1.3pt] (2.4,59.3) rectangle (38.1,65.6);
+\node[lblb] at (20.25,62.45) {ECGDeli};
+
+% Quantile-map arrow ECGDeli -> ECGDeli-h
+\draw[subflow] (20.25,59.3) -- (20.25,56.3);
+
+\draw[draw=oiPurple, line width=0.7pt, fill=oiPurple!10, rounded corners=1.3pt] (2.4,47.0) rectangle (38.1,56.1);
+\node[lblb] at (20.25,53.3) {ECGDeli-h};
+\node[lblsub] at (20.25,49.5) {quantile-mapped};
+
+% Output footer pill inside Stage 1
+\draw[pill] (2.4,39.8) rectangle (38.1,45.2);
+\node[lblb] at (20.25,42.5) {18 items / ECG};
+
+%========================================================================================
+% STAGE 2: 2. Prompt & Controls (x = 45.0 .. 84.0, center = 64.5)
+%========================================================================================
+% Minimal visual prompt card
+\draw[draw=slate!65, line width=0.7pt, fill=white, rounded corners=1.6pt] (47.5,66.4) rectangle (81.5,90.4);
+% Schematic mini-list glyph + 18 items
+\foreach \yy in {87.2,85.4,83.6} {
+  \draw[draw=oiBlue, line width=0.75pt] (50.1,\yy) -- (53.9,\yy);
 }
-\draw[flow, dash pattern=on 1.1pt off 1.1pt] (31.5,56.4) -- (31.5,54.2);
-\fill[qm!14] (23,47.4) rectangle (38,53.8); \draw[draw=qm, line width=0.5pt] (23,47.4) rectangle (38,53.8);
-\node[anchor=base, font=\fontsize{6.8}{8.2}\selectfont\bfseries] at (30.5,50.9) {ECGDeli-h};
-\node[ti, anchor=base] at (30.5,48.3) {mapped to 12SL};
-\node[sm, anchor=base west, text=ink] at (2,51.6) {18 items per};
-\node[sm, anchor=base west, text=ink] at (2,48.9) {recording};
-\node[ti, anchor=base west] at (2,44.4) {age, sex, rate, intervals, amplitudes};
+\node[lblb, anchor=mid west] at (55.7,85.4) {18 items};
+\draw[draw=border!60, line width=0.45pt] (49.5,81.2) -- (79.5,81.2);
+\node[lbl] at (64.5,77.6) {CBBB / LVH?};
+% Two clean separate choice chips (zero text-box collision)
+\draw[draw=border!80, line width=0.55pt, fill=slate!5, rounded corners=1.2pt] (50.0,68.4) rectangle (63.4,74.2);
+\node[font=\fontsize{8.0}{9.6}\selectfont\ttfamily, text=ink, anchor=mid] at (56.7,71.3) {A. Yes};
+\draw[draw=border!80, line width=0.55pt, fill=slate!5, rounded corners=1.2pt] (65.6,68.4) rectangle (79.0,74.2);
+\node[font=\fontsize{8.0}{9.6}\selectfont\ttfamily, text=ink, anchor=mid] at (72.3,71.3) {B. No};
 
-% ---- 2 prompt construction
-\fill[white] (45,66.4) rectangle (85,86); \draw[thin] (45,66.4) rectangle (85,86);
-\node[b7] at (46.4,82.6) {(a) Zero-shot};
-\node[mono] at (46.4,79.5) {- QRS duration: \result{example|qrs|12sl} ms};
-\node[mono] at (46.4,76.9) {- PR interval: \result{example|pr|12sl} ms \ ...};
-\node[mono] at (46.4,74.0) {Question: Does this ECG show a};
-\node[mono] at (46.4,71.4) {complete bundle branch block?};
-\node[mono] at (46.4,68.4) {A. Yes \ \ B. No \ \ Answer:};
-\fill[white] (45,49.6) rectangle (85,64.8); \draw[thin] (45,49.6) rectangle (85,64.8);
-\node[b7] at (46.4,61.4) {(b) Four-shot};
-\node[ti, anchor=base east] at (84,61.4) {same extractor as query};
-\node[mono] at (46.4,58.4) {Example 1: ... Answer: B};
-\node[mono] at (46.4,55.8) {Example 2: ... Answer: A \ \ ...};
-\fill[tp] (46,50.4) rectangle (84,53.9);
-\node[mono] at (46.4,51.3) {Query: ... Answer:};
-\node[sm, anchor=base west, text=ink] at (45,46.7) {\textbf{Order:} canonical or reversed};
-\node[sm, anchor=base west, text=ink] at (45,44.1) {\textbf{Control:} answer letters swapped};
+% Downward connector to perturbation pills
+\draw[subflow] (64.5,66.4) -- (64.5,63.2);
 
-% ---- 3 small language model
-\fill[white, rounded corners=1.4pt] (93,64.4) rectangle (124,86); \draw[draw=c3, line width=0.5pt, rounded corners=1.4pt] (93,64.4) rectangle (124,86);
-\foreach \a in {0,60,120} \draw[c1, line width=0.7pt, line cap=round] ($(98.4,82.4)+(\a:1.7)$) -- ($(98.4,82.4)+(\a+180:1.7)$);
-\node[anchor=base west, font=\fontsize{7.4}{9}\selectfont\bfseries] at (101.4,81.5) {Frozen models};
-\node[ti, anchor=base] at (108.5,78.3) {one forward pass, no fine-tuning};
-\draw[thin] (95,76.9) -- (122,76.9);
-\node[sm, anchor=base, text=ink] at (108.5,74.0) {Qwen2.5-0.5B, Qwen2.5-1.5B,};
-\node[sm, anchor=base, text=ink] at (108.5,71.3) {SmolLM2-1.7B, Qwen3-4B};
-\fill[t3] (95,65.6) rectangle (122,69.6);
-\node[sm, anchor=base, text=ink] at (108.5,66.7) {post hoc: Phi-4-mini};
-\draw[flow] (108.5,64) -- (108.5,61.8);
-\node[anchor=base, font=\fontsize{7.8}{9.5}\selectfont] at (108.5,58.6) {score $d = z_{A} - z_{B}$};
-\node[anchor=base, font=\fontsize{7.8}{9.5}\selectfont] at (108.5,55.0) {decision: $d \geq \tau$};
-\node[ti, anchor=base] at (108.5,52.3) {$\tau$ from validation data with 12SL};
-\draw[thin] (93,50.8) -- (124,50.8);
-\node[sm, anchor=base, text=ink] at (108.5,47.8) {\textbf{Order averaging:} mean of};
-\node[sm, anchor=base, text=ink] at (108.5,45.1) {$p_{\mathrm{yes}}$ over the two orders};
+% 3 compact uniform perturbation pills (bottom aligned at y=39.8)
+\draw[pill] (47.5,56.6) rectangle (81.5,63.0);
+\node[lbl] at (64.5,59.8) {0-shot \ $|$ \ 4-shot};
 
-% ---- 4 evaluation and analysis: test-fold values, read from the macros
-\newcommand{\qz}{LLM:Qwen3-4B-Instruct-2507:k0:canonical}
-\foreach \y/\lab/\desc/\val in {
-  83.4/{Discrimination}/{AUROC, 12SL and Uni-G}/{\result{CBBB|\qz|12sl|auroc-pt}, \result{CBBB|\qz|unig|auroc-pt}},
-  77.0/{Decision instability}/{paired flip rate}/{\result{CBBB|\qz|12sl->unig|flip-pt}\%},
-  70.6/{Direction of flips$^{*}$}/{to yes, to no}/{\result{x|CBBB|\qz|12sl->unig|n2p}\%, \result{x|CBBB|\qz|12sl->unig|p2n}\%},
-  64.2/{Matched positive rate$^{*}$}/{flips after a threshold reset}/{\result{x|CBBB|\qz|12sl->unig|matched}\%},
-  57.8/{Flips by label$^{*}$}/{positives, negatives}/{\result{x|CBBB|\qz|12sl->unig|fpos}\%, \result{x|CBBB|\qz|12sl->unig|fneg}\%},
-  51.4/{Logistic regression}/{flip rate, same recordings}/{\result{CBBB|LR@12sl|12sl->unig|flip-pt}\%}} {
-  \fill[white] (131.5,\y-3.9) rectangle (175.5,\y+2.1);
-  \node[anchor=base west, font=\fontsize{6.7}{8.2}\selectfont\bfseries] at (132.6,\y-0.3) {\lab};
-  \node[ti, anchor=base west] at (132.6,\y-3.0) {\desc};
-  \node[anchor=base east, font=\fontsize{7}{8.6}\selectfont\bfseries, text=c4!70!black] at (174.6,\y-1.7) {\val};
-}
-\node[ti, anchor=base west] at (131.5,44.4) {zero-shot Qwen3-4B, CBBB, to Uni-G; $^{*}$post hoc};
+\draw[pill] (47.5,48.2) rectangle (81.5,54.6);
+\node[lbl] at (64.5,51.4) {Canonical $\rightleftarrows$ Reversed};
 
-%======================================================================================== folds
-\draw[draw=ink, line width=0.5pt, -{Stealth[length=1.6mm, width=1.3mm]}] (0.3,35.4) -- (177,35.4);
-\foreach \x in {0.3,62} \draw[draw=ink, line width=0.5pt] (\x,34.2) -- (\x,36.6);
-\node[b7] at (1.6,36.9) {Training, folds 1--8};
-\node[sm, anchor=base west] at (31,36.9) {\grp{\result{cohort|train|records}} recordings};
-\node[sm, anchor=base west] at (1.6,31.6) {demonstrations, baselines, quantile map};
-\node[b7] at (63.2,36.9) {Validation, fold 9};
-\node[sm, anchor=base west] at (89.4,36.9) {\grp{\result{cohort|val|records}} recordings};
-\node[sm, anchor=base west] at (63.2,31.6) {thresholds with 12SL; then protocol frozen};
-\fill[white] (118,35.4) circle (2.2);
-\fill[ink] (118,35.4) -- ++(1.6,1.6) -- ++(1.6,-1.6) -- ++(-1.6,-1.6) -- cycle;
-\node[b7] at (124.4,36.9) {Test, fold 10};
-\node[sm, anchor=base west] at (143.2,36.9) {\grp{\result{cohort|test|records}} recordings};
-\node[sm, anchor=base west] at (124.4,31.6) {every extractor scored once};
+\draw[pill] (47.5,39.8) rectangle (81.5,46.2);
+\node[lbl] at (64.5,43.0) {A/B Swap};
 
-%======================================================================================== B: contributions
-\draw[fr] (0,0.4) rectangle (177,24.6);
-\fill[cA, rounded corners=0.8pt] (2,10.3) rectangle (6.4,14.7);
-\node[anchor=base, font=\fontsize{7.6}{9}\selectfont\bfseries, text=white] at (4.2,11.25) {B};
-\node[anchor=base west, font=\fontsize{8.2}{10}\selectfont\bfseries] at (8.2,11.1) {Contributions};
-\draw[thin] (30.5,3) -- (30.5,22);
-\foreach \xa/\xb/\c/\tc/\titl/\txt/\w in {
-  33/79/c1/t1/Empirical/{Paired decision instability of frozen small language models and conventional classifiers when the measurement program changes.}/41,
-  81/127/c2/t2/Interpretive/{Three elementary relations link the flip rate to the share of positive decisions, the change in accuracy and the score margins.}/41,
-  129/175/c4/t4/Practical/{A frozen, reproducible protocol: one notebook and the per-record scores regenerate every result on a CPU.}/41} {
-  \fill[\tc, rounded corners=1.4pt] (\xa,2.4) rectangle (\xb,22.6);
-  \draw[draw=\c, line width=0.45pt, rounded corners=1.4pt] (\xa,2.4) rectangle (\xb,22.6);
-  \fill[\c] (\xa+2.4,17.2) rectangle (\xa+3.5,20.8);
-  \node[anchor=base west, font=\fontsize{8}{9.6}\selectfont\bfseries] at (\xa+5,17.8) {\titl};
-  \node[para, text width=\w mm] at (\xa+2.4,15.3) {\txt};
-}
+%========================================================================================
+% STAGE 3: 3. Frozen Scoring (x = 88.5 .. 134.0, center = 111.25)
+%========================================================================================
+% Top box: Frozen SLMs
+\draw[draw=oiBlue!60, line width=0.7pt, fill=oiBlue!5, rounded corners=1.5pt] (90.5,69.2) rectangle (132.0,91.0);
+\node[lbl] at (111.25,88.2) {\textbf{Frozen SLMs} \textit{(1 forward pass)}};
+\draw[draw=oiBlue!25, line width=0.45pt] (92.5,85.6) -- (130.0,85.6);
+\node[lbl] at (111.25,82.9) {Qwen2.5-0.5B / 1.5B};
+\node[lbl] at (111.25,78.9) {SmolLM2-1.7B, Qwen3-4B};
+% Light dashed chip for post hoc Phi-4-mini (dashed = post hoc only)
+\draw[draw=slate, line width=0.65pt, densely dashed, fill=white, rounded corners=1.2pt] (92.8,70.6) rectangle (129.7,76.2);
+\node[lbl] at (111.25,73.4) {Phi-4-mini \textit{(post hoc)}};
+
+% Downward arrow to score box
+\draw[subflow] (111.25,69.2) -- (111.25,66.2);
+
+% Middle box: score & optional 2-order average -> s
+\draw[draw=border, line width=0.65pt, fill=white, rounded corners=1.4pt] (90.5,49.4) rectangle (132.0,66.0);
+\node[lbl] at (111.25,62.6) {$d = z_A - z_B,\; p_{\mathrm{yes}} = \sigma(d)$};
+\node[lbl] at (111.25,57.5) {\textit{optional 2-order avg:} $\bar{p}_{\mathrm{yes}}$};
+\node[lbl] at (111.25,52.3) {$s \in \{p_{\mathrm{yes}}, \bar{p}_{\mathrm{yes}}\}$};
+
+% Downward arrow to decision pill
+\draw[subflow] (111.25,49.4) -- (111.25,46.2);
+
+% Bottom pill: thresholded decision (bottom aligned at y=39.8)
+\draw[draw=oiBlue!75, line width=0.7pt, fill=oiBlue!8, rounded corners=1.4pt] (93.5,39.8) rectangle (129.0,46.0);
+\node[mathlbl] at (111.25,42.9) {$\hat{y} = \mathbf{1}[s \ge \tau_{\mathrm{12SL}}]$};
+
+%========================================================================================
+% STAGE 4: 4. Paired Evaluation (x = 138.5 .. 177.0, center = 157.75)
+%========================================================================================
+% Visual paired comparison schematic
+\draw[draw=oiBlue!60, line width=0.7pt, fill=oiBlue!5, rounded corners=1.5pt] (140.6,74.2) rectangle (174.9,91.0);
+\node[lbl] at (157.75,87.5) {\textbf{Same ECG} \textperiodcentered\ Fixed $\tau_{\mathrm{12SL}}$};
+\draw[draw=oiBlue, line width=0.65pt, fill=oiBlue!14, rounded corners=1.2pt] (142.5,76.0) rectangle (154.3,82.6);
+\node[mathlbl] at (148.4,79.3) {$\hat{y}^{(\mathrm{12SL})}$};
+\node[lblb] at (157.75,79.3) {vs.};
+\draw[draw=oiOrange, line width=0.65pt, fill=oiOrange!14, rounded corners=1.2pt] (161.2,76.0) rectangle (173.0,82.6);
+\node[mathlbl] at (167.1,79.3) {$\hat{y}^{(\mathrm{shift})}$};
+
+% Downward connector to 4 metric chips
+\draw[subflow] (157.75,74.2) -- (157.75,71.2);
+
+% 4 crisp metric labels (no numbers; primary endpoint highlighted in oiBlue accent)
+\draw[draw=oiBlue, line width=0.75pt, fill=oiBlue!10, rounded corners=1.3pt] (140.6,64.7) rectangle (174.9,71.0);
+\node[lblb] at (157.75,67.85) {Paired Flip Rate (FR)};
+
+\draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,56.4) rectangle (174.9,62.7);
+\node[lbl] at (157.75,59.55) {Order \& Swap Flips};
+
+\draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,48.1) rectangle (174.9,54.4);
+\node[lbl] at (157.75,51.25) {AUROC \& Margins};
+
+\draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,39.8) rectangle (174.9,46.1);
+\node[lbl] at (157.75,42.95) {Holm Contrasts};
+
+%========================================================================================
+% PARALLEL 12SL BASELINES TRACK (bypasses Stage 2 text serialisation cleanly)
+%========================================================================================
+\draw[draw=slate!75, line width=0.75pt, fill=slate!7, rounded corners=1.6pt] (88.5,20.5) rectangle (134.0,33.5);
+\node[lblb] at (111.25,29.6) {12SL Baselines};
+\node[lbl] at (111.25,24.2) {Clinical Rules \textperiodcentered\ LR \textperiodcentered\ HGB};
+
+% Orthogonal bypass arrows: Stage 1 -> Baselines -> Stage 4
+\draw[bypass] (20.25,38.0) |- (88.5,27.0);
+\node[lblsub] at (54.4,30.2) {numeric features (bypass prompt)};
+\draw[bypass] (134.0,27.0) -| (157.75,38.0);
+
+%========================================================================================
+% BOTTOM TIMELINE STRIP: Patient-disjoint folds & SHA-256 Freeze
+%========================================================================================
+\draw[draw=border!65, line width=0.45pt] (0.0,17.2) -- (177.0,17.2);
+
+% Train
+\draw[card] (0.0,1.5) rectangle (40.5,14.0);
+\node[lblb] at (20.25,10.2) {Train \normalfont (Folds 1--8)};
+\node[lbl] at (20.25,5.0) {\grp{\result{cohort|train|records}} ECGs};
+
+\draw[mainflow] (40.5,7.75) -- (45.0,7.75);
+
+% Val
+\draw[card] (45.0,1.5) rectangle (90.0,14.0);
+\node[lblb] at (67.5,10.2) {Val \normalfont (Fold 9; fit $\tau$)};
+\node[lbl] at (67.5,5.0) {\grp{\result{cohort|val|records}} ECGs};
+
+\draw[mainflow] (90.0,7.75) -- (94.5,7.75);
+
+% SHA-256 Freeze milestone
+\draw[draw=oiAmber, line width=0.8pt, fill=oiAmber!11, rounded corners=1.6pt] (94.5,2.5) rectangle (129.0,13.0);
+\fill[oiAmber] (98.5,7.75) -- ++(1.5,1.5) -- ++(1.5,-1.5) -- ++(-1.5,-1.5) -- cycle;
+\node[lblb, anchor=mid west] at (102.8,7.75) {SHA-256 Freeze};
+
+\draw[mainflow] (129.0,7.75) -- (133.5,7.75);
+
+% Test
+\draw[draw=oiBlue, line width=0.8pt, fill=oiBlue!8, rounded corners=1.8pt] (133.5,1.5) rectangle (177.0,14.0);
+\node[lblb] at (155.25,10.2) {Test \normalfont (Fold 10)};
+\node[lbl] at (155.25,5.0) {\grp{\result{cohort|test|records}} ECGs \textperiodcentered\ paired eval};
+
 \end{tikzpicture}
 \end{document}

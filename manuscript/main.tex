@@ -105,8 +105,13 @@ between the reference extractor and each of the others. Algorithm~\ref{alg:workf
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/Figure_1.png}
-\caption{Overview of the study: research problem (A), the four steps with test-fold values (step 4; $^{*}$post hoc,
-exploratory; values rounded), the folds, and the contributions (B).}
+\caption{Paired extractor-shift evaluation pipeline across patient-disjoint PTB-XL+ folds. Stage~1 extracts 18 paired
+measurements per ECG from GE~12SL (reference), Uni-G, raw ECGDeli and label-free quantile-mapped ECGDeli-h. Stage~2
+serialises each panel into zero- or four-shot prompts with canonical/reversed item orders and answer-letter swap
+controls. Stage~3 scores frozen small language models (Phi-4-mini added post hoc, dashed) in one forward pass under
+fixed 12SL validation thresholds alongside 12SL tabular baselines bypassing prompt serialisation. Stage~4 compares
+paired decisions on identical test recordings via flip rates, discrimination and Holm-adjusted contrasts. Bottom strip:
+training, validation, SHA-256 protocol freeze and test splits.}
 \label{fig:design}
 \end{figure}
 
