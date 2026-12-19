@@ -13,16 +13,15 @@
 \newcommand{\grp}[1]{\num[group-separator={,},group-minimum-digits=4]{#1}}
 \usetikzlibrary{arrows.meta,calc}
 
-% Muted Okabe-Ito & slate scientific palette (white canvas, dark ink, restrained fills)
+% Restrained neutral slate/charcoal structure; Okabe-Ito colors reserved strictly for the 4 extractors
 \definecolor{ink}{HTML}{1C2430}
-\definecolor{inkSub}{HTML}{334155}
-\definecolor{slate}{HTML}{334E68}
-\definecolor{border}{HTML}{94A3B8}
+\definecolor{inkSub}{HTML}{3F4B5B}
+\definecolor{slate}{HTML}{3B4754}
+\definecolor{border}{HTML}{9CA3AF}
 \definecolor{oiBlue}{HTML}{0072B2}
 \definecolor{oiOrange}{HTML}{D55E00}
 \definecolor{oiTeal}{HTML}{009E73}
 \definecolor{oiPurple}{HTML}{7B5EA7}
-\definecolor{oiAmber}{HTML}{B45309}
 
 \begin{document}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
@@ -73,7 +72,7 @@
 % PTB-XL+ badge + real lead-V1 ECG waveform glyph (2 beats from PTB-XL #172)
 \node[lblb, anchor=mid west] at (2.4,88.0) {PTB-XL+};
 \begin{scope}[shift={(17.8,86.7)}, xscale=1.20, yscale=1.12]
-  \draw[draw=oiBlue, line width=0.7pt] plot coordinates {
+  \draw[draw=ink, line width=0.7pt] plot coordinates {
     (0.0,0.28) (0.3,0.32) (0.6,0.45) (0.9,0.25) (1.2,0.85) (1.5,1.77) (1.8,3.63)
     (2.0,3.74) (2.3,1.75) (2.6,0.16) (3.0,-0.21) (3.6,-0.49) (4.4,-1.05) (5.0,-1.30)
     (5.6,-1.13) (6.3,-0.35) (7.0,0.06) (7.8,0.04) (8.6,0.09) (9.4,0.14)
@@ -114,7 +113,7 @@
 \draw[draw=slate!65, line width=0.7pt, fill=white, rounded corners=1.6pt] (47.5,66.4) rectangle (81.5,90.4);
 % Schematic mini-list glyph + 18 items
 \foreach \yy in {87.2,85.4,83.6} {
-  \draw[draw=oiBlue, line width=0.75pt] (50.1,\yy) -- (53.9,\yy);
+  \draw[draw=slate, line width=0.75pt] (50.1,\yy) -- (53.9,\yy);
 }
 \node[lblb, anchor=mid west] at (55.7,85.4) {18 items};
 \draw[draw=border!60, line width=0.45pt] (49.5,81.2) -- (79.5,81.2);
@@ -142,9 +141,9 @@
 % STAGE 3: 3. Frozen Scoring (x = 88.5 .. 134.0, center = 111.25)
 %========================================================================================
 % Top box: Frozen SLMs
-\draw[draw=oiBlue!60, line width=0.7pt, fill=oiBlue!5, rounded corners=1.5pt] (90.5,69.2) rectangle (132.0,91.0);
+\draw[draw=slate!75, line width=0.7pt, fill=slate!5, rounded corners=1.5pt] (90.5,69.2) rectangle (132.0,91.0);
 \node[lbl] at (111.25,88.2) {\textbf{Frozen SLMs} \textit{(1 forward pass)}};
-\draw[draw=oiBlue!25, line width=0.45pt] (92.5,85.6) -- (130.0,85.6);
+\draw[draw=border!60, line width=0.45pt] (92.5,85.6) -- (130.0,85.6);
 \node[lbl] at (111.25,82.9) {Qwen2.5-0.5B / 1.5B};
 \node[lbl] at (111.25,78.9) {SmolLM2-1.7B, Qwen3-4B};
 % Light dashed chip for post hoc Phi-4-mini (dashed = post hoc only)
@@ -164,26 +163,26 @@
 \draw[subflow] (111.25,49.4) -- (111.25,46.2);
 
 % Bottom pill: thresholded decision (bottom aligned at y=39.8)
-\draw[draw=oiBlue!75, line width=0.7pt, fill=oiBlue!8, rounded corners=1.4pt] (93.5,39.8) rectangle (129.0,46.0);
+\draw[draw=ink, line width=0.8pt, fill=slate!7, rounded corners=1.4pt] (93.5,39.8) rectangle (129.0,46.0);
 \node[mathlbl] at (111.25,42.9) {$\hat{y} = \mathbf{1}[s \ge \tau_{\mathrm{12SL}}]$};
 
 %========================================================================================
 % STAGE 4: 4. Paired Evaluation (x = 138.5 .. 177.0, center = 157.75)
 %========================================================================================
-% Visual paired comparison schematic
-\draw[draw=oiBlue!60, line width=0.7pt, fill=oiBlue!5, rounded corners=1.5pt] (140.6,74.2) rectangle (174.9,91.0);
+% Visual paired comparison schematic (only extractor decision chips carry color)
+\draw[draw=border, line width=0.7pt, fill=slate!4, rounded corners=1.5pt] (140.6,74.2) rectangle (174.9,91.0);
 \node[lbl] at (157.75,87.5) {\textbf{Same ECG} \textperiodcentered\ Fixed $\tau_{\mathrm{12SL}}$};
-\draw[draw=oiBlue, line width=0.65pt, fill=oiBlue!14, rounded corners=1.2pt] (142.5,76.0) rectangle (154.3,82.6);
+\draw[draw=oiBlue, line width=0.65pt, fill=oiBlue!12, rounded corners=1.2pt] (142.5,76.0) rectangle (154.3,82.6);
 \node[mathlbl] at (148.4,79.3) {$\hat{y}^{(\mathrm{12SL})}$};
 \node[lblb] at (157.75,79.3) {vs.};
-\draw[draw=oiOrange, line width=0.65pt, fill=oiOrange!14, rounded corners=1.2pt] (161.2,76.0) rectangle (173.0,82.6);
+\draw[draw=oiOrange, line width=0.65pt, fill=oiOrange!12, rounded corners=1.2pt] (161.2,76.0) rectangle (173.0,82.6);
 \node[mathlbl] at (167.1,79.3) {$\hat{y}^{(\mathrm{shift})}$};
 
 % Downward connector to 4 metric chips
 \draw[subflow] (157.75,74.2) -- (157.75,71.2);
 
-% 4 crisp metric labels (no numbers; primary endpoint highlighted in oiBlue accent)
-\draw[draw=oiBlue, line width=0.75pt, fill=oiBlue!10, rounded corners=1.3pt] (140.6,64.7) rectangle (174.9,71.0);
+% 4 crisp metric labels (no numbers; primary endpoint emphasized via bold charcoal frame)
+\draw[draw=ink, line width=0.85pt, fill=slate!8, rounded corners=1.3pt] (140.6,64.7) rectangle (174.9,71.0);
 \node[lblb] at (157.75,67.85) {Paired Flip Rate (FR)};
 
 \draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,56.4) rectangle (174.9,62.7);
@@ -226,15 +225,15 @@
 
 \draw[mainflow] (90.0,7.75) -- (94.5,7.75);
 
-% SHA-256 Freeze milestone
-\draw[draw=oiAmber, line width=0.8pt, fill=oiAmber!11, rounded corners=1.6pt] (94.5,2.5) rectangle (129.0,13.0);
-\fill[oiAmber] (98.5,7.75) -- ++(1.5,1.5) -- ++(1.5,-1.5) -- ++(-1.5,-1.5) -- cycle;
+% SHA-256 Freeze milestone (neutral charcoal hierarchy)
+\draw[draw=ink, line width=0.85pt, fill=slate!8, rounded corners=1.6pt] (94.5,2.5) rectangle (129.0,13.0);
+\fill[ink] (98.5,7.75) -- ++(1.5,1.5) -- ++(1.5,-1.5) -- ++(-1.5,-1.5) -- cycle;
 \node[lblb, anchor=mid west] at (102.8,7.75) {SHA-256 Freeze};
 
 \draw[mainflow] (129.0,7.75) -- (133.5,7.75);
 
-% Test
-\draw[draw=oiBlue, line width=0.8pt, fill=oiBlue!8, rounded corners=1.8pt] (133.5,1.5) rectangle (177.0,14.0);
+% Test (neutral charcoal hierarchy)
+\draw[draw=ink, line width=0.85pt, fill=slate!6, rounded corners=1.8pt] (133.5,1.5) rectangle (177.0,14.0);
 \node[lblb] at (155.25,10.2) {Test \normalfont (Fold 10)};
 \node[lbl] at (155.25,5.0) {\grp{\result{cohort|test|records}} ECGs \textperiodcentered\ paired eval};
 
