@@ -2,18 +2,18 @@
 \toprule
 Task & Method & Spearman $\rho$ & Kendall $\tau$ & Brier & ECE$_{10}$ & Net gain & $\Delta$Acc [95\% CI] (pp) & McNemar $p$ & Order (own/shared, \%) \\
 \midrule
-CBBB & Logistic regression & 0.889 & 0.728 & 0.032 & 0.054 & -30 & -1.36 [-2.08, -0.68] & 0.0001 & --- \\
-CBBB & Gradient boosting & 0.671 & 0.614 & 0.018 & 0.026 & -22 & -1.00 [-1.76, -0.32] & 0.0046 & --- \\
+CBBB & Logistic regression & 0.889 & 0.728 & 0.032 & 0.054 & \ensuremath{-}30 & \ensuremath{-}1.36 [\ensuremath{-}2.08, \ensuremath{-}0.68] & 0.0001 & --- \\
+CBBB & Gradient boosting & 0.671 & 0.614 & 0.018 & 0.026 & \ensuremath{-}22 & \ensuremath{-}1.00 [\ensuremath{-}1.76, \ensuremath{-}0.32] & 0.0046 & --- \\
 CBBB & Qwen3-4B, 0-shot & 0.703 & 0.523 & 0.045 & 0.027 & +107 & +4.87 [+3.11, +6.68] & $4.6\times 10^{-8}$ & 37.4 / 23.3 \\
 CBBB & Qwen3-4B, 4-shot & 0.953 & 0.816 & 0.294 & 0.335 & +123 & +5.60 [+4.33, +6.87] & $2.0\times 10^{-18}$ & 12.5 / 19.2 \\
 CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & 0.959 & 0.841 & 0.047 & 0.042 & +37 & +1.68 [+0.59, +2.77] & 0.0037 & 32.5 / 61.7 \\
 CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & 0.897 & 0.729 & 0.094 & 0.147 & +70 & +3.18 [+1.72, +4.75] & $3.2\times 10^{-5}$ & 27.4 / 30.0 \\
 \midrule
-LVH & Logistic regression & 0.975 & 0.908 & 0.094 & 0.150 & -14 & -0.64 [-1.41, +0.09] & 0.1089 & --- \\
-LVH & Gradient boosting & 0.962 & 0.856 & 0.064 & 0.081 & -17 & -0.77 [-1.56, -0.05] & 0.0639 & --- \\
-LVH & Qwen3-4B, 0-shot & 0.905 & 0.748 & 0.604 & 0.654 & -48 & -2.18 [-3.63, -0.82] & 0.0027 & 29.9 / 17.9 \\
-LVH & Qwen3-4B, 4-shot & 0.969 & 0.864 & 0.617 & 0.657 & -125 & -5.69 [-6.91, -4.48] & $6.9\times 10^{-24}$ & 7.8 / 5.9 \\
-LVH & Phi-4-mini, 0-shot$^{\dagger}$ & 0.961 & 0.856 & 0.653 & 0.745 & -8 & -0.36 [-1.45, +0.72] & 0.5625 & 46.6 / 37.4 \\
+LVH & Logistic regression & 0.975 & 0.908 & 0.094 & 0.150 & \ensuremath{-}14 & \ensuremath{-}0.64 [\ensuremath{-}1.41, +0.09] & 0.1089 & --- \\
+LVH & Gradient boosting & 0.962 & 0.856 & 0.064 & 0.081 & \ensuremath{-}17 & \ensuremath{-}0.77 [\ensuremath{-}1.56, \ensuremath{-}0.05] & 0.0639 & --- \\
+LVH & Qwen3-4B, 0-shot & 0.905 & 0.748 & 0.604 & 0.654 & \ensuremath{-}48 & \ensuremath{-}2.18 [\ensuremath{-}3.63, \ensuremath{-}0.82] & 0.0027 & 29.9 / 17.9 \\
+LVH & Qwen3-4B, 4-shot & 0.969 & 0.864 & 0.617 & 0.657 & \ensuremath{-}125 & \ensuremath{-}5.69 [\ensuremath{-}6.91, \ensuremath{-}4.48] & $6.9\times 10^{-24}$ & 7.8 / 5.9 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & 0.961 & 0.856 & 0.653 & 0.745 & \ensuremath{-}8 & \ensuremath{-}0.36 [\ensuremath{-}1.45, +0.72] & 0.5625 & 46.6 / 37.4 \\
 LVH & Phi-4-mini, 4-shot$^{\dagger}$ & 0.927 & 0.770 & 0.160 & 0.175 & +90 & +4.09 [+2.94, +5.28] & $2.6\times 10^{-12}$ & 8.1 / 12.9 \\
 \bottomrule
 \end{tabular}

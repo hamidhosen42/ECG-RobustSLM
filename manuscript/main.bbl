@@ -34,10 +34,10 @@ Bateni, S. and Abdolali, M. (2026).
   Penedo, Tunstall et~al.}]{smollm2}
 Ben~Allal, L., Lozhkov, A., Bakouch, E., Bl{\'a}zquez, G.~M., Penedo, G.,
   Tunstall, L., et~al. (2025).
-\newblock {SmolLM2}: When smol goes big --- data-centric training of a fully
+\newblock {SmolLM2}: When {Smol} goes big -- data-centric training of a fully
   open small language model.
-\newblock In \emph{Second Annual Conference on Language Modeling ({COLM} 2025)}
-  ({COLM} (Conference on Language Modeling)), 3316--3346.
+\newblock In \emph{Second Annual Conference on Language Modeling ({COLM}
+  2025)}. 3316--3346.
 \newblock \doi{10.52202/087201-0130}
 \bibAnnoteFile{smollm2}
 
@@ -49,12 +49,12 @@ Bland, J.~M. and Altman, D.~G. (1986).
 \newblock \doi{10.1016/S0140-6736(86)90837-8}
 \bibAnnoteFile{Bland_1986}
 
-\bibitem[{Cai et~al.(2025)Cai, Gao, Lian, Li, and Chen}]{cai2025tabxllm}
-Cai, P., Gao, Z., Lian, W., Li, G., and Chen, J. (2025).
+\bibitem[{Cai et~al.(2026)Cai, Gao, Lian, Li, and Chen}]{cai2025tabxllm}
+Cai, P., Gao, Z., Lian, W., Li, G., and Chen, J. (2026).
 \newblock {TabXLLM}: Unlocking zero- and few-shot tabular prediction in {LLMs}
   via structural-prior reinforcement learning.
-\newblock \emph{arXiv preprint arXiv:2510.17385}
-  \doi{10.48550/arXiv.2510.17385}
+\newblock \emph{Advances in Neural Information Processing Systems ({NeurIPS}
+  2026)} {arXiv}:2510.17385
 \bibAnnoteFile{cai2025tabxllm}
 
 \bibitem[{Casale et~al.(1987)Casale, Devereux, Alonso, Campo, and
@@ -239,10 +239,10 @@ Kligfield, P., Badilini, F., Rowlandson, I., Xue, J., Clark, E., Devine, B.,
 
 \bibitem[{Kolbeinsson et~al.(2026)Kolbeinsson, Timbie, Narsinghani, and
   Hariharan}]{kolbeinsson2026stability}
-Kolbeinsson, A., Timbie, D., Narsinghani, S., and Hariharan, S. (2026).
+Kolbeinsson, A., Timbie, D.~R., Narsinghani, S., and Hariharan, S. (2026).
 \newblock Stability-aware prompt optimization for clinical data abstraction.
-\newblock \emph{arXiv preprint arXiv:2601.22373}
-  \doi{10.48550/arXiv.2601.22373}
+\newblock \emph{{ICLR} 2026 Workshop on Principled Design for Trustworthy {AI}}
+  {arXiv}:2601.22373
 \bibAnnoteFile{kolbeinsson2026stability}
 
 \bibitem[{Liu et~al.(2024)Liu, Wang, and Chen}]{Liu_2024}

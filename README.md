@@ -14,9 +14,9 @@
 <sup>3</sup> Department of Computer Science and Engineering, North South University, Dhaka, Bangladesh  
 <sup>*</sup> Corresponding author
 
-> **Status.** Manuscript prepared for *Frontiers in Signal Processing* (Biomedical Signal Processing, Original
-> Research). It has not been peer reviewed. The manuscript, the supplement and their LaTeX sources are in
-> [`manuscript/`](manuscript/).
+> **Status.** Manuscript prepared for *Frontiers in Signal Processing* (Biomedical Signal Processing; Research Topic
+> `81705`, Original Research). It has not been peer reviewed. The manuscript, the supplement and their LaTeX sources
+> are in [`manuscript/`](manuscript/).
 
 **Keywords:** electrocardiogram, PTB-XL+, small language models, distribution shift, measurement algorithms, robustness, prompt sensitivity, flip rate
 
@@ -41,13 +41,13 @@
 
 ## Abstract
 
-**Introduction:** Automated 12-lead ECG measurements differ between analysis programs, so a model that reads them may decide differently for the same recording. We measured how often this extractor shift changes the decisions of frozen small language models that classify text-serialised measurements.
+**Introduction:** Automated 12-lead electrocardiogram (ECG) measurements depend on signal-processing choices, including fiducial delineation, duration aggregation, wave-polarity labelling and P-wave suppression, so a downstream model may reverse its decision when the measurement program changes. We quantified how often this extractor shift flips decisions of frozen edge-scale small language models (SLMs) reading text-serialised measurements.
 
-**Methods:** PTB-XL+ provides measurements of the same PTB-XL recordings from three extractors, 12SL, Uni-G and open-source ECGDeli. We used 21,795 recordings, patient-wise folds and two tasks, complete bundle branch block (CBBB) and left ventricular hypertrophy (LVH). Four instruction-tuned models (0.5–4B parameters) were scored without fine-tuning from answer-letter logits, zero- and four-shot, with measurements in canonical or reversed order. Thresholds set on validation data with 12SL were applied unchanged to Uni-G, ECGDeli and label-free quantile-mapped ECGDeli. The protocol was frozen before test scoring; Phi-4-mini was added afterwards on the same fold. The primary endpoint was the paired flip rate, the share of decisions that change with the extractor.
+**Methods:** PTB-XL+ provides paired measurements of 21,795 recordings across patient-wise folds from two closely agreeing commercial extractors (GE 12SL and Uni-G; Tier-1 shift) and open-source ECGDeli (Tier-2 definition and polarity mismatch), plus quantile-mapped ECGDeli (ECGDeli-h). Four frozen instruction-tuned models (0.5–4B parameters) were scored on complete bundle branch block (CBBB) and left ventricular hypertrophy (LVH) via answer-letter logits, zero- and four-shot, in canonical or reversed order, under fixed 12SL validation thresholds. Phi-4-mini (3.8B) was added post hoc on the same fold. The primary endpoint was the paired flip rate.
 
-**Results:** Uni-G agreed closely with 12SL; ECGDeli QRS durations differed by +65 ms. Among the protocol models, only Qwen3-4B reached an area under the receiver operating characteristic curve (AUROC) of 0.70 on both tasks (0.811 CBBB zero-shot, 0.867 LVH four-shot). Changing 12SL to Uni-G flipped 17.3% and 7.7% of these decisions, against at most 3.4% for baselines. With the share of positive decisions restored on the test scores (exploratory), Qwen3-4B flipped 18.3% and 3.3%. Reversing the measurement order flipped 37.4% of its zero-shot CBBB decisions, more than swapping answer letters (11.8%). Phi-4-mini showed both (Uni-G flips 7.1% and 7.7%; order flips 32.5% against 4.0%). Four-shot prompts lowered extractor flips for Qwen3-4B in five of six comparisons but raised them for Phi-4-mini in CBBB; order averaging did not help consistently. With raw ECGDeli, the CBBB rule kept an AUROC of 0.917 but flipped 90.6% of its decisions; quantile mapping lowered this to 6.1%.
+**Results:** Under Tier-1 shift (12SL to Uni-G), only Qwen3-4B among protocol models reached an area under the receiver operating characteristic curve (AUROC) ≥ 0.70 on both tasks (0.811 CBBB zero-shot; 0.867 LVH four-shot), yet flipped 17.3% and 7.7% of decisions versus at most 3.4% for baselines (2.1–3.6% after equalisation), while AUROC changed by ≤ 0.02. Phi-4-mini replicated this excess (7.1% zero-shot and 12.6% four-shot CBBB; 7.7% four-shot LVH), and both models flipped more under order reversal than letter swaps. Single-seed, jointly shifted four-shot prompting and two-order averaging did not stabilise decisions consistently. Post hoc validation-only recalibration cured offset shifts (four-shot Qwen3-4B LVH to Uni-G: 7.7% to 3.5%; raw-ECGDeli CBBB baselines: 86–92% to 5.6–11.2%) but not ranking churn, and worsened LVH ECGDeli-h flips. Under Tier-2 shift, ECGDeli's +65 ms QRS offset flipped 90.6% of CBBB rule decisions despite 0.917 AUROC (6.1% after quantile mapping).
 
-**Conclusion:** At the pre-specified thresholds, both language models that discriminated the two tasks changed more decisions than conventional classifiers when Uni-G replaced 12SL; AUROC did not reveal this. Paired flip rates should be reported with discrimination, and thresholds checked with the software in use.
+**Conclusion:** Across the two discriminating 4B models tested, subtle commercial extractor shift flipped 2.3–7.9× more decisions within task than conventional classifiers (7.7–17.3% versus 1.5–3.4%; 2.1–8.3× equalised) in canonical best-discriminating configurations at Youden's J thresholds without reducing AUROC, though operating-point choice and recalibration alter the gap. Smart-health ECG-SLM pipelines should report paired flip rates alongside discrimination and verify thresholds and measurement conventions after software changes.
 
 ## Research questions
 
@@ -178,7 +178,12 @@ Added after the test results were known, marked as post hoc in the notebook and 
 - the parts of the flip rate, the matched positive rate, score margins, and flips by reference label and by change of
   missingness;
 - bootstrap-t p-values for the same contrasts;
-- the comparison of the ECGDeli measurement definitions, and an audit of ties in Youden's J.
+- the comparison of the ECGDeli measurement definitions, and an audit of ties in Youden's J;
+- five zero-GPU CPU hardening audits (`scripts/phase_audit_zero_gpu.py`, `scripts/build_zero_gpu_tables.py`,
+  `outputs/zero_gpu_addendum/`, Supplementary Tables S32–S38): equalised baselines (rounded inputs and 327/600
+  calibration subsets), two-stage unconditional patient-clustered bootstrap propagating validation threshold variance,
+  inductive validation-only recalibration, answer-letter mass ($m_{AB}$) stratification and calibration/McNemar checks,
+  and non-sinus rhythm cross-tabulation of changed-missingness recordings.
 
 None of these changes a score, a threshold or a pre-specified estimate.
 
@@ -194,17 +199,21 @@ None of these changes a score, a threshold or a pre-specified estimate.
 ## Repository layout
 
 ```
-notebook/ECG_RobustSLM_experiments.ipynb   the complete analysis, executed, with outputs
+notebook/ECG_RobustSLM_experiments.ipynb   the complete frozen-protocol analysis, executed, with outputs
+scripts/phase_audit_zero_gpu.py            post hoc zero-GPU hardening audits (CPU-only, from archived scores)
+scripts/build_zero_gpu_tables.py           generates Supplementary Tables S32–S38 and merged main tables
 manuscript/                                main.tex, supplementary.tex, references.bib, compiled PDFs
 manuscript/figures/                        Figure_1.png ... Figure_7.png, Figure_S1.png (300 dpi) and the Figure 1 source
-manuscript/tables/, results_macros.tex     LaTeX tables and every number of the paper, written by the notebook
+manuscript/tables/, results_macros.tex     LaTeX tables and macros (frozen-run tables + S32–S38 addendum)
 data/raw/ptbxl/                            PTB-XL metadata, labels and the one waveform shown in Figure 2
 data/raw/ptbxlplus/                        PTB-XL+ feature tables of 12SL, Uni-G and ECGDeli
 outputs/protocol_frozen.json               the frozen protocol
 outputs/scores/                            per-record model scores (validation calibration sets and test fold)
-outputs/tables/                            result tables (CSV, full precision)
+outputs/tables/                            frozen-run result tables (CSV, full precision)
+outputs/zero_gpu_addendum/                 post hoc zero-GPU audit CSVs and metadata (Tables S32–S38)
 outputs/figures/                           figures written by the notebook (PDF and PNG)
 outputs/logs/, outputs/colab_run_tables/   package versions, timing, model revisions; tables of the scoring run
+.gitattributes                             preserves LF line endings on data/raw/** for Windows SHA-256 parity
 requirements.txt                           packages for the GPU stages
 ```
 
@@ -221,9 +230,17 @@ pip install numpy pandas scipy scikit-learn matplotlib nbclient ipykernel
 
 Open [`notebook/ECG_RobustSLM_experiments.ipynb`](notebook/ECG_RobustSLM_experiments.ipynb) and run all cells with the
 `RUN_LLM_*` switches off (the default). The notebook verifies the data files against the published SHA-256 hashes,
-checks the configuration against the frozen protocol hash, and regenerates every table (`outputs/tables/`), every
-figure (`outputs/figures/`) and the LaTeX tables and numbers of the paper (`outputs/manuscript/`). This takes about ten
-minutes on a laptop. The manuscript compiles from `manuscript/` with `latexmk -pdf main.tex`.
+checks the configuration against the frozen protocol hash, and regenerates every frozen-run table (`outputs/tables/`),
+every figure (`outputs/figures/`) and the LaTeX tables and macros (`outputs/manuscript/`). This takes about ten
+minutes on a laptop. To regenerate the post hoc zero-GPU hardening addendum (`outputs/zero_gpu_addendum/` and
+Supplementary Tables S32–S38) in under 30 seconds on CPU:
+
+```bash
+python scripts/phase_audit_zero_gpu.py
+python scripts/build_zero_gpu_tables.py
+```
+
+The manuscript compiles from `manuscript/` with `pdflatex` + `bibtex` (or `latexmk -pdf main.tex`).
 
 To score the models again, switch on the GPU stages in section 1 of the notebook (a T4 or L4 GPU; an L4 or larger for
 the 4B model) and install [`requirements.txt`](requirements.txt). The test stage refuses to run unless the frozen

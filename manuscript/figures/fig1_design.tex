@@ -13,7 +13,7 @@
 \newcommand{\grp}[1]{\num[group-separator={,},group-minimum-digits=4]{#1}}
 \usetikzlibrary{arrows.meta,calc}
 
-% Restrained neutral slate/charcoal structure; Okabe-Ito colors reserved strictly for the 4 extractors
+% Restrained neutral slate/charcoal structure; Okabe-Ito colours reserved strictly for the 4 extractors
 \definecolor{ink}{HTML}{1C2430}
 \definecolor{inkSub}{HTML}{3F4B5B}
 \definecolor{slate}{HTML}{3B4754}
@@ -67,7 +67,7 @@
 \draw[mainflow] (134.0,69.25) -- (138.5,69.25);
 
 %========================================================================================
-% STAGE 1: 1. Paired Inputs (x = 0.0 .. 40.5, center = 20.25)
+% STAGE 1: 1. Paired Inputs (x = 0.0 .. 40.5, centre = 20.25)
 %========================================================================================
 % PTB-XL+ badge + real lead-V1 ECG waveform glyph (2 beats from PTB-XL #172)
 \node[lblb, anchor=mid west] at (2.4,88.0) {PTB-XL+};
@@ -107,7 +107,7 @@
 \node[lblb] at (20.25,42.5) {18 items / ECG};
 
 %========================================================================================
-% STAGE 2: 2. Prompt & Controls (x = 45.0 .. 84.0, center = 64.5)
+% STAGE 2: 2. Prompt & Controls (x = 45.0 .. 84.0, centre = 64.5)
 %========================================================================================
 % Minimal visual prompt card
 \draw[draw=slate!65, line width=0.7pt, fill=white, rounded corners=1.6pt] (47.5,66.4) rectangle (81.5,90.4);
@@ -138,7 +138,7 @@
 \node[lbl] at (64.5,43.0) {A/B Swap};
 
 %========================================================================================
-% STAGE 3: 3. Frozen Scoring (x = 88.5 .. 134.0, center = 111.25)
+% STAGE 3: 3. Frozen Scoring (x = 88.5 .. 134.0, centre = 111.25)
 %========================================================================================
 % Top box: Frozen SLMs
 \draw[draw=slate!75, line width=0.7pt, fill=slate!5, rounded corners=1.5pt] (90.5,69.2) rectangle (132.0,91.0);
@@ -167,26 +167,26 @@
 \node[mathlbl] at (111.25,42.9) {$\hat{y} = \mathbf{1}[s \ge \tau_{\mathrm{12SL}}]$};
 
 %========================================================================================
-% STAGE 4: 4. Paired Evaluation (x = 138.5 .. 177.0, center = 157.75)
+% STAGE 4: 4. Paired Evaluation (x = 138.5 .. 177.0, centre = 157.75)
 %========================================================================================
-% Visual paired comparison schematic (only extractor decision chips carry color)
+% Visual paired comparison schematic (12SL reference in blue; generic shift in neutral slate)
 \draw[draw=border, line width=0.7pt, fill=slate!4, rounded corners=1.5pt] (140.6,74.2) rectangle (174.9,91.0);
-\node[lbl] at (157.75,87.5) {\textbf{Same ECG} \textperiodcentered\ Fixed $\tau_{\mathrm{12SL}}$};
+\node[lbl] at (157.75,87.5) {\textbf{Same ECG} \textperiodcentered\ Paired Calls};
 \draw[draw=oiBlue, line width=0.65pt, fill=oiBlue!12, rounded corners=1.2pt] (142.5,76.0) rectangle (154.3,82.6);
 \node[mathlbl] at (148.4,79.3) {$\hat{y}^{(\mathrm{12SL})}$};
 \node[lblb] at (157.75,79.3) {vs.};
-\draw[draw=oiOrange, line width=0.65pt, fill=oiOrange!12, rounded corners=1.2pt] (161.2,76.0) rectangle (173.0,82.6);
+\draw[draw=ink, line width=0.65pt, fill=slate!10, rounded corners=1.2pt] (161.2,76.0) rectangle (173.0,82.6);
 \node[mathlbl] at (167.1,79.3) {$\hat{y}^{(\mathrm{shift})}$};
 
-% Downward connector to 4 metric chips
+% Connector to 4 metric chips
 \draw[subflow] (157.75,74.2) -- (157.75,71.2);
 
-% 4 crisp metric labels (no numbers; primary endpoint emphasized via bold charcoal frame)
+% 4 crisp metric labels (no numbers; primary endpoint emphasised via bold charcoal frame)
 \draw[draw=ink, line width=0.85pt, fill=slate!8, rounded corners=1.3pt] (140.6,64.7) rectangle (174.9,71.0);
-\node[lblb] at (157.75,67.85) {Paired Flip Rate (FR)};
+\node[lblb] at (157.75,67.85) {Flip Rate (FR; fixed $\tau$)};
 
 \draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,56.4) rectangle (174.9,62.7);
-\node[lbl] at (157.75,59.55) {Order \& Swap Flips};
+\node[lbl] at (157.75,59.55) {Order / Swap (own $\tau$)};
 
 \draw[draw=border, line width=0.6pt, fill=white, rounded corners=1.3pt] (140.6,48.1) rectangle (174.9,54.4);
 \node[lbl] at (157.75,51.25) {AUROC \& Margins};
@@ -221,7 +221,7 @@
 % Val
 \draw[card] (45.0,1.5) rectangle (90.0,14.0);
 \node[lblb] at (67.5,10.2) {Val \normalfont (Fold 9; fit $\tau$)};
-\node[lbl] at (67.5,5.0) {\grp{\result{cohort|val|records}} ECGs};
+\node[lbl] at (67.5,5.0) {\grp{\result{cohort|val|records}} (SLMs: 327/600)};
 
 \draw[mainflow] (90.0,7.75) -- (94.5,7.75);
 

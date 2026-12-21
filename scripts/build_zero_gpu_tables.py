@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate LaTeX Supplementary Tables S32-S38 directly from outputs/zero_gpu_addendum/*.csv.
+"""Generate LaTeX Supplementary Tables S32-S38 directly from outputs/zero_gpu_addendum/*.csv,
+plus single-tabular merged wrappers for main Tables 2 and 3 (reading frozen CBBB/LVH tables untouched).
 
 Guarantees zero manual transcription and zero double-rounding: every percentage is
 rounded once from full-precision floats in outputs/zero_gpu_addendum/.
@@ -46,12 +47,58 @@ def pct2(v: float) -> str:
     return f"{100.0 * v:.2f}"
 
 
+def fmt_int(n: int) -> str:
+    s = f"{int(n):,}"
+    return s.replace(",", "{,}")
+
+
+def fmt_signed(val: float, decimals: int = 2, show_plus: bool = True) -> str:
+    threshold = 0.5 * (10.0 ** (-decimals))
+    if abs(val) < threshold:
+        return f"{0.0:.{decimals}f}"
+    if val < 0:
+        return rf"\ensuremath{{-}}{abs(val):.{decimals}f}"
+    prefix = "+" if show_plus else ""
+    return f"{prefix}{val:.{decimals}f}"
+
+
+def fmt_signed_int(n: int) -> str:
+    if n == 0:
+        return "0"
+    if n < 0:
+        return rf"\ensuremath{{-}}{abs(n)}"
+    return f"+{n}"
+
+
 def fmt_p(p: float) -> str:
     if p < 1e-4:
         exp = int(np.floor(np.log10(p)))
         mant = p / (10.0 ** exp)
         return rf"${mant:.1f}\times 10^{{{exp}}}$"
     return f"{p:.4f}"
+
+
+def build_combined_main_tables():
+    """Merge frozen (A) CBBB and (B) LVH tables into single tabulars for Frontiers XML compliance."""
+    for base, ncols in [("auroc", 5), ("flips", 4)]:
+        cbbb = (TAB / f"{base}_CBBB.tex").read_text(encoding="utf-8").splitlines()
+        lvh = (TAB / f"{base}_LVH.tex").read_text(encoding="utf-8").splitlines()
+
+        def extract_body(lines):
+            i_mid = lines.index(r"\midrule")
+            i_bot = lines.index(r"\bottomrule")
+            return lines[i_mid + 1 : i_bot]
+
+        header = cbbb[: cbbb.index(r"\midrule") + 1]
+        out = (
+            header
+            + [rf"\multicolumn{{{ncols}}}{{l}}{{\textbf{{(A) CBBB}}}} \\"]
+            + extract_body(cbbb)
+            + [r"\midrule", rf"\multicolumn{{{ncols}}}{{l}}{{\textbf{{(B) LVH}}}} \\"]
+            + extract_body(lvh)
+            + [r"\bottomrule", r"\end{tabular}"]
+        )
+        (TAB / f"{base}_combined.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def build_s32():
@@ -74,7 +121,7 @@ def build_s32():
         m = METHOD_LABEL.get(r["method"], r["method"])
         cal = f"{cal_lbl[r['calib_set']]} ({int(r['n_calib'])})" if r["calib_set"] == "val_sub_327_600" else cal_lbl[r["calib_set"]]
         dpp = 100.0 * (r["flip_rate"] - r["frozen_table_flip_rate"])
-        dstr = f"{dpp:+.2f}" if abs(dpp) >= 0.005 else "0.00"
+        dstr = fmt_signed(dpp, decimals=2)
         lines.append(
             f"{r['task']} & {m} & {prec_lbl[r['feat_precision']]} & {cal} & "
             f"{r['auroc_12sl']:.3f} & {pct1(r['pos_rate_12sl'])} & "
@@ -109,10 +156,10 @@ def build_s33():
         key = (r["task"], r["method"])
         if key in ctr_eq.index:
             cr = ctr_eq.loc[key]
-            c_eq = f"{cr['diff_obs_pp']:+.2f} [{cr['uncond_ci_lo_pp']:+.2f}, {cr['uncond_ci_hi_pp']:+.2f}]"
+            c_eq = f"{fmt_signed(cr['diff_obs_pp'], 2)} [{fmt_signed(cr['uncond_ci_lo_pp'], 2)}, {fmt_signed(cr['uncond_ci_hi_pp'], 2)}]"
             p_eq = f"{cr['uncond_boot_p']:.3f}"
             cf = ctr_full.loc[key]
-            c_full = f"{cf['diff_obs_pp']:+.2f} [{cf['uncond_ci_lo_pp']:+.2f}, {cf['uncond_ci_hi_pp']:+.2f}]"
+            c_full = f"{fmt_signed(cf['diff_obs_pp'], 2)} [{fmt_signed(cf['uncond_ci_lo_pp'], 2)}, {fmt_signed(cf['uncond_ci_hi_pp'], 2)}]"
             p_full = f"{cf['uncond_boot_p']:.3f}"
         else:
             c_eq = "---"
@@ -133,12 +180,12 @@ def build_s34():
     df = pd.read_csv(ADD / "03_inductive_recalibration.csv")
     lines = [
         r"\begin{longtable}{lllrrrrrr}",
-        r"\caption{Inductive label-free recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted on unlabelled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Baselines fitted $\tau'_{\mathrm{ind}}$ on the full 2{,}183-recording validation fold (natural prevalence), whereas language models fitted $\tau'_{\mathrm{ind}}$ on their existing label-stratified 1:2 case-control validation calibration subsets ($n = 327$ CBBB, $n = 600$ LVH; 33.3\% positive rate, using unlabelled shifted scores only). Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB ECGDeli flip rate is 92.1\% (2{,}025/2{,}198) vs.\ 92.2\% (2{,}026/2{,}198) in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\",
+        r"\caption{Inductive validation-only recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted on unlabelled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Baselines fitted $\tau'_{\mathrm{ind}}$ label-free on the full 2{,}183-recording validation fold (natural prevalence), whereas language models used shifted-label-free recalibration on their existing label-stratified 1:2 case-control validation calibration subsets ($n = 327$ CBBB, $n = 600$ LVH; 33.3\% positive rate). Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB flip rates are 2.5\% (Uni-G), 92.1\% (ECGDeli; 2{,}025/2{,}198) and 5.8\% (ECGDeli-h) versus 2.2\%, 92.2\% (2{,}026/2{,}198) and 5.6\% in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\",
         r"\toprule",
         r"Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\Delta$ Ind. (pp) & Ind.\ Sens/Spec (\%) & Ind.\ Acc (\%) \\",
         r"\midrule",
         r"\endfirsthead",
-        r"\caption[]{Inductive label-free recalibration (continued).} \\",
+        r"\caption[]{Inductive validation-only recalibration (continued).} \\",
         r"\toprule",
         r"Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\Delta$ Ind. (pp) & Ind.\ Sens/Spec (\%) & Ind.\ Acc (\%) \\",
         r"\midrule",
@@ -161,7 +208,7 @@ def build_s34():
         lines.append(
             f"{r['task']} & {m} & {p} & {pct1(r['flip_fixed'])} & "
             f"{pct1(r['flip_inductive'])} [{pct1(r['flip_inductive_ci_lo'])}, {pct1(r['flip_inductive_ci_hi'])}] & "
-            f"{pct1(r['flip_transductive'])} & {dpp:+.1f} & "
+            f"{pct1(r['flip_transductive'])} & {fmt_signed(dpp, 1)} & "
             f"{pct1(r['sens_inductive'])}/{pct1(r['spec_inductive'])} & {pct1(r['acc_inductive'])} \\\\"
         )
     lines.append(r"\end{longtable}")
@@ -173,9 +220,9 @@ def build_s35():
     df_a = df_a[df_a["stratification_basis"] == "12sl_canonical_mAB"].copy()
 
     lines_a = [
-        r"\begin{tabular}{llrrcccc}",
+        r"\begin{tabular}{llrrrcccc}",
         r"\toprule",
-        r"Task & $m_{\mathrm{AB}}$ stratum (12SL) & $n$ (\%) & AUROC & 12SL$\to$Uni-G [95\% CI] (\%) & Order (own thr) (\%) & Order (shared thr) (\%) & A/B swap (\%) \\",
+        r"Task & $m_{AB}$ stratum (12SL) & $n$ (\%) & $n_{\mathrm{pos}}$ & AUROC & 12SL$\to$Uni-G [95\% CI] (\%) & Order (own thr) (\%) & Order (shared thr) (\%) & A/B swap (\%) \\",
         r"\midrule",
     ]
     prev_task = None
@@ -183,9 +230,10 @@ def build_s35():
         if prev_task and r["task"] != prev_task:
             lines_a.append(r"\midrule")
         prev_task = r["task"]
-        b_lbl = r["mab_bucket"].replace(">=", r"$\ge$").replace("<", r"$<$")
+        b_lbl = r["mab_bucket"].replace(">=", r"$\ge$").replace("<", r"$<$").replace("0.5-0.8", "0.5--0.8")
+        auroc_str = f"{r['auroc_12sl']:.3f}$^{{\\ddagger}}$" if int(r["n_pos"]) == 1 else f"{r['auroc_12sl']:.3f}"
         lines_a.append(
-            f"{r['task']} & {b_lbl} & {int(r['n'])} ({pct1(r['share_of_test'])}\\%) & {r['auroc_12sl']:.3f} & "
+            f"{r['task']} & {b_lbl} & {fmt_int(r['n'])} ({pct1(r['share_of_test'])}\\%) & {fmt_int(r['n_pos'])} & {auroc_str} & "
             f"{pct2(r['flip_12sl_unig'])} [{pct2(r['flip_12sl_unig_lo'])}, {pct2(r['flip_12sl_unig_hi'])}] & "
             f"{pct2(r['flip_order_own_thr'])} & {pct2(r['flip_order_shared_can_thr'])} & {pct2(r['flip_swapAB_own_thr'])} \\\\"
         )
@@ -206,12 +254,12 @@ def build_s35():
         prev_task = r["task"]
         m = METHOD_LABEL.get(r["method"], r["method"])
         ord_str = "---" if pd.isna(r["order_flip_own_thr"]) else f"{pct1(r['order_flip_own_thr'])} / {pct1(r['order_flip_shared_can_thr'])}"
-        ng = int(r["net_correct_gain"])
-        ng_str = f"{ng:+d}"
+        ng_str = fmt_signed_int(int(r["net_correct_gain"]))
+        dacc_str = f"{fmt_signed(r['dacc_pp'], 2)} [{fmt_signed(r['dacc_ci_lo_pp'], 2)}, {fmt_signed(r['dacc_ci_hi_pp'], 2)}]"
         lines_b.append(
             f"{r['task']} & {m} & {r['spearman_12sl_unig']:.3f} & {r['kendall_12sl_unig']:.3f} & "
             f"{r['brier_12sl']:.3f} & {r['ece10_12sl']:.3f} & {ng_str} & "
-            f"{r['dacc_pp']:+.2f} [{r['dacc_ci_lo_pp']:+.2f}, {r['dacc_ci_hi_pp']:+.2f}] & "
+            f"{dacc_str} & "
             f"{fmt_p(r['mcnemar_exact_p'])} & {ord_str} \\\\"
         )
     lines_b += [r"\bottomrule", r"\end{tabular}"]
@@ -233,7 +281,7 @@ def build_s36():
     ]
     code_lbl = {
         "ANY_AFIB_AFLT_PACE": "AFIB, AFLT, or PACE (composite)",
-        "NON_SR_RHYTHM": "Any non-sinus rhythm (composite)",
+        "NON_SR_RHYTHM": "No sinus-rhythm code (composite)",
         "AFIB": "Atrial fibrillation (AFIB)",
         "PACE": "Paced rhythm (PACE)",
         "AFLT": "Atrial flutter (AFLT)",
@@ -251,9 +299,9 @@ def build_s36():
     ]
     for _, r in sub.iterrows():
         lines_a.append(
-            f"{code_lbl[r['rhythm_code']]} & {int(r['n_total_test'])} & "
-            f"{int(r['n_in_changed_211'])} ({r['pct_of_changed_211']:.1f}\\%) & "
-            f"{int(r['n_in_unchanged_1987'])} ({r['pct_of_unchanged_1987']:.2f}\\%) & "
+            f"{code_lbl[r['rhythm_code']]} & {fmt_int(r['n_total_test'])} & "
+            f"{fmt_int(r['n_in_changed_211'])} ({r['pct_of_changed_211']:.1f}\\%) & "
+            f"{fmt_int(r['n_in_unchanged_1987'])} ({r['pct_of_unchanged_1987']:.2f}\\%) & "
             f"{r['odds_ratio']:.2f} & {fmt_p(r['fisher_exact_p'])} \\\\"
         )
     lines_a += [r"\bottomrule", r"\end{tabular}"]
@@ -284,12 +332,13 @@ def build_s36():
 
 
 def main():
+    build_combined_main_tables()
     build_s32()
     build_s33()
     build_s34()
     build_s35()
     build_s36()
-    print("Generated S32, S33, S34, S35, S36, S37, S38 in manuscript/tables/.")
+    print("Generated auroc_combined, flips_combined, and S32-S38 in manuscript/tables/.")
 
 
 if __name__ == "__main__":

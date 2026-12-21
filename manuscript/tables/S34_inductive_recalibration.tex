@@ -1,10 +1,10 @@
 \begin{longtable}{lllrrrrrr}
-\caption{Inductive label-free recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted on unlabelled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Baselines fitted $\tau'_{\mathrm{ind}}$ on the full 2{,}183-recording validation fold (natural prevalence), whereas language models fitted $\tau'_{\mathrm{ind}}$ on their existing label-stratified 1:2 case-control validation calibration subsets ($n = 327$ CBBB, $n = 600$ LVH; 33.3\% positive rate, using unlabelled shifted scores only). Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB ECGDeli flip rate is 92.1\% (2{,}025/2{,}198) vs.\ 92.2\% (2{,}026/2{,}198) in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\
+\caption{Inductive validation-only recalibration (post hoc, exploratory): threshold $\tau'_{\mathrm{ind}}$ fitted on unlabelled validation shifted scores to match the validation 12SL positive rate, then applied unchanged to test fold 10. Baselines fitted $\tau'_{\mathrm{ind}}$ label-free on the full 2{,}183-recording validation fold (natural prevalence), whereas language models used shifted-label-free recalibration on their existing label-stratified 1:2 case-control validation calibration subsets ($n = 327$ CBBB, $n = 600$ LVH; 33.3\% positive rate). Fixed, unadjusted 12SL threshold; Transd., oracle test-fold rate-matched threshold (Supplementary Table~\ref{tab:flipparts}). Under local scikit-learn 1.9.0, fixed HGB@12SL CBBB flip rates are 2.5\% (Uni-G), 92.1\% (ECGDeli; 2{,}025/2{,}198) and 5.8\% (ECGDeli-h) versus 2.2\%, 92.2\% (2{,}026/2{,}198) and 5.6\% in the main scikit-learn 1.10.0 build. $^{\dagger}$Model added post hoc.} \label{tab:S34} \\
 \toprule
 Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\Delta$ Ind. (pp) & Ind.\ Sens/Spec (\%) & Ind.\ Acc (\%) \\
 \midrule
 \endfirsthead
-\caption[]{Inductive label-free recalibration (continued).} \\
+\caption[]{Inductive validation-only recalibration (continued).} \\
 \toprule
 Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\Delta$ Ind. (pp) & Ind.\ Sens/Spec (\%) & Ind.\ Acc (\%) \\
 \midrule
@@ -15,24 +15,24 @@ Task & Method & To & Fixed (\%) & Inductive [95\% CI] (\%) & Transd.\ (\%) & $\D
 \endfoot
 \bottomrule
 \endlastfoot
-CBBB & Clinical rule & Uni-G & 2.7 & 2.7 [2.0, 3.5] & 2.7 & +0.0 & 90.7/95.7 & 95.5 \\
-CBBB & Clinical rule & ECGDeli & 90.6 & 6.1 [5.1, 7.1] & 6.6 & -84.6 & 71.3/95.0 & 93.8 \\
-CBBB & Clinical rule & ECGDeli-h & 6.1 & 6.1 [5.1, 7.1] & 6.6 & +0.0 & 71.3/95.0 & 93.8 \\
-CBBB & Logistic regression & Uni-G & 2.7 & 2.2 [1.6, 2.8] & 2.2 & -0.5 & 95.4/95.4 & 95.4 \\
-CBBB & Logistic regression & ECGDeli & 86.4 & 5.6 [4.5, 6.6] & 5.6 & -80.9 & 80.6/94.4 & 93.7 \\
-CBBB & Logistic regression & ECGDeli-h & 7.4 & 6.4 [5.3, 7.5] & 6.5 & -1.0 & 67.6/94.6 & 93.3 \\
-CBBB & Gradient boosting & Uni-G & 2.5 & 2.4 [1.7, 3.1] & 2.3 & -0.2 & 92.6/96.9 & 96.7 \\
-CBBB & Gradient boosting & ECGDeli & 92.1 & 11.2 [9.8, 12.7] & 9.9 & -80.9 & 38.9/93.0 & 90.4 \\
-CBBB & Gradient boosting & ECGDeli-h & 5.8 & 5.6 [4.6, 6.6] & 5.6 & -0.2 & 61.1/95.9 & 94.2 \\
+CBBB & Clinical rule & Uni-G & 2.7 & 2.7 [2.0, 3.5] & 2.7 & 0.0 & 90.7/95.7 & 95.5 \\
+CBBB & Clinical rule & ECGDeli & 90.6 & 6.1 [5.1, 7.1] & 6.6 & \ensuremath{-}84.6 & 71.3/95.0 & 93.8 \\
+CBBB & Clinical rule & ECGDeli-h & 6.1 & 6.1 [5.1, 7.1] & 6.6 & 0.0 & 71.3/95.0 & 93.8 \\
+CBBB & Logistic regression & Uni-G & 2.7 & 2.2 [1.6, 2.8] & 2.2 & \ensuremath{-}0.5 & 95.4/95.4 & 95.4 \\
+CBBB & Logistic regression & ECGDeli & 86.4 & 5.6 [4.5, 6.6] & 5.6 & \ensuremath{-}80.9 & 80.6/94.4 & 93.7 \\
+CBBB & Logistic regression & ECGDeli-h & 7.4 & 6.4 [5.3, 7.5] & 6.5 & \ensuremath{-}1.0 & 67.6/94.6 & 93.3 \\
+CBBB & Gradient boosting & Uni-G & 2.5 & 2.4 [1.7, 3.1] & 2.3 & \ensuremath{-}0.2 & 92.6/96.9 & 96.7 \\
+CBBB & Gradient boosting & ECGDeli & 92.1 & 11.2 [9.8, 12.7] & 9.9 & \ensuremath{-}80.9 & 38.9/93.0 & 90.4 \\
+CBBB & Gradient boosting & ECGDeli-h & 5.8 & 5.6 [4.6, 6.6] & 5.6 & \ensuremath{-}0.2 & 61.1/95.9 & 94.2 \\
 CBBB & Qwen3-4B, 0-shot & Uni-G & 17.3 & 17.4 [15.8, 19.0] & 18.3 & +0.1 & 65.7/81.9 & 81.1 \\
-CBBB & Qwen3-4B, 0-shot & ECGDeli & 38.3 & 31.8 [29.8, 34.0] & 28.9 & -6.4 & 43.5/68.9 & 67.7 \\
-CBBB & Qwen3-4B, 0-shot & ECGDeli-h & 27.7 & 27.7 [25.7, 29.6] & 28.6 & +0.0 & 67.6/79.3 & 78.8 \\
-CBBB & Qwen3-4B, 4-shot & Uni-G & 9.4 & 8.5 [7.3, 9.7] & 8.4 & -1.0 & 68.5/56.4 & 57.0 \\
+CBBB & Qwen3-4B, 0-shot & ECGDeli & 38.3 & 31.8 [29.8, 34.0] & 28.9 & \ensuremath{-}6.4 & 43.5/68.9 & 67.7 \\
+CBBB & Qwen3-4B, 0-shot & ECGDeli-h & 27.7 & 27.7 [25.7, 29.6] & 28.6 & 0.0 & 67.6/79.3 & 78.8 \\
+CBBB & Qwen3-4B, 4-shot & Uni-G & 9.4 & 8.5 [7.3, 9.7] & 8.4 & \ensuremath{-}1.0 & 68.5/56.4 & 57.0 \\
 CBBB & Qwen3-4B, 4-shot & ECGDeli & 22.2 & 23.2 [21.3, 25.1] & 20.6 & +0.9 & 47.2/43.0 & 43.2 \\
-CBBB & Qwen3-4B, 4-shot & ECGDeli-h & 28.3 & 23.5 [21.7, 25.4] & 23.7 & -4.8 & 70.4/62.7 & 63.1 \\
-CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 7.1 & 7.1 [6.0, 8.2] & 7.0 & +0.0 & 68.5/71.5 & 71.4 \\
-CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 16.2 & 15.6 [14.1, 17.2] & 16.4 & -0.6 & 68.5/72.0 & 71.8 \\
-CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 17.0 & 16.5 [14.9, 18.1] & 17.1 & -0.5 & 69.4/72.6 & 72.5 \\
+CBBB & Qwen3-4B, 4-shot & ECGDeli-h & 28.3 & 23.5 [21.7, 25.4] & 23.7 & \ensuremath{-}4.8 & 70.4/62.7 & 63.1 \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 7.1 & 7.1 [6.0, 8.2] & 7.0 & 0.0 & 68.5/71.5 & 71.4 \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 16.2 & 15.6 [14.1, 17.2] & 16.4 & \ensuremath{-}0.6 & 68.5/72.0 & 71.8 \\
+CBBB & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 17.0 & 16.5 [14.9, 18.1] & 17.1 & \ensuremath{-}0.5 & 69.4/72.6 & 72.5 \\
 CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & Uni-G & 12.6 & 13.6 [12.2, 15.1] & 13.2 & +1.0 & 82.4/62.2 & 63.2 \\
 CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli & 24.0 & 24.6 [22.8, 26.4] & 23.7 & +0.6 & 78.7/61.1 & 62.0 \\
 CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli-h & 23.4 & 24.6 [22.8, 26.5] & 22.9 & +1.2 & 83.3/60.1 & 61.3 \\
@@ -40,22 +40,22 @@ CBBB & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli-h & 23.4 & 24.6 [22.8, 26.5] & 2
 LVH & Clinical rule & Uni-G & 1.5 & 1.7 [1.2, 2.2] & 1.5 & +0.1 & 67.3/88.3 & 86.2 \\
 LVH & Clinical rule & ECGDeli & 16.0 & 16.7 [15.2, 18.2] & 17.2 & +0.6 & 60.3/88.1 & 85.4 \\
 LVH & Clinical rule & ECGDeli-h & 21.0 & 21.7 [20.0, 23.5] & 21.9 & +0.7 & 38.8/85.0 & 80.5 \\
-LVH & Logistic regression & Uni-G & 3.0 & 3.0 [2.3, 3.8] & 3.4 & +0.0 & 88.3/81.9 & 82.5 \\
-LVH & Logistic regression & ECGDeli & 15.2 & 9.2 [8.0, 10.5] & 9.4 & -6.0 & 80.4/82.1 & 81.9 \\
-LVH & Logistic regression & ECGDeli-h & 10.6 & 10.6 [9.3, 12.0] & 10.9 & -0.0 & 76.6/82.5 & 81.9 \\
-LVH & Gradient boosting & Uni-G & 3.4 & 3.1 [2.3, 3.9] & 3.1 & -0.3 & 87.4/90.6 & 90.3 \\
-LVH & Gradient boosting & ECGDeli & 13.1 & 10.2 [8.9, 11.5] & 10.2 & -2.9 & 69.6/88.9 & 87.0 \\
-LVH & Gradient boosting & ECGDeli-h & 9.6 & 9.6 [8.4, 10.8] & 9.5 & +0.0 & 76.6/89.1 & 87.9 \\
-LVH & Qwen3-4B, 0-shot & Uni-G & 11.2 & 11.1 [9.7, 12.4] & 11.1 & -0.1 & 58.4/80.4 & 78.3 \\
+LVH & Logistic regression & Uni-G & 3.0 & 3.0 [2.3, 3.8] & 3.4 & 0.0 & 88.3/81.9 & 82.5 \\
+LVH & Logistic regression & ECGDeli & 15.2 & 9.2 [8.0, 10.5] & 9.4 & \ensuremath{-}6.0 & 80.4/82.1 & 81.9 \\
+LVH & Logistic regression & ECGDeli-h & 10.6 & 10.6 [9.3, 12.0] & 10.9 & 0.0 & 76.6/82.5 & 81.9 \\
+LVH & Gradient boosting & Uni-G & 3.4 & 3.1 [2.3, 3.9] & 3.1 & \ensuremath{-}0.3 & 87.4/90.6 & 90.3 \\
+LVH & Gradient boosting & ECGDeli & 13.1 & 10.2 [8.9, 11.5] & 10.2 & \ensuremath{-}2.9 & 69.6/88.9 & 87.0 \\
+LVH & Gradient boosting & ECGDeli-h & 9.6 & 9.6 [8.4, 10.8] & 9.5 & 0.0 & 76.6/89.1 & 87.9 \\
+LVH & Qwen3-4B, 0-shot & Uni-G & 11.2 & 11.1 [9.7, 12.4] & 11.1 & \ensuremath{-}0.1 & 58.4/80.4 & 78.3 \\
 LVH & Qwen3-4B, 0-shot & ECGDeli & 19.2 & 20.0 [18.3, 21.8] & 20.8 & +0.8 & 51.4/85.9 & 82.6 \\
 LVH & Qwen3-4B, 0-shot & ECGDeli-h & 26.8 & 31.3 [29.2, 33.3] & 28.1 & +4.5 & 27.6/73.8 & 69.3 \\
-LVH & Qwen3-4B, 4-shot & Uni-G & 7.7 & 3.5 [2.7, 4.3] & 3.3 & -4.2 & 71.0/83.1 & 81.9 \\
-LVH & Qwen3-4B, 4-shot & ECGDeli & 12.0 & 11.9 [10.6, 13.3] & 11.5 & -0.1 & 70.6/83.8 & 82.5 \\
+LVH & Qwen3-4B, 4-shot & Uni-G & 7.7 & 3.5 [2.7, 4.3] & 3.3 & \ensuremath{-}4.2 & 71.0/83.1 & 81.9 \\
+LVH & Qwen3-4B, 4-shot & ECGDeli & 12.0 & 11.9 [10.6, 13.3] & 11.5 & \ensuremath{-}0.1 & 70.6/83.8 & 82.5 \\
 LVH & Qwen3-4B, 4-shot & ECGDeli-h & 17.7 & 22.1 [20.3, 23.8] & 19.4 & +4.3 & 57.9/76.2 & 74.4 \\
-LVH & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 6.6 & 6.6 [5.6, 7.7] & 6.4 & -0.0 & 80.4/38.4 & 42.4 \\
-LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 17.5 & 15.4 [13.8, 16.9] & 15.4 & -2.1 & 75.7/40.6 & 44.0 \\
-LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 16.7 & 16.7 [15.0, 18.2] & 16.8 & +0.0 & 69.6/38.9 & 41.9 \\
-LVH & Phi-4-mini, 4-shot$^{\dagger}$ & Uni-G & 7.7 & 6.7 [5.7, 7.8] & 5.6 & -1.0 & 83.2/80.2 & 80.5 \\
-LVH & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli & 13.4 & 13.1 [11.7, 14.6] & 12.8 & -0.3 & 76.2/84.1 & 83.3 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & Uni-G & 6.6 & 6.6 [5.6, 7.7] & 6.4 & 0.0 & 80.4/38.4 & 42.4 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli & 17.5 & 15.4 [13.8, 16.9] & 15.4 & \ensuremath{-}2.1 & 75.7/40.6 & 44.0 \\
+LVH & Phi-4-mini, 0-shot$^{\dagger}$ & ECGDeli-h & 16.7 & 16.7 [15.0, 18.2] & 16.8 & 0.0 & 69.6/38.9 & 41.9 \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & Uni-G & 7.7 & 6.7 [5.7, 7.8] & 5.6 & \ensuremath{-}1.0 & 83.2/80.2 & 80.5 \\
+LVH & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli & 13.4 & 13.1 [11.7, 14.6] & 12.8 & \ensuremath{-}0.3 & 76.2/84.1 & 83.3 \\
 LVH & Phi-4-mini, 4-shot$^{\dagger}$ & ECGDeli-h & 18.9 & 22.4 [20.7, 24.3] & 20.5 & +3.5 & 63.6/74.6 & 73.5 \\
 \end{longtable}
