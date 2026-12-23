@@ -1,0 +1,436 @@
+\begin{thebibliography}{46}
+\providecommand{\natexlab}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{doi:\discretionary{}{}{}\begingroup
+  \urlstyle{rm}\Url}\fi
+\providecommand{\selectlanguage}[1]{\relax}
+\providecommand{\bibAnnoteFile}[1]{%
+  \IfFileExists{#1}{\begin{quotation}\noindent\textsc{Key:} #1\\
+  \textsc{Annotation:}\ \input{#1}\end{quotation}}{}}
+\providecommand{\bibAnnote}[2]{%
+  \begin{quotation}\noindent\textsc{Key:} #1\\
+  \textsc{Annotation:}\ #2\end{quotation}}
+
+\bibitem[{Abouelenin et~al.(2025)Abouelenin, Ashfaq, Atkinson, Awadalla, Bach,
+  Bao et~al.}]{phi4mini}
+Abouelenin, A., Ashfaq, A., Atkinson, A., Awadalla, H., Bach, N., Bao, J.,
+  et~al. (2025).
+\newblock {Phi-4-Mini} technical report: Compact yet powerful multimodal
+  language models via mixture-of-{LoRAs}.
+\newblock \emph{arXiv preprint arXiv:2503.01743}
+  \doi{10.48550/arXiv.2503.01743}
+\bibAnnoteFile{phi4mini}
+
+\bibitem[{Bateni and Abdolali(2026)}]{bateni2026hybrid}
+Bateni, S. and Abdolali, M. (2026).
+\newblock Language models as interfaces, not oracles: A hybrid {LLM-ML} system
+  for pediatric appendicitis.
+\newblock \emph{arXiv preprint arXiv:2606.19183}
+  \doi{10.48550/arXiv.2606.19183}
+\bibAnnoteFile{bateni2026hybrid}
+
+\bibitem[{Ben~Allal et~al.(2025)Ben~Allal, Lozhkov, Bakouch, Bl{\'a}zquez,
+  Penedo, Tunstall et~al.}]{smollm2}
+Ben~Allal, L., Lozhkov, A., Bakouch, E., Bl{\'a}zquez, G.~M., Penedo, G.,
+  Tunstall, L., et~al. (2025).
+\newblock {SmolLM2}: When smol goes big --- data-centric training of a fully
+  open small language model.
+\newblock In \emph{Second Annual Conference on Language Modeling ({COLM} 2025)}
+  ({COLM} (Conference on Language Modeling)), 3316--3346.
+\newblock \doi{10.52202/087201-0130}
+\bibAnnoteFile{smollm2}
+
+\bibitem[{Bland and Altman(1986)}]{Bland_1986}
+Bland, J.~M. and Altman, D.~G. (1986).
+\newblock Statistical methods for assessing agreement between two methods of
+  clinical measurement.
+\newblock \emph{The Lancet} 327, 307--310.
+\newblock \doi{10.1016/S0140-6736(86)90837-8}
+\bibAnnoteFile{Bland_1986}
+
+\bibitem[{Casale et~al.(1987)Casale, Devereux, Alonso, Campo, and
+  Kligfield}]{Casale_1987}
+Casale, P.~N., Devereux, R.~B., Alonso, D.~R., Campo, E., and Kligfield, P.
+  (1987).
+\newblock Improved sex-specific criteria of left ventricular hypertrophy for
+  clinical and computer interpretation of electrocardiograms: validation with
+  autopsy findings.
+\newblock \emph{Circulation} 75, 565--572.
+\newblock \doi{10.1161/01.CIR.75.3.565}
+\bibAnnoteFile{Casale_1987}
+
+\bibitem[{De~Bie et~al.(2020)De~Bie, Diemberger, and
+  Mason}]{debie2020intervals}
+De~Bie, J., Diemberger, I., and Mason, J.~W. (2020).
+\newblock Comparison of {PR}, {QRS}, and {QT} interval measurements by seven
+  {ECG} interpretation programs.
+\newblock \emph{Journal of Electrocardiology} 63, 75--82.
+\newblock \doi{10.1016/j.jelectrocard.2020.10.006}
+\bibAnnoteFile{debie2020intervals}
+
+\bibitem[{Dong et~al.(2026)Dong, Chen, Liu, Chen, Wang, Xie
+  et~al.}]{dong2026order}
+Dong, X., Chen, H., Liu, X., Chen, S., Wang, H., Xie, S., et~al. (2026).
+\newblock The power of order: Fooling {LLMs} with adversarial table
+  permutations.
+\newblock \emph{arXiv preprint arXiv:2605.00445}
+  \doi{10.48550/arXiv.2605.00445}
+\bibAnnoteFile{dong2026order}
+
+\bibitem[{Dutta et~al.(2024)Dutta, Krishnan, Kwatra, and
+  Ramjee}]{dutta2024accuracy}
+Dutta, A., Krishnan, S., Kwatra, N., and Ramjee, R. (2024).
+\newblock Accuracy is not all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems} (Curran
+  Associates, Inc.), vol.~37, 124347--124390.
+\newblock \doi{10.52202/079017-3950}
+\bibAnnoteFile{dutta2024accuracy}
+
+\bibitem[{Efron and Tibshirani(1993)}]{Efron_1993}
+Efron, B. and Tibshirani, R.~J. (1993).
+\newblock \emph{An Introduction to the Bootstrap}, vol.~57 of \emph{Monographs
+  on Statistics and Applied Probability} (New York: Chapman \& Hall).
+\newblock \doi{10.1007/978-1-4899-4541-9}
+\bibAnnoteFile{Efron_1993}
+
+\bibitem[{Fan et~al.(2026)Fan, Zhang, Wang, Geng, Lu, Sang
+  et~al.}]{fan2025featuredb}
+Fan, S., Zhang, D., Wang, Y., Geng, S., Lu, K., Sang, M., et~al. (2026).
+\newblock Multicenter real world validation of on device single lead {ECG}
+  parameters for remote cardiac assessment.
+\newblock \emph{npj Cardiovascular Health} 3, 43.
+\newblock \doi{10.1038/s44325-026-00145-2}
+\bibAnnoteFile{fan2025featuredb}
+
+\bibitem[{Fang et~al.(2024)Fang, Xu, Tan, Zhang, Hu, Qi
+  et~al.}]{fang2024tabular}
+Fang, X., Xu, W., Tan, F.~A., Zhang, J., Hu, Z., Qi, Y., et~al. (2024).
+\newblock Large language models ({LLMs}) on tabular data: prediction,
+  generation, and understanding -- a survey.
+\newblock \emph{Transactions on Machine Learning Research} ({ISSN} 2835-8856),
+  \url{https://openreview.net/forum?id=IZnrCGF9WI}
+\bibAnnoteFile{fang2024tabular}
+
+\bibitem[{Fornacon-Wood et~al.(2020)Fornacon-Wood, Mistry, Ackermann,
+  Blackhall, McPartlin, Faivre-Finn et~al.}]{fornaconwood2020reliability}
+Fornacon-Wood, I., Mistry, H., Ackermann, C.~J., Blackhall, F., McPartlin, A.,
+  Faivre-Finn, C., et~al. (2020).
+\newblock Reliability and prognostic value of radiomic features are highly
+  dependent on choice of feature extraction platform.
+\newblock \emph{European Radiology} 30, 6241--6250.
+\newblock \doi{10.1007/s00330-020-06957-9}
+\bibAnnoteFile{fornaconwood2020reliability}
+
+\bibitem[{Gardner et~al.(2024)Gardner, Perdomo, and Schmidt}]{Gardner_2024}
+Gardner, J., Perdomo, J.~C., and Schmidt, L. (2024).
+\newblock Large scale transfer learning for tabular data via language modeling.
+\newblock In \emph{Advances in Neural Information Processing Systems} (Curran
+  Associates, Inc.), vol.~37, 45155--45205.
+\newblock \doi{10.52202/079017-1435}
+\bibAnnoteFile{Gardner_2024}
+
+\bibitem[{Hancock et~al.(2009)Hancock, Deal, Mirvis, Okin, Kligfield, and
+  Gettes}]{Hancock_2009}
+Hancock, E.~W., Deal, B.~J., Mirvis, D.~M., Okin, P., Kligfield, P., and
+  Gettes, L.~S. (2009).
+\newblock {AHA/ACCF/HRS} recommendations for the standardization and
+  interpretation of the electrocardiogram: part {V}: electrocardiogram changes
+  associated with cardiac chamber hypertrophy.
+\newblock \emph{Circulation} 119, e251--e261.
+\newblock \doi{10.1161/CIRCULATIONAHA.108.191097}
+\bibAnnoteFile{Hancock_2009}
+
+\bibitem[{Hegselmann et~al.(2023)Hegselmann, Buendia, Lang, Agrawal, Jiang, and
+  Sontag}]{Hegselmann_2023}
+Hegselmann, S., Buendia, A., Lang, H., Agrawal, M., Jiang, X., and Sontag, D.
+  (2023).
+\newblock {TabLLM}: few-shot classification of tabular data with large language
+  models.
+\newblock In \emph{Proceedings of the 26th International Conference on
+  Artificial Intelligence and Statistics}. vol. 206 of \emph{Proceedings of
+  Machine Learning Research}, 5549--5581
+\bibAnnoteFile{Hegselmann_2023}
+
+\bibitem[{Holm(1979)}]{Holm_1979}
+Holm, S. (1979).
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics} 6, 65--70
+\bibAnnoteFile{Holm_1979}
+
+\bibitem[{Irankhah et~al.(2026)Irankhah, Salehzehi, and
+  Hosseini}]{irankhah2026ragtrace}
+Irankhah, E., Salehzehi, S., and Hosseini, P. (2026).
+\newblock {RAG-TRACE}: Tracing measurement evidence and diagnostic completeness
+  in {AI}-generated {ECG} reports.
+\newblock \emph{arXiv preprint arXiv:2611.01409}
+  \doi{10.48550/arXiv.2611.01409}
+\bibAnnoteFile{irankhah2026ragtrace}
+
+\bibitem[{Kligfield et~al.(2018)Kligfield, Badilini, Denjoy, Babaeizadeh,
+  Clark, De~Bie et~al.}]{Kligfield_2018}
+Kligfield, P., Badilini, F., Denjoy, I., Babaeizadeh, S., Clark, E., De~Bie,
+  J., et~al. (2018).
+\newblock Comparison of automated interval measurements by widely used
+  algorithms in digital electrocardiographs.
+\newblock \emph{American Heart Journal} 200, 1--10.
+\newblock \doi{10.1016/j.ahj.2018.02.014}
+\bibAnnoteFile{Kligfield_2018}
+
+\bibitem[{Kligfield et~al.(2014)Kligfield, Badilini, Rowlandson, Xue, Clark,
+  Devine et~al.}]{Kligfield_2014}
+Kligfield, P., Badilini, F., Rowlandson, I., Xue, J., Clark, E., Devine, B.,
+  et~al. (2014).
+\newblock Comparison of automated measurements of electrocardiographic
+  intervals and durations by computer-based algorithms of digital
+  electrocardiographs.
+\newblock \emph{American Heart Journal} 167, 150--159.e1.
+\newblock \doi{10.1016/j.ahj.2013.10.004}
+\bibAnnoteFile{Kligfield_2014}
+
+\bibitem[{Kolbeinsson et~al.(2026)Kolbeinsson, Timbie, Narsinghani, and
+  Hariharan}]{kolbeinsson2026stability}
+Kolbeinsson, A., Timbie, D., Narsinghani, S., and Hariharan, S. (2026).
+\newblock Stability-aware prompt optimization for clinical data abstraction.
+\newblock \emph{arXiv preprint arXiv:2601.22373}
+  \doi{10.48550/arXiv.2601.22373}
+\bibAnnoteFile{kolbeinsson2026stability}
+
+\bibitem[{Liu et~al.(2024)Liu, Wang, and Chen}]{Liu_2024}
+Liu, T., Wang, F., and Chen, M. (2024).
+\newblock Rethinking tabular data understanding with large language models.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies (Volume 1: Long Papers)} (Association for Computational
+  Linguistics), 450--482.
+\newblock \doi{10.18653/v1/2024.naacl-long.26}
+\bibAnnoteFile{Liu_2024}
+
+\bibitem[{Lu et~al.(2022)Lu, Bartolo, Moore, Riedel, and Stenetorp}]{Lu_2022}
+Lu, Y., Bartolo, M., Moore, A., Riedel, S., and Stenetorp, P. (2022).
+\newblock Fantastically ordered prompts and where to find them: Overcoming
+  few-shot prompt order sensitivity.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)} (Association for
+  Computational Linguistics), 8086--8098.
+\newblock \doi{10.18653/v1/2022.acl-long.556}
+\bibAnnoteFile{Lu_2022}
+
+\bibitem[{Macfarlane et~al.(2005)Macfarlane, Devine, and
+  Clark}]{Macfarlane_2005}
+Macfarlane, P.~W., Devine, B., and Clark, E. (2005).
+\newblock The {University of Glasgow} ({Uni-G}) {ECG} analysis program.
+\newblock In \emph{Computers in Cardiology, 2005} (IEEE), 451--454.
+\newblock \doi{10.1109/cic.2005.1588134}
+\bibAnnoteFile{Macfarlane_2005}
+
+\bibitem[{Milani~Fard et~al.(2016)Milani~Fard, Cormier, Canini, and
+  Gupta}]{milanifard2016launch}
+Milani~Fard, M., Cormier, Q., Canini, K., and Gupta, M. (2016).
+\newblock Launch and iterate: Reducing prediction churn.
+\newblock In \emph{Advances in Neural Information Processing Systems} (Curran
+  Associates, Inc.), vol.~29, 3179--3187
+\bibAnnoteFile{milanifard2016launch}
+
+\bibitem[{Nguyen et~al.(2026)Nguyen, Shiri, Li, and
+  Verspoor}]{nguyen2026numeracy}
+Nguyen, M.-V., Shiri, F., Li, Z., and Verspoor, K. (2026).
+\newblock How robust are large language models for clinical numeracy? {An}
+  empirical study on numerical reasoning abilities in clinical contexts.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {ACL} 2026} (Association for Computational Linguistics), 18113--18129.
+\newblock \doi{10.18653/v1/2026.findings-acl.901}
+\bibAnnoteFile{nguyen2026numeracy}
+
+\bibitem[{Pezeshkpour and Hruschka(2024)}]{Pezeshkpour_2024}
+Pezeshkpour, P. and Hruschka, E. (2024).
+\newblock Large language models sensitivity to the order of options in
+  multiple-choice questions.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  NAACL 2024} (Association for Computational Linguistics), 2006--2017.
+\newblock \doi{10.18653/v1/2024.findings-naacl.130}
+\bibAnnoteFile{Pezeshkpour_2024}
+
+\bibitem[{Pilia et~al.(2021)Pilia, Nagel, Lenis, Becker, D{\"o}ssel, and
+  Loewe}]{Pilia_2021}
+Pilia, N., Nagel, C., Lenis, G., Becker, S., D{\"o}ssel, O., and Loewe, A.
+  (2021).
+\newblock {ECGdeli} -- {An} open source {ECG} delineation toolbox for {MATLAB}.
+\newblock \emph{SoftwareX} 13, 100639.
+\newblock \doi{10.1016/j.softx.2020.100639}
+\bibAnnoteFile{Pilia_2021}
+
+\bibitem[{Pollard et~al.(2026)Pollard, Moody, Lehman, Gow, Fernandes, Xie
+  et~al.}]{pollard2026physionet}
+Pollard, T., Moody, B.~E., Lehman, L.-w.~H., Gow, B.~J., Fernandes, C., Xie,
+  C., et~al. (2026).
+\newblock {PhysioNet} as a global platform for biomedical research.
+\newblock \emph{Nature Health} 1, 792--795.
+\newblock \doi{10.1038/s44360-026-00096-z}
+\bibAnnoteFile{pollard2026physionet}
+
+\bibitem[{Sokolow and Lyon(1949)}]{Sokolow_1949}
+Sokolow, M. and Lyon, T.~P. (1949).
+\newblock The ventricular complex in left ventricular hypertrophy as obtained
+  by unipolar precordial and limb leads.
+\newblock \emph{American Heart Journal} 37, 161--186.
+\newblock \doi{10.1016/0002-8703(49)90562-1}
+\bibAnnoteFile{Sokolow_1949}
+
+\bibitem[{Strodthoff et~al.(2023{\natexlab{a}})Strodthoff, Mehari, Nagel,
+  Aston, Sundar, Graff et~al.}]{ptbxlplus_physionet}
+[Dataset] Strodthoff, N., Mehari, T., Nagel, C., Aston, P., Sundar, A., Graff,
+  C., et~al. (2023{\natexlab{a}}).
+\newblock {PTB-XL+}, a comprehensive electrocardiographic feature dataset.
+\newblock PhysioNet.
+\newblock \doi{10.13026/g6h6-7g88}.
+\newblock Version 1.0.1
+\bibAnnoteFile{ptbxlplus_physionet}
+
+\bibitem[{Strodthoff et~al.(2023{\natexlab{b}})Strodthoff, Mehari, Nagel,
+  Aston, Sundar, Graff et~al.}]{Strodthoff_2023}
+Strodthoff, N., Mehari, T., Nagel, C., Aston, P.~J., Sundar, A., Graff, C.,
+  et~al. (2023{\natexlab{b}}).
+\newblock {PTB-XL+}, a comprehensive electrocardiographic feature dataset.
+\newblock \emph{Scientific Data} 10, 279.
+\newblock \doi{10.1038/s41597-023-02153-8}
+\bibAnnoteFile{Strodthoff_2023}
+
+\bibitem[{Surawicz et~al.(2009)Surawicz, Childers, Deal, and
+  Gettes}]{Surawicz_2009}
+Surawicz, B., Childers, R., Deal, B.~J., and Gettes, L.~S. (2009).
+\newblock {AHA/ACCF/HRS} recommendations for the standardization and
+  interpretation of the electrocardiogram: part {III}: intraventricular
+  conduction disturbances.
+\newblock \emph{Circulation} 119, e235--e240.
+\newblock \doi{10.1161/CIRCULATIONAHA.108.191095}
+\bibAnnoteFile{Surawicz_2009}
+
+\bibitem[{Tang et~al.(2026)Tang, Pham, De~Lathauwer, Schipper, Lu, Ma
+  et~al.}]{Tang_2026}
+Tang, J., Pham, H.~M., De~Lathauwer, I., Schipper, H.~S., Lu, Y., Ma, D.,
+  et~al. (2026).
+\newblock Interpretable multimodal zero shot {ECG} diagnosis via structured
+  clinical knowledge alignment.
+\newblock \emph{npj Cardiovascular Health} 3, 1.
+\newblock \doi{10.1038/s44325-025-00099-x}
+\bibAnnoteFile{Tang_2026}
+
+\bibitem[{Tang et~al.(2024)Tang, Zhang, Ma, Lin, and Ture}]{Tang_2024}
+Tang, R., Zhang, C., Ma, X., Lin, J., and Ture, F. (2024).
+\newblock Found in the middle: Permutation self-consistency improves listwise
+  ranking in large language models.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies (Volume 1: Long Papers)} (Association for Computational
+  Linguistics), 2327--2340.
+\newblock \doi{10.18653/v1/2024.naacl-long.129}
+\bibAnnoteFile{Tang_2024}
+
+\bibitem[{Wagner et~al.(2020)Wagner, Strodthoff, Bousseljot, Kreiseler, Lunze,
+  Samek et~al.}]{Wagner_2020}
+Wagner, P., Strodthoff, N., Bousseljot, R.-D., Kreiseler, D., Lunze, F.~I.,
+  Samek, W., et~al. (2020).
+\newblock {PTB-XL}, a large publicly available electrocardiography dataset.
+\newblock \emph{Scientific Data} 7, 154.
+\newblock \doi{10.1038/s41597-020-0495-6}
+\bibAnnoteFile{Wagner_2020}
+
+\bibitem[{Wagner et~al.(2022)Wagner, Strodthoff, Bousseljot, Samek, and
+  Schaeffter}]{ptbxl_physionet}
+[Dataset] Wagner, P., Strodthoff, N., Bousseljot, R.-D., Samek, W., and
+  Schaeffter, T. (2022).
+\newblock {PTB-XL}, a large publicly available electrocardiography dataset.
+\newblock PhysioNet.
+\newblock \doi{10.13026/kfzx-aw45}.
+\newblock Version 1.0.3
+\bibAnnoteFile{ptbxl_physionet}
+
+\bibitem[{Xia et~al.(2026)Xia, Li, Sun, Bu, and Wang}]{Xia_2026}
+Xia, Y., Li, J., Sun, Y., Bu, J., and Wang, K. (2026).
+\newblock {ECG-aBcDe}: Overcoming model dependence, encoding {ECG} into a
+  universal language for any large language model.
+\newblock \emph{Computers in Biology and Medicine} 202, 111439.
+\newblock \doi{10.1016/j.compbiomed.2025.111439}
+\bibAnnoteFile{Xia_2026}
+
+\bibitem[{Yang et~al.(2025{\natexlab{a}})Yang, Li, Yang, Zhang, Hui, Zheng
+  et~al.}]{qwen3}
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., et~al.
+  (2025{\natexlab{a}}).
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}
+  \doi{10.48550/arXiv.2505.09388}
+\bibAnnoteFile{qwen3}
+
+\bibitem[{Yang et~al.(2024)Yang, Yang, Zhang, Hui, Zheng, Yu et~al.}]{qwen25}
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., et~al. (2024).
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}
+  \doi{10.48550/arXiv.2412.15115}
+\bibAnnoteFile{qwen25}
+
+\bibitem[{Yang et~al.(2025{\natexlab{b}})Yang, Hong, Zhang, Luo, Zhao, Zhang
+  et~al.}]{Yang_2025}
+Yang, K., Hong, M., Zhang, J., Luo, Y., Zhao, S., Zhang, O., et~al.
+  (2025{\natexlab{b}}).
+\newblock {ECG-LM}: Understanding electrocardiogram with a large language
+  model.
+\newblock \emph{Health Data Science} 5, 0221.
+\newblock \doi{10.34133/hds.0221}
+\bibAnnoteFile{Yang_2025}
+
+\bibitem[{Youden(1950)}]{Youden_1950}
+Youden, W.~J. (1950).
+\newblock Index for rating diagnostic tests.
+\newblock \emph{Cancer} 3, 32--35.
+\newblock \doi{10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3}
+\bibAnnoteFile{Youden_1950}
+
+\bibitem[{Yu et~al.(2023)Yu, Guo, and Sano}]{yu2023zeroshot}
+Yu, H., Guo, P., and Sano, A. (2023).
+\newblock Zero-shot {ECG} diagnosis with large language models and
+  retrieval-augmented generation.
+\newblock In \emph{Proceedings of the 3rd Machine Learning for Health
+  Symposium}. vol. 225 of \emph{Proceedings of Machine Learning Research},
+  650--663
+\bibAnnoteFile{yu2023zeroshot}
+
+\bibitem[{Zhao et~al.(2021)Zhao, Wallace, Feng, Klein, and
+  Singh}]{zhao2021calibrate}
+Zhao, Z., Wallace, E., Feng, S., Klein, D., and Singh, S. (2021).
+\newblock Calibrate before use: improving few-shot performance of language
+  models.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}. vol. 139 of \emph{Proceedings of Machine Learning Research},
+  12697--12706
+\bibAnnoteFile{zhao2021calibrate}
+
+\bibitem[{Zheng et~al.(2024)Zheng, Zhou, Meng, Zhou, and Huang}]{zheng2024mcq}
+Zheng, C., Zhou, H., Meng, F., Zhou, J., and Huang, M. (2024).
+\newblock Large language models are not robust multiple choice selectors.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations ({ICLR} 2024)}. 19426--19454.
+\newblock {arXiv}:2309.03882
+\bibAnnoteFile{zheng2024mcq}
+
+\bibitem[{Zhou et~al.(2026)Zhou, Luo, and Du}]{Zhou_2026}
+Zhou, Q., Luo, X., and Du, K. (2026).
+\newblock Interpretable detection of left ventricular hypertrophy using
+  commercial {ECG} features and machine learning: a study based on the
+  {PTB-XL+} dataset.
+\newblock \emph{Frontiers in Cardiovascular Medicine} 13, 1825829.
+\newblock \doi{10.3389/fcvm.2026.1825829}
+\bibAnnoteFile{Zhou_2026}
+
+\bibitem[{Zhou et~al.(2025)Zhou, Li, Hayama, Nakamura, Liu, Chen
+  et~al.}]{Zhou_2025}
+Zhou, X., Li, T., Hayama, H., Nakamura, K., Liu, S.-H., Chen, W., et~al.
+  (2025).
+\newblock Diagnosis of cardiac conditions from 12-lead electrocardiogram
+  through natural language supervision.
+\newblock \emph{npj Digital Medicine} 8, 697.
+\newblock \doi{10.1038/s41746-025-02074-3}
+\bibAnnoteFile{Zhou_2025}
+
+\end{thebibliography}
