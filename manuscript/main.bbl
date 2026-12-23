@@ -1,4 +1,4 @@
-\begin{thebibliography}{46}
+\begin{thebibliography}{47}
 \providecommand{\natexlab}[1]{#1}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
@@ -195,6 +195,16 @@ Kolbeinsson, A., Timbie, D., Narsinghani, S., and Hariharan, S. (2026).
 \newblock \emph{arXiv preprint arXiv:2601.22373}
   \doi{10.48550/arXiv.2601.22373}
 \bibAnnoteFile{kolbeinsson2026stability}
+
+\bibitem[{Lin et~al.(2026)Lin, Sun, Kalmady, Khalafbeigi, Hindle, Kaul
+  et~al.}]{lin2026harmonized}
+Lin, J., Sun, W., Kalmady, S.~V., Khalafbeigi, A., Hindle, A., Kaul, P., et~al.
+  (2026).
+\newblock Harmonized interpretable {ECG} waveform features for robust
+  cross-dataset clinical prediction.
+\newblock \emph{arXiv preprint arXiv:2607.23412}
+  \doi{10.48550/arXiv.2607.23412}
+\bibAnnoteFile{lin2026harmonized}
 
 \bibitem[{Liu et~al.(2024)Liu, Wang, and Chen}]{Liu_2024}
 Liu, T., Wang, F., and Chen, M. (2024).

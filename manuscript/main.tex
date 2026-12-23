@@ -84,7 +84,7 @@ CBBB rule kept an AUROC of \result{CBBB|Rule|ecgdeli|auroc-pt} but flipped \resu
 
  \keyFont{ \section{Language style:} British English}
 
- \keyFont{ \section{Manuscript size:} 10{,}888 words in the main text (Introduction to Conclusion, without captions,
+ \keyFont{ \section{Manuscript size:} 10{,}915 words in the main text (Introduction to Conclusion, without captions,
  tables and Algorithm~1); 7 figures, 6 tables and 1 algorithm}
 \end{abstract}
 
@@ -98,7 +98,7 @@ atrioventricular block differed markedly between the programs that produced the 
 Large language models (LLMs) are increasingly applied to such structured clinical inputs by writing the values as text.
 Serialising table rows into prompts allows zero- and few-shot classification of tabular data
 \citep{Hegselmann_2023,Gardner_2024,fang2024tabular}. For ECGs, frozen LLMs given PTB-XL+ measurement features in retrieval-augmented prompts reached accuracy comparable to a one-dimensional convolutional network on the five PTB-XL
-superclasses \citep{yu2023zeroshot}. Concurrent work uses two PTB-XL+ extractors to check the measurement evidence cited in LLM-generated ECG reports
+superclasses \citep{yu2023zeroshot}. Concurrent work uses PTB-XL+ measurements to check the measurement evidence cited in LLM-generated ECG reports
 \citep{irankhah2026ragtrace}. A parallel line of work aligns language models with the raw ECG signal \citep{Yang_2025,Zhou_2025,Xia_2026,Tang_2026}. Small models, with one to a few billion parameters, are of particular interest for this setting because they can run on local hardware, which keeps patient data on site; some ECG-language work has so far used only models below one billion parameters \citep{Xia_2026}.
 
 Language models are, however, known to be sensitive to presentation details that carry no information. The order of few-shot demonstrations changes accuracy widely \citep{Lu_2022}; few-shot prompts bias a model towards particular answers \citep{zhao2021calibrate}; scoring answers through option letters introduces token and position biases
@@ -106,7 +106,7 @@ Language models are, however, known to be sensitive to presentation details that
 \citep{milanifard2016launch} and as flips between a language model and its compressed version
 \citep{dutta2024accuracy}. Aggregating predictions over several permutations of the prompt is a standard, training-free way to reduce order effects \citep{Tang_2024,zheng2024mcq}.
 
-As noted above, disagreement between measurement programs is established, and it has been shown to affect fixed diagnostic criteria. A similar dependence on the feature-extraction software is known for radiomic features computed from the same images
+As noted above, disagreement between measurement programs is established, and it has been shown to affect fixed diagnostic criteria. For conventional classifiers, the measurements supplied by the devices of two cohorts have been judged not directly comparable, and features recomputed from the waveform under one definition were used in their place \citep{lin2026harmonized}. A similar dependence on the feature-extraction software is known for radiomic features computed from the same images
 \citep{fornaconwood2020reliability}. What has not been measured is how often the decision of a frozen language model for the same ECG changes when the measurements come from a different extractor. PTB-XL+ \citep{Strodthoff_2023} makes this a paired experiment: it
 provides features from GE 12SL, the University of Glasgow program (Uni-G) and the open-source ECGDeli \citep{Macfarlane_2005,Pilia_2021} for the same PTB-XL recordings \citep{Wagner_2020}, under harmonised names and units. Earlier uses of the three extractors compared their features with each other, or trained a separate classifier on each feature set and compared their performance \citep{Strodthoff_2023,Zhou_2026}. Such comparisons show how well
 each feature set supports a classifier, not whether a model that has already been calibrated keeps its decisions. Language-model studies that used these measurements evaluated diagnostic accuracy \citep{yu2023zeroshot} or the
@@ -128,17 +128,15 @@ The contributions of this study are the following:
 \begin{itemize}
   \item \textbf{A paired protocol for extractor shift.} The same recordings, measured by 12SL, Uni-G, ECGDeli and a
   label-free quantile-mapped ECGDeli, are written into the same prompt and judged against one threshold fixed with
-  the reference extractor so that a changed decision comes only from the change of measurements.
+  the reference extractor so that a changed decision comes only from the change of measurements. The protocol was
+  hashed before the test fold was scored, every later addition is marked and the notebook and per-record scores
+  regenerate every result without a GPU.
   \item \textbf{One scale for extractor and presentation effects.} The paired flip rate is reported for the change
   of extractor, the reversed order of the measurements and an answer-letter control, next to three conventional
-  classifiers.
-  \item \textbf{Relations for reading a flip rate.} Three elementary relations, stated to guide interpretation and
-  not as new results, link the flip rate to the share of positive decisions, the change in accuracy and the score
-  margins.
+  classifiers. Three elementary relations, stated to guide interpretation and not as new results, link the flip
+  rate to the share of positive decisions, the change in accuracy and the score margins.
   \item \textbf{A test of training-free remedies.} Four-shot prompting and order averaging are evaluated with paired
   contrasts specified before the test run and quantile mapping as a separate input condition.
-  \item \textbf{A frozen and reproducible analysis.} The protocol was hashed before the test fold was scored, every
-  later addition is marked and the notebook and per-record scores regenerate every result without a GPU.
 \end{itemize}
 
 %======================================================================================================================
