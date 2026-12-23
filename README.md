@@ -59,11 +59,9 @@
 
 ## Contributions
 
-- **A paired protocol for extractor shift.** The same recordings, measured by 12SL, Uni-G, ECGDeli and a label-free quantile-mapped ECGDeli, are written into the same prompt and judged against one threshold fixed with the reference extractor, so that a changed decision comes only from the change of measurements.
-- **One scale for extractor and presentation effects.** The paired flip rate is reported for the change of extractor, the reversed order of the measurements and an answer-letter control, next to three conventional classifiers.
-- **Relations for reading a flip rate.** Three elementary relations, stated to guide interpretation and not as new results, link the flip rate to the share of positive decisions, the change in accuracy and the score margins.
+- **A paired protocol for extractor shift.** The same recordings, measured by 12SL, Uni-G, ECGDeli and a label-free quantile-mapped ECGDeli, are written into the same prompt and judged against one threshold fixed with the reference extractor, so that a changed decision comes only from the change of measurements. The protocol was hashed before the test fold was scored, every later addition is marked, and the notebook and per-record scores regenerate every result without a GPU.
+- **One scale for extractor and presentation effects.** The paired flip rate is reported for the change of extractor, the reversed order of the measurements and an answer-letter control, next to three conventional classifiers. Three elementary relations, stated to guide interpretation and not as new results, link the flip rate to the share of positive decisions, the change in accuracy and the score margins.
 - **A test of training-free remedies.** Four-shot prompting and order averaging are evaluated with paired contrasts specified before the test run, and quantile mapping as a separate input condition.
-- **A frozen and reproducible analysis.** The protocol was hashed before the test fold was scored, every later addition is marked, and the notebook and per-record scores regenerate every result without a GPU.
 
 ## Study design
 
@@ -203,7 +201,7 @@ notebook/ECG_RobustSLM_experiments.ipynb   the complete frozen-protocol analysis
 scripts/phase_audit_zero_gpu.py            post hoc zero-GPU hardening audits (CPU-only, from archived scores)
 scripts/build_zero_gpu_tables.py           generates Supplementary Tables S32–S38 and merged main tables
 manuscript/                                main.tex, supplementary.tex, references.bib, compiled PDFs
-manuscript/figures/                        Figure_1.png ... Figure_7.png, Figure_S1.png (300 dpi) and the Figure 1 source
+manuscript/figures/                        Figure 1 (ECG_Extractor_Shift_Pipeline.pdf, source fig1_pipeline.py), Figure_2.png ... Figure_7.png, Figure_S1.png (300 dpi)
 manuscript/tables/, results_macros.tex     LaTeX tables and macros (frozen-run tables + S32–S38 addendum)
 data/raw/ptbxl/                            PTB-XL metadata, labels and the one waveform shown in Figure 2
 data/raw/ptbxlplus/                        PTB-XL+ feature tables of 12SL, Uni-G and ECGDeli
