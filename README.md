@@ -7,11 +7,11 @@
 
 ## Extractor-Shift Robustness of Small Language Models for Electrocardiogram Classification: A Paired Study of Prompt Order and Training-Free Aggregation
 
-**Md. Hamid Hosen**<sup>1,*</sup>, **Md. Shihabuzzaman**<sup>2</sup> and **Md Saiyem Raiyan**<sup>3</sup>
+**Md. Hamid Hosen**<sup>1,*</sup>, **Md Saiyem Raiyan**<sup>2</sup>, **Md. Shihabuzzaman**<sup>3</sup> and **Mohammed Nazim Uddin**<sup>1</sup>
 
 <sup>1</sup> Department of Computer Science and Engineering, East Delta University, Chattogram, Bangladesh  
-<sup>2</sup> Department of Software Engineering, Shahjalal University of Science and Technology, Sylhet, Bangladesh  
-<sup>3</sup> Department of Computer Science and Engineering, North South University, Dhaka, Bangladesh  
+<sup>2</sup> Department of Computer Science and Engineering, North South University, Dhaka, Bangladesh  
+<sup>3</sup> Department of Software Engineering, Shahjalal University of Science and Technology, Sylhet, Bangladesh  
 <sup>*</sup> Corresponding author
 
 > **Status.** Manuscript prepared for *Frontiers in Signal Processing* (Biomedical Signal Processing; Research Topic
@@ -251,7 +251,7 @@ protocol matches the configuration.
 **Licences.** The code (the notebook and the LaTeX sources written for this study) is released under the
 [MIT licence](LICENSE). The PhysioNet files in `data/raw/` keep their Creative Commons Attribution 4.0 licence, and
 `outputs/` (protocol, scores, tables, figures) is released under the same licence, as in the Zenodo archive. The text
-and figures in `manuscript/` are copyright of the authors (Md. Hamid Hosen, Md. Shihabuzzaman and Md Saiyem Raiyan)
+and figures in `manuscript/` are copyright of the authors (Md. Hamid Hosen, Md Saiyem Raiyan, Md. Shihabuzzaman and Mohammed Nazim Uddin)
 and not licensed for reuse before publication; the Frontiers template files (`FrontiersinHarvard.cls`,
 `frontiers_suppmat.cls`, `Frontiers-Harvard.bst`, logo files) belong to Frontiers.
 
