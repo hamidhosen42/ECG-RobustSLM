@@ -6,20 +6,14 @@
 \documentclass[utf8]{FrontiersinHarvard}
 \usepackage[T1]{fontenc}
 \usepackage{url,hyperref,lineno,microtype,subcaption}
+\hypersetup{hidelinks}
 \usepackage[singlespacing]{setspace}
 \usepackage{booktabs,multirow,siunitx,amsmath,xcolor,adjustbox}
-\definecolor{citationblue}{RGB}{0,75,148}
-\hypersetup{
-    colorlinks=true,
-    citecolor=citationblue,
-    linkcolor=citationblue,
-    urlcolor=citationblue,
-    filecolor=citationblue
-}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
+\newcommand{\algphase}[1]{\Statex\hspace*{-\algorithmicindent}\textbf{#1}}
 \sisetup{detect-all}
 \linenumbers
 
@@ -29,12 +23,22 @@
 \newcommand{\tabin}[1]{\IfFileExists{tables/#1}{\input{tables/#1}}{\pending{\detokenize{tables/#1} from the test run}}}
 \newcommand{\figin}[1]{\IfFileExists{figures/#1}{\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/#1}}{\pending{\detokenize{figures/#1} from the test run}}}
 
+\definecolor{refblue}{HTML}{1F5AA6}
+
+\hypersetup{
+    colorlinks=true,
+    citecolor=refblue,
+    linkcolor=black,
+    urlcolor=refblue,
+    filecolor=refblue
+}
+
 \def\keyFont{\fontsize{8}{11}\helveticabold }
-\def\firstAuthorLast{Hosen {et~al.}}
-\def\Authors{Md. Hamid Hosen\,$^{1,*}$, Md. Shihabuzzaman\,$^{2}$ and Md Saiyem Raiyan\,$^{3}$}
-\def\Address{$^{1}$Department of Computer Science and Engineering, East Delta University, Chattogram, Bangladesh \\
-$^{2}$Department of Software Engineering, Shahjalal University of Science and Technology, Sylhet, Bangladesh \\
-$^{3}$Department of Computer Science and Engineering, North South University, Dhaka, Bangladesh}
+\def\firstAuthorLast{}
+\def\Authors{\,$^{1,*}$, \,$^{2}$ \,$^{3}$}
+\def\Address{$^{1}$ \\
+$^{2}$ \\
+$^{3}$}
 \def\corrAuthor{Md. Hamid Hosen}
 \def\corrEmail{mdhamidhosen4@gmail.com}
 
@@ -42,8 +46,7 @@ $^{3}$Department of Computer Science and Engineering, North South University, Dh
 \onecolumn
 \firstpage{1}
 
-\title[Extractor shift in language models]{Extractor-Shift Robustness of Small Language Models for Electrocardiogram
-Classification: A Paired Study of Prompt Order and Training-Free Aggregation}
+\title[Extractor shift in language models]{Extractor-Shift Robustness of Small Language Models for Electrocardiogram Classification: A Paired Study of Prompt Order and Training-Free Aggregation}
 
 \author[\firstAuthorLast ]{\Authors}
 \address{}
@@ -54,64 +57,101 @@ Classification: A Paired Study of Prompt Order and Training-Free Aggregation}
 
 \begin{abstract}
 \section{}
-\textbf{Introduction:} Automated 12-lead electrocardiogram (ECG) measurements depend on signal-processing choices, including fiducial delineation, duration aggregation, wave-polarity labelling and P-wave suppression, so a downstream model may reverse its decision when the measurement program changes. We quantified how often this extractor shift flips decisions of frozen edge-scale small language models (SLMs) reading text-serialised measurements.
+\textbf{Introduction:} Automated 12-lead electrocardiogram measurements differ between signal-processing programs, so a model that reads them may decide differently for the same recording. We measured how often this extractor shift changes the decisions of frozen small language models that classify text-serialized measurements.
 
-\textbf{Methods:} PTB-XL+ provides paired measurements of 21{,}795 recordings across patient-wise folds from two closely agreeing commercial extractors (GE 12SL and Uni-G; Tier-1 shift) and open-source ECGDeli (Tier-2 definition and polarity mismatch), plus quantile-mapped ECGDeli (ECGDeli-h). Four frozen instruction-tuned models (0.5--4B parameters) were scored on complete bundle branch block (CBBB) and left ventricular hypertrophy (LVH) via answer-letter logits, zero- and four-shot, in canonical or reversed order, under fixed 12SL validation thresholds. Phi-4-mini (3.8B) was added post hoc on the same fold. The primary endpoint was the paired flip rate.
+\textbf{Methods:} PTB-XL+ provides measurements of the same recordings from three extractors: 12SL, Uni-G and open-source ECGDeli. We used 21{,}795 recordings, patient-wise folds and two tasks, complete bundle branch block (CBBB) and left ventricular hypertrophy (LVH). Four instruction-tuned models (0.5--4B parameters) were scored without fine-tuning from answer-letter logits, zero- and four-shot, with measurements in canonical or reversed order. Thresholds set on validation data with 12SL were applied unchanged to Uni-G, ECGDeli and label-free quantile-mapped ECGDeli. The protocol was frozen before test scoring; Phi-4-mini was added afterwards on the same fold. The primary endpoint was the paired flip rate, the share of decisions that change with the extractor.
 
-\textbf{Results:} Under Tier-1 shift (12SL to Uni-G), only Qwen3-4B among protocol models reached an area under the receiver operating characteristic curve (AUROC) $\ge 0.70$ on both tasks (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl|auroc-pt} CBBB zero-shot; \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt} LVH four-shot), yet flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\% of decisions versus at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for baselines (2.1--3.6\% after equalisation), while AUROC changed by $\le 0.02$. Phi-4-mini replicated this excess (\result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% zero-shot and \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% four-shot CBBB; \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% four-shot LVH), and both models flipped more under order reversal than letter swaps. Single-seed, jointly shifted four-shot prompting and two-order averaging did not stabilise decisions consistently. Post hoc validation-only recalibration cured offset shifts (four-shot Qwen3-4B LVH to Uni-G: 7.7\% to 3.5\%; raw-ECGDeli CBBB baselines: 86--92\% to 5.6--11.2\%) but not ranking churn, and worsened LVH ECGDeli-h flips. Under Tier-2 shift, ECGDeli's \result{agree|12sl->ecgdeli|qrs|bias}~ms QRS offset flipped \result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% of CBBB rule decisions despite \result{CBBB|Rule|ecgdeli|auroc-pt} AUROC (6.1\% after quantile mapping).
+\textbf{Results:} Uni-G agreed closely with 12SL; ECGDeli QRS durations differed by
+\result{agree|12sl->ecgdeli|qrs|bias}~ms. Among the protocol models, only Qwen3-4B reached an area under the receiver operating characteristic curve (AUROC) of 0.70 on both tasks
+(\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl|auroc-pt} CBBB zero-shot, \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt}
+LVH four-shot). Changing 12SL to Uni-G
+flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\%
+of these decisions, against at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for baselines. With the positive-decision rate
+matched on the test scores (exploratory), Qwen3-4B flipped
+\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|matched}\% and
+\result{x|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|matched}\%. Reversing
+the measurement order flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl|orderflip-pt}\% of its zero-shot CBBB decisions, more than swapping answer letters (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl (A/B swap control)|orderflip-pt}\%). Phi-4-mini showed both (Uni-G flips
+\result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\%; order flips
+\result{CBBB|LLM:Phi-4-mini-instruct:k0|12sl|orderflip-pt}\% against \result{CBBB|LLM:Phi-4-mini-instruct:k0|12sl (A/B swap control)|orderflip-pt}\%). Four-shot prompts
+lowered extractor flips for Qwen3-4B in five of six comparisons but raised them for Phi-4-mini in CBBB; order averaging did not help consistently. With raw ECGDeli, the
+CBBB rule kept an AUROC of \result{CBBB|Rule|ecgdeli|auroc-pt} but flipped \result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% of its decisions; quantile mapping lowered this to \result{CBBB|Rule|12sl->ecgdeli_qm|flip-pt}\%.
 
-\textbf{Conclusion:} Across the two discriminating 4B models tested, subtle commercial extractor shift flipped 2.3--7.9$\times$ more decisions within task than conventional classifiers (7.7--17.3\% versus 1.5--3.4\%; 2.1--8.3$\times$ equalised) in canonical best-discriminating configurations at Youden's~$J$ thresholds without reducing AUROC, though operating-point choice and recalibration alter the gap. Smart-health ECG-SLM pipelines should report paired flip rates alongside discrimination and verify thresholds and measurement conventions after software changes.
+\textbf{Conclusion:} At the pre-specified thresholds, both language models that discriminated the two tasks changed more decisions than conventional classifiers when Uni-G replaced 12SL; AUROC did not reveal this. Paired flip rates should be reported with discrimination, and thresholds checked with the software in use.
 
 \tiny
  \keyFont{ \section{Keywords:} electrocardiogram, PTB-XL+, small language models, distribution shift, measurement
  algorithms, robustness, prompt sensitivity, flip rate}
+
+ \keyFont{ \section{Language style:} British English}
+
+ \keyFont{ \section{Manuscript size:} 11{,}119 words in the main text (Introduction to Conclusion, without captions,
+ tables and Algorithm~1); 7 figures, 6 tables and 1 algorithm}
 \end{abstract}
 
 %======================================================================================================================
 \section{Introduction}
 
-Diagnostic interpretation of a resting 12-lead electrocardiogram (ECG) rests on automated biomedical signal-processing pipelines that filter the raw waveform, detect individual cardiac cycles, locate the onset, peak and offset of the P wave, QRS complex and T wave (fiducial delineation), and reduce those points to clinical intervals and amplitudes \citep{Macfarlane_2005,Pilia_2021}. Because manufacturers and open-source toolboxes make different engineering choices at every step (including bandpass filtering, representative median-beat versus beat-by-beat aggregation, global duration definitions across leads, precordial lead-polarity conventions, and whether P-wave durations are suppressed during atrial fibrillation or paced rhythms), a measurement carrying the same name does not always represent the same physical quantity. Multi-vendor comparisons on identical digital ECGs documented small systematic interval offsets in normal tracings and larger discrepancies in abnormal rhythms, leading to clinical recommendations that serial comparisons use comparable measurement algorithms \citep{Kligfield_2014,Kligfield_2018,debie2020intervals}. Recent multi-centre validation likewise showed that identical fixed criteria for atrioventricular block achieve markedly different diagnostic accuracy depending on the measurement program \citep{fan2025featuredb}, echoing extraction-platform dependence documented in quantitative radiomics \citep{fornaconwood2020reliability}. Any downstream diagnostic model calibrated on one delineation pipeline inherits this upstream shift whenever a hospital, smart-health gateway or wearable ecosystem upgrades or replaces its signal-processing software, even when the patient and waveform are identical.
+Most diagnostic statements on a resting 12-lead electrocardiogram (ECG) rest on a handful of automated measurements:
+intervals such as PR, QRS and QT, and amplitudes from which voltage criteria are computed. These measurements are produced by the analysis program of the recording device. Each program filters the signal, detects the beats, locates the onset, peak and offset of the P wave, the QRS complex and the T wave (delineation), and reduces these fiducial points to intervals and amplitudes \citep{Macfarlane_2005,Pilia_2021}. The programs make different choices at each of these steps, so a quantity with the same name, such as the QRS duration, is not necessarily the same measurement and programs from different manufacturers do not agree exactly. Comparisons of commercial algorithms on the same recordings found small but systematic differences in intervals in normal ECGs and larger ones in abnormal ECGs, and recommended that comparisons within an individual use comparable measurement methods \citep{Kligfield_2014,Kligfield_2018,debie2020intervals}. A model that takes measurements as input inherits this dependence: if it is developed with one measurement program and deployed with another, its input distribution changes although the patient and the recording do not. In recent work on single-lead and 12-lead features, the accuracy of the same fixed criteria for
+atrioventricular block differed markedly between the programs that produced the measurements \citep{fan2025featuredb}.
 
-Large and small language models (LLMs and SLMs) are increasingly integrated into smart-health ECG workflows by reading text-serialised measurements or calling external delineation tools. Writing structured table rows into natural-language prompts enables zero- and few-shot tabular classification \citep{Hegselmann_2023,Gardner_2024,fang2024tabular}. In electrocardiography, frozen LLMs prompted with PTB-XL+ feature tables in retrieval-augmented pipelines reached accuracy comparable to a one-dimensional convolutional network on PTB-XL superclasses \citep{yu2023zeroshot}; zero-shot diagnostic frameworks combine automated waveform delineation with structured clinical rules \citep{yu2025alfred}; on-device tool-calling SLMs (1--3B parameters) query PTB-XL+ PQRST measurements across multi-turn clinical dialogues \citep{chung2026ecgagent}; and concurrent audits trace PTB-XL+ measurement evidence cited in LLM-generated ECG reports \citep{irankhah2026ragtrace}. A parallel multimodal literature aligns raw ECG waveforms directly with language models \citep{Yang_2025,Zhou_2025,Xia_2026,Tang_2026,jin2026ecgr1}. Compact SLMs ($\le 4$B parameters) are particularly attractive for edge and on-site hospital deployment because patient waveforms and measurements remain local \citep{Xia_2026,chung2026ecgagent}.
+Large language models (LLMs) are increasingly applied to such structured clinical inputs by writing the values as text.
+Serialising table rows into prompts allows zero- and few-shot classification of tabular data
+\citep{Hegselmann_2023,Gardner_2024,fang2024tabular}. For ECGs, frozen LLMs given PTB-XL+ measurement features in retrieval-augmented prompts reached accuracy comparable to a one-dimensional convolutional network on the five PTB-XL
+superclasses \citep{yu2023zeroshot}. Concurrent work uses two PTB-XL+ extractors to check the measurement evidence cited in LLM-generated ECG reports
+\citep{irankhah2026ragtrace}. A parallel line of work aligns language models with the raw ECG signal \citep{Yang_2025,Zhou_2025,Xia_2026,Tang_2026}. Small models, with one to a few billion parameters, are of particular interest for this setting because they can run on local hardware, which keeps patient data on site; some ECG-language work has so far used only models below one billion parameters \citep{Xia_2026}.
 
-Language models remain brittle, however, under presentation changes that carry no clinical information. Minor prompt-formatting variations degrade accuracy across model scales and persist under few-shot prompting \citep{sclar2024quantifying}; demonstration ordering and multiple-choice option letters induce strong token and position biases \citep{Lu_2022,zhao2021calibrate,zheng2024mcq,Pezeshkpour_2024}; permuting table columns or structured clinical measurements alters diagnostic judgements \citep{Liu_2024,hager2024clinical,dong2026order,bateni2026hybrid}; and clinical numeracy degrades when identical values are rewritten in equivalent formats \citep{nguyen2026numeracy}. Crucially, two prompts with nearly identical aggregate accuracy can differ sharply in label-free prediction sensitivity and individual decision flip rates \citep{errica2025sensitivity,kolbeinsson2026stability}, a stability metric established as prediction churn across classifier updates \citep{milanifard2016launch} and model compression \citep{dutta2024accuracy}. Averaging scores across prompt permutations is widely used as a training-free mitigation \citep{Tang_2024,zheng2024mcq}.
+Language models are, however, known to be sensitive to presentation details that carry no information. The order of few-shot demonstrations changes accuracy widely \citep{Lu_2022}; few-shot prompts bias a model towards particular answers \citep{zhao2021calibrate}; scoring answers through option letters introduces token and position biases
+\citep{zheng2024mcq,Pezeshkpour_2024}; and permuting the rows or columns of a table, or the sentences of a clinical narrative, changes predictions \citep{Liu_2024,dong2026order,bateni2026hybrid}. Clinical numeracy degrades when the same values are written in a different but equivalent format \citep{nguyen2026numeracy}, and prompts of similar accuracy can differ widely in how many individual decisions flip when the prompt is paraphrased \citep{kolbeinsson2026stability}. Counting the predictions that change is an established measure, used as prediction churn between successive versions of a classifier
+\citep{milanifard2016launch} and as flips between a language model and its compressed version
+\citep{dutta2024accuracy}. Aggregating predictions over several permutations of the prompt is a standard, training-free way to reduce order effects \citep{Tang_2024,zheng2024mcq}.
 
-What has not been quantified is how often a frozen edge-scale SLM reverses its decision on the exact same ECG when an upstream signal-processing program is replaced under a fixed operating threshold. PTB-XL+ \citep{Strodthoff_2023} turns this question into a paired experiment by supplying measurements on identical PTB-XL recordings \citep{Wagner_2020} from two closely agreeing commercial programs (GE 12SL and the University of Glasgow Uni-G program) and the open-source ECGDeli toolbox \citep{Macfarlane_2005,Pilia_2021}. Earlier PTB-XL+ studies compared features descriptively or trained separate conventional classifiers per extractor \citep{Strodthoff_2023,Zhou_2026}, which measures in-domain learnability rather than fixed-threshold stability. Existing ECG-LLM studies evaluated single-extractor accuracy \citep{yu2023zeroshot,yu2025alfred}, fine-tuned tool-calling dialogue \citep{chung2026ecgagent}, or generated-report evidence tracing \citep{irankhah2026ragtrace}. None held a frozen SLM and its reference-calibrated threshold constant across paired extractor substitutions on identical ECGs to measure decision flips alongside item-order sensitivity and conventional tabular baselines.
+As noted above, disagreement between measurement programs is established, and it has been shown to affect fixed diagnostic criteria. A similar dependence on the feature-extraction software is known for radiomic features computed from the same images
+\citep{fornaconwood2020reliability}. What has not been measured is how often the decision of a frozen language model for the same ECG changes when the measurements come from a different extractor. PTB-XL+ \citep{Strodthoff_2023} makes this a paired experiment: it
+provides features from GE 12SL, the University of Glasgow program (Uni-G) and the open-source ECGDeli \citep{Macfarlane_2005,Pilia_2021} for the same PTB-XL recordings \citep{Wagner_2020}, under harmonized names and units. Earlier uses of the three extractors compared their features with each other, or trained a separate classifier on each feature set and compared their performance \citep{Strodthoff_2023,Zhou_2026}. Such comparisons show how well
+each feature set supports a classifier, not whether a model that has already been calibrated keeps its decisions. Language-model studies that used these measurements evaluated diagnostic accuracy \citep{yu2023zeroshot} or the
+measurement evidence cited in generated reports \citep{irankhah2026ragtrace}, and the flip rate itself has been used for prompt changes in clinical language models \citep{kolbeinsson2026stability}. We found no study that keeps a language model and its decision threshold fixed, substitutes the measurements of one extractor for those of another on the same recordings, and counts the decisions that change.
 
-We use this controlled paired diagnostic design to answer five research questions (RQs) across five frozen $\le 4$B SLMs (four pre-specified, one external-family model added post hoc):
+We use this design to answer five research questions (RQ) about frozen small language models that classify text-serialized ECG measurements:
 \begin{itemize}
-  \item \textbf{RQ1:} How often does a subtle commercial extractor switch (Tier-1: 12SL to Uni-G) or a schema-mismatched open-source release (Tier-2: 12SL to PTB-XL+ ECGDeli) flip fixed-threshold decisions on the same recording compared with conventional classifiers trained on 12SL?
-  \item \textbf{RQ2:} How often does reversing the order of the 18 measurements flip decisions compared with an answer-letter swap control?
-  \item \textbf{RQ3:} Under our frozen single-seed prompt layout (in which query and demonstration extractors change jointly), does four-shot prompting improve or degrade stability relative to zero-shot prompting?
-  \item \textbf{RQ4:} Does two-order probability averaging also reduce extractor-induced flips?
-  \item \textbf{RQ5:} What is the batched GPU scoring cost?
+  \item \textbf{RQ1:} How often does a change of extractor flip the decision for the same recording, compared with
+  conventional classifiers trained on the reference extractor?
+  \item \textbf{RQ2:} How often does reversing the order of the measurements flip it, compared with a control that
+  only swaps the answer letters?
+  \item \textbf{RQ3:} Is a four-shot prompt more or less robust than a zero-shot prompt?
+  \item \textbf{RQ4:} Does averaging over the two measurement orders also reduce extractor-induced flips?
+  \item \textbf{RQ5:} What does the scoring cost?
 \end{itemize}
-Thresholds are fixed once on validation data measured with 12SL, mirroring a clinical deployment calibrated once before an upstream software change. Our contributions are:
+We fixed the thresholds on the validation fold with the reference extractor as they would be when a model is calibrated once and the measurement software later changes. We freeze the whole protocol before the test fold is scored.
+
+The contributions of this study are the following:
 \begin{itemize}
-  \item \textbf{A two-tier paired extractor-shift benchmark.} Identical recordings measured by 12SL, Uni-G (Tier-1 commercial shift), raw ECGDeli (Tier-2 definition and polarity mismatch) and label-free quantile-mapped ECGDeli are evaluated under one fixed 12SL threshold so every flip isolates upstream measurement shift.
-  \item \textbf{A unified flip-rate scale across signal-processing and prompt perturbations.} Paired flip rates are reported on the same scale for extractor shift, measurement-order reversal, answer-letter swaps and three conventional classifiers.
-  \item \textbf{Mechanistic diagnostics and signal-processing attribution.} Three distribution-free relations link flip rates to positive-rate shifts, accuracy bounds and score margins, complemented post hoc by inductive validation-only recalibration, answer-letter mass stratification and non-sinus rhythm missingness attribution.
-  \item \textbf{Evaluation of training-free remedies.} Four-shot prompting, two-order averaging and unpaired quantile mapping are tested via paired contrasts.
-  \item \textbf{An audit-trailed, CPU-reproducible analysis.} Pre-specified endpoints and SHA-256-checked configurations are separated transparently from post hoc exploratory audits, with archived scores allowing full CPU regeneration.
+  \item \textbf{A paired protocol for extractor shift.} The same recordings, measured by 12SL, Uni-G, ECGDeli and a
+  label-free quantile-mapped ECGDeli, are written into the same prompt and judged against one threshold fixed with
+  the reference extractor so that a changed decision comes only from the change of measurements.
+  \item \textbf{One scale for extractor and presentation effects.} The paired flip rate is reported for the change
+  of extractor, the reversed order of the measurements and an answer-letter control, next to three conventional
+  classifiers.
+  \item \textbf{Relations for reading a flip rate.} Three elementary relations, stated to guide interpretation and
+  not as new results, link the flip rate to the share of positive decisions, the change in accuracy and the score
+  margins.
+  \item \textbf{A test of training-free remedies.} Four-shot prompting and order averaging are evaluated with paired
+  contrasts specified before the test run and quantile mapping as a separate input condition.
+  \item \textbf{A frozen and reproducible analysis.} The protocol was hashed before the test fold was scored, every
+  later addition is marked and the notebook and per-record scores regenerate every result without a GPU.
 \end{itemize}
 
 %======================================================================================================================
 \section{Materials and Methods}
 
-Figure~\ref{fig:design} summarises the design: the same recording is measured by three extractors, each version is
-written into the same prompt and scored by a frozen model, and the decision under one fixed threshold is compared
+Figure~\ref{fig:design} summarizes the design: the same recording is measured by three extractors. Each version is
+written into the same prompt and scored by a frozen model. Also, the decision under one fixed threshold is compared
 between the reference extractor and each of the others. Algorithm~\ref{alg:workflow} lists the steps in order.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/Figure_1.png}
-\caption{Paired extractor-shift evaluation pipeline across patient-disjoint PTB-XL+ folds. Stage~1 extracts 18 paired
-measurements per ECG from GE~12SL (reference), Uni-G, raw ECGDeli and label-free quantile-mapped ECGDeli-h. Stage~2
-serialises each panel into zero- or four-shot prompts with canonical/reversed item orders and answer-letter swap
-controls. Stage~3 scores frozen small language models (Phi-4-mini added post hoc, dashed) in one forward pass under
-fixed 12SL validation thresholds alongside 12SL tabular baselines bypassing prompt serialisation. Stage~4 compares
-paired decisions on identical test recordings via flip rates, discrimination and Holm-adjusted contrasts. Bottom strip:
-training, validation, SHA-256 protocol freeze and test splits.}
+\includegraphics[width=\textwidth]{figures/ECG_Extractor_Shift_Pipeline.pdf}
+\caption{Overview of the paired extractor-shift evaluation pipeline for ECG classification with frozen small language models. †Model added post hoc.}
 \label{fig:design}
 \end{figure}
 
@@ -120,12 +160,12 @@ training, validation, SHA-256 protocol freeze and test splits.}
 
 Let $r_i$ be the $i$-th recording and $y_i \in \{0, 1\}$ its reference label for one task; both are fixed. An
 extractor $e$ is a program $E_e$ that turns a recording into a vector of measurements,
-$x_i^{(e)} = H_e\bigl(E_e(r_i)\bigr)$, where $H_e$ is the processing applied to its output (the cleaning rule and the
-derived items described below and, for harmonised ECGDeli, the quantile mapping). A configuration $c$ fixes the task,
-the order of the items, the number of shots and the answer letters. The serialisation $T_c$ writes the measurements
+$x_i^{(e)} = H_e\bigl(E_e(r_i)\bigr)$ where $H_e$ is the processing applied to its output (the cleaning rule and the
+derived items described below and for harmonized ECGDeli, the quantile mapping). A configuration $c$ fixes the task,
+the order of the items, the number of shots and the answer letters. The serialization $T_c$ writes the measurements
 into a prompt, together with the demonstrations $D_c^{(e)}$, which are measured by the same extractor. A frozen model
-with parameters $\theta$ gives a score, and a threshold $\tau_{\theta,c}$, specific to the model and the
-configuration, gives the decision:
+with parameters $\theta$ gives a score and a threshold $\tau_{\theta,c}$, specific to the model and the
+configuration gives the decision:
 \begin{equation}
 s_{i,c}^{(e)} = f_{\theta}\bigl(T_c(x_i^{(e)}, D_c^{(e)})\bigr), \qquad
 \hat{y}_{i,c}^{(e)} = \mathbf{1}\bigl[s_{i,c}^{(e)} \geq \tau_{\theta,c}\bigr].
@@ -135,186 +175,304 @@ The threshold is set once, on validation data measured with the reference extrac
 the replacement of $e_{\mathrm{ref}}$ by another extractor $e$, with $r_i$, $y_i$, $\theta$, $c$ and
 $\tau_{\theta,c}$ unchanged, an \emph{extractor shift}. It is a paired change of the measurement process on identical recordings. We assume
 neither that the measurements of two extractors are small perturbations of each other nor that the relation between
-measurements and label is the same for both; an extractor shift need not be a covariate shift. In zero-shot prompts only the measurements of the query change. In four-shot prompts the measurements of the
-query and of the demonstrations change together, so a four-shot result describes this joint substitution. The
+measurements and label is the same for both. In zero-shot prompts, only the query's measurements change. In four-shot prompts the measurements of the
+query and of the demonstrations change together. So a four-shot result describes this joint substitution. The
 quantity of interest is the probability that the decision changes,
-$P\bigl(\hat{y}_{c}^{(e_{\mathrm{ref}})} \neq \hat{y}_{c}^{(e)}\bigr)$, which the flip rate of
-Equation~\ref{eq:flip} estimates on the test fold. The same notation covers the conventional classifiers, for which
+$P\bigl(\hat{y}_{c}^{(e_{\mathrm{ref}})} \neq \hat{y}_{c}^{(e)}\bigr)$ which the flip rate of
+Equation~\ref{eq:flip} estimates on the test fold. The same notation covers the conventional classifiers for which
 $T_c$ is the identity and $f_\theta$ a model trained on the reference measurements.
 
 \begin{algorithm}[t]
-\caption{Paired extractor-shift evaluation protocol ($B' = \result{ctr-nbootp}$ contrast $p$-values and Phi-4-mini added post hoc).}
+\caption{Paired extractor-shift evaluation protocol.}
 \label{alg:workflow}
 \footnotesize
 \begin{algorithmic}[1]
-\Require Paired PTB-XL+ records $\{r_i, y_i\}$ for tasks $t \in \{\text{CBBB}, \text{LVH}\}$; raw extractors $\mathcal{E}_0 = \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$; frozen models $\theta \in \mathcal{M}$; configurations $c = (t, k, o)$ with $k \in \{0, 4\}$ and $o \in \{\text{canonical}, \text{reversed}, \text{swapAB}, \text{order-avg}\}$; resamples $B, B'$; seed 2026.
+\Require Paired PTB-XL+ records $\{r_i, y_i\}$ for tasks $t \in \{\text{CBBB}, \text{LVH}\}$; extractors $e \in \{\text{12SL}, \text{Uni-G}, \text{ECGDeli}\}$; frozen models $\theta \in \mathcal{M}$; configurations $c = (t, k, o)$ with $k \in \{0, 4\}$ and $o \in \{\text{canonical}, \text{reversed}\}$; bootstrap draws $B, B'$; seed 2026.
 \Ensure AUROC, thresholded metrics, paired flip rates ($\mathrm{FR}$, $\mathrm{FR}_{\mathrm{order}}$) with 95\% CIs, and Holm-adjusted contrasts C1--C3.
 \State Split patient-disjoint folds into train (1--8), validation (9), and test (10)
-\State Fit label-free quantile map ECGDeli $\to$ 12SL on raw columns from disjoint train halves to form $\mathcal{E} = \mathcal{E}_0 \cup \{\text{ECGDeli-h}\}$
-\State Compute 18-item panels $x_i^{(e)} \leftarrow H_e(E_e(r_i))$ for each $e \in \mathcal{E}$
-\State Train 12SL baselines (LR, HGB), fix clinical rules, and sample four-shot demos $D_c^{(e)}$
-\For{each model $\theta \in \mathcal{M}$ and configuration $c$ (SLMs: stratified fold-9 subsets; baselines: full fold 9)}
-\State Score 12SL calibration set: $d \leftarrow z_A - z_B,\; p_{\mathrm{yes}} \leftarrow \sigma(d),\; \bar{p}_{\mathrm{yes}} \leftarrow \tfrac{1}{2}(p_{\mathrm{yes}}^{\mathrm{can}} + p_{\mathrm{yes}}^{\mathrm{rev}})$
-\State $\tau_{\theta,c} \leftarrow \arg\max_{u} [\mathrm{Se}(u) + \mathrm{Sp}(u) - 1]$ for $s \in \{p_{\mathrm{yes}}, \bar{p}_{\mathrm{yes}}\}$ (rules keep fixed cut-offs)
+\State Extract 18-item panels $x_i^{(e)} \leftarrow H_e(E_e(r_i))$ for each extractor $e$
+\State Fit label-free quantile map ECGDeli $\to$ 12SL on disjoint train halves to form ECGDeli-h
+\State Train 12SL baselines, fix clinical rules, and sample four-shot demos $D_c^{(e)}$
+\For{each model $\theta$ and configuration $c$}
+\State Score 12SL calibration set (fold 9): $d \leftarrow z_A - z_B,\; p_{\mathrm{yes}} \leftarrow \sigma(d)$
+\State $\tau_{\theta,c} \leftarrow \arg\max_t [\mathrm{Se}(t) + \mathrm{Sp}(t) - 1]$
 \EndFor
 \State Freeze and SHA-256 hash protocol; verify hash prior to test scoring
-\For{each model $\theta \in \mathcal{M}$, test recording $i \in \text{fold } 10$, extractor $e \in \mathcal{E}$, and configuration $c$}
-\State Compute $s_{i,c}^{(e)} \leftarrow f_\theta(T_c(x_i^{(e)}, D_c^{(e)}))$ (and $\bar{p}_{\mathrm{yes}}$ for $o = \text{order-avg}$; $o = \text{swapAB}$ on 12SL only)
+\For{each test recording $i \in \text{fold } 10$, extractor $e$, and configuration $c$}
+\State $s_{i,c}^{(e)} \leftarrow f_\theta(T_c(x_i^{(e)}, D_c^{(e)}));\; \bar{p}_{\mathrm{yes}} \leftarrow \tfrac{1}{2}(p_{\mathrm{yes}}^{\mathrm{can}} + p_{\mathrm{yes}}^{\mathrm{rev}})$
 \State $\hat{y}_{i,c}^{(e)} \leftarrow \mathbf{1}[s_{i,c}^{(e)} \ge \tau_{\theta,c}]$
 \EndFor
 \State Compute AUROC, thresholded metrics, $\mathrm{FR}$ ($e \ne \text{12SL}$), and $\mathrm{FR}_{\mathrm{order}}$ / letter-swap control
-\State Estimate patient-clustered bootstrap CIs ($B$) and Holm-adjusted contrasts C1--C3 ($B'$)
+\State Estimate patient-clustered bootstrap CIs and Holm-adjusted contrasts C1--C3
 \end{algorithmic}
 \end{algorithm}
 
 \subsection{Data, labels and splits}
 
-PTB-XL (v1.0.3; 21{,}799 ten-second 12-lead ECGs from 18{,}869 patients) provides cardiologist-validated diagnostic statements derived from Schiller devices \citep{Wagner_2020,ptbxl_physionet}, avoiding direct circularity with the three extractors evaluated here. PTB-XL+ (v1.0.1) adds paired feature tables from GE 12SL, Uni-G and ECGDeli \citep{Strodthoff_2023,ptbxlplus_physionet}. We started from these released signal-processing outputs without re-delineating raw waveforms. All PhysioNet files \citep{pollard2026physionet} were verified against published SHA-256 hashes (see Data Availability Statement). Our paired cohort comprises the 21{,}795 recordings measured by all three extractors (Uni-G omits four), partitioned along official patient-disjoint folds: folds 1--8 (training), fold 9 (validation) and fold 10 (testing; Table~\ref{tab:cohort}).
+PTB-XL (version 1.0.3) contains 21{,}799 ten-second 12-lead ECGs from 18{,}869 patients \citep{ptbxl_physionet}. Its
+diagnostic statements
+were derived from reports that were written by a cardiologist or generated by the recording device and for a large
+part of the records validated by a second cardiologist \citep{Wagner_2020,ptbxl_physionet}. The recordings were made with Schiller devices whose analysis program is not among the three extractors studied here. None of these extractors supplied the statements. This removes a direct circularity. It does not exclude that the labels agree better with one extractor than with another.
+PTB-XL+ (version 1.0.1) adds measurement tables for these recordings
+from three extractors \citep{Strodthoff_2023,ptbxlplus_physionet}. Our analysis starts from the output of these three
+signal-processing pipelines: we used the metadata, the labels and the feature tables. We did not re-process the
+waveforms ourselves. Both datasets are public and pseudonymized and were released with the approval of the responsible
+ethics committee \citep{Wagner_2020,ptbxlplus_physionet}. No new data were collected for this study (see Ethics Statement). All files were downloaded from PhysioNet \citep{pollard2026physionet} and checked against the SHA-256 hashes
+published with each release. Our cohort is the 21{,}795 recordings measured by all three extractors (Uni-G lacks four).
 
-We defined two binary tasks from PTB-XL Standard Communications Protocol (SCP) statements: complete bundle branch block (CBBB: complete left or right bundle branch block, CLBBB or CRBBB) and left ventricular hypertrophy (LVH). These represent one interval-driven and one amplitude-driven condition, each with a published measurement rule. Following PTB-XL conventions, any positive likelihood counted as positive; positives whose statements all had likelihood below 100 were flagged as uncertain for sensitivity analysis.
+We used the official stratified folds of PTB-XL which assign each patient to one fold: folds 1--8 for training,
+fold 9 for validation and fold 10 for testing. The split was checked to contain no patient in more than one partition.
+Two binary tasks were defined from the SCP statements: complete bundle branch block (CBBB; complete left or right
+bundle branch block, CLBBB or CRBBB) and left ventricular hypertrophy (LVH). We chose these two conditions because
+each is closely tied to measurements in our panel, the QRS duration for CBBB and the QRS voltages for LVH. A simple
+published rule therefore gives a reference for each. The most relevant measurement is known. One task depends on an interval and the other on amplitudes. The targets are the diagnostic statements of PTB-XL, not independently confirmed disease. A recording was positive if the statement was present at any likelihood, following the PTB-XL benchmark convention. Positives whose statements all had a likelihood below 100 were flagged as uncertain for a sensitivity analysis. Table~\ref{tab:cohort} gives the size and prevalence of each partition.
 
-\subsection{Measurement panel and harmonisation}
+\subsection{Measurement panel and harmonization}
 
-From each extractor we extracted 13 released columns: mean RR interval, P-wave duration, PR interval, QRS duration and QT interval (global values); R amplitudes in V1, V5, V6 and aVL; S amplitudes in V1 and V3; and T amplitudes in V5 and V6. From these we computed S-wave depths (absolute values) and four derived clinical features identically across extractors:
+From each extractor we took the same thirteen raw measurements: mean RR interval, P-wave duration, PR interval, QRS duration. QT interval (global values), the R amplitude in V1, V5, V6, aVL, the S amplitude in V1 and V3 and the
+T amplitude in V5 and V6. From these we derived, with identical formulas for every extractor, the S-wave depths as
+absolute values and four further items such as heart rate, Bazett-corrected QT, the Sokolow--Lyon voltage and the Cornell
+voltage,
 \begin{equation}
-\mathrm{HR} = \frac{60\,000}{\mathrm{RR}}, \quad
-\mathrm{QTc} = \frac{\mathrm{QT}}{\sqrt{\mathrm{RR}/1000}}, \quad
-V_{\mathrm{SL}} = S_{V1} + \max(R_{V5}, R_{V6}), \quad
+\mathrm{HR} = \frac{60\,000}{\mathrm{RR}}, \qquad
+\mathrm{QTc} = \frac{\mathrm{QT}}{\sqrt{\mathrm{RR}/1000}}, \qquad
+V_{\mathrm{SL}} = S_{V1} + \max(R_{V5}, R_{V6}), \qquad
 V_{\mathrm{C}} = R_{aVL} + S_{V3},
 \label{eq:derived}
 \end{equation}
-with intervals in ms and amplitudes in mV. Together with age (capped at ``90 years or older'' for PTB-XL's 300 sentinel) and sex, this gives an 18-item panel (Supplementary Table~S1). Non-positive durations and RR intervals outside 200--3000~ms were set to missing; released PTB-XL+ column names and signs were kept unchanged.
+with RR and QT in milliseconds and amplitudes in millivolts. Heart rate and QTc are computed rather than taken from the extractors because ECGDeli provides neither. The RR interval enters the panel only through the heart rate. So the panel consists of the twelve other raw measurements, the four derived items, age and sex: 18 items (Supplementary Table~S1). The raw measurements are the columns that PTB-XL+ releases under the same name for every extractor. We did not rename or rescale them. The only cleaning rule, applied identically to every extractor, sets physiologically impossible values to missing: non-positive durations and RR intervals outside 200--3000~ms. Ages above 89 years which PTB-XL stores as 300, are shown as ``90 years or older''.
 
-To test label-free marginal harmonisation, we created a fourth input condition, quantile-mapped ECGDeli (ECGDeli-h), mapping each raw released feature $x$ (before taking absolute S-wave depths) via
+To test whether a label-free correction removes the shift, we added a fourth condition, ECGDeli quantile-mapped onto
+12SL (``ECGDeli, harmonized''). Each raw ECGDeli measurement $x$ is replaced by:
 \begin{equation}
 \tilde{x} = F^{-1}_{\mathrm{12SL}}\bigl(F_{\mathrm{ECGDeli}}(x)\bigr),
 \label{eq:qm}
 \end{equation}
-where empirical cumulative distribution functions (CDFs; 1{,}001 quantiles; Supplementary Methods) were fitted without labels on disjoint halves of training patients (even IDs for ECGDeli, odd IDs for 12SL) so no paired information was used. S-wave depths and derived items were recomputed after mapping.
+where $F_{\mathrm{ECGDeli}}$ and $F_{\mathrm{12SL}}$ are the empirical distribution functions of that measurement for
+the two extractors. Each estimated from 1{,}001 equally spaced quantiles on the training folds. Interpolation, ties and tails are handled as described in the Supplementary Methods. The two distributions were estimated on disjoint halves of the training patients (ECGDeli on even, 12SL on
+odd patient identifiers), so no recording is matched to its own reference measurement and no label is used. We chose
+disjoint halves so that the mapping uses no paired information as it would have to when no recordings measured by
+both programs are available. A mapping fitted on paired measurements would be a different and stronger correction.
+Derived items are recomputed from the mapped raw values.
 
 \subsection{Language models and scoring}
 
-We evaluated four openly licensed instruction-tuned models ($\le 4$B parameters) without fine-tuning: Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct \citep{qwen25}, SmolLM2-1.7B-Instruct \citep{smollm2} and Qwen3-4B-Instruct-2507 \citep{qwen3}, each pinned to a Hugging Face commit in the frozen protocol. Single-forward-pass scoring matches on-site edge deployment with no retraining (though run times were measured on a data-centre GPU, not local hardware). With each model's chat template ending in ``Answer:'' after options ``A. Yes'' and ``B. No'', we read single-token next-token logits $z_A$ and $z_B$ (without leading spaces):
+We used four openly licensed, ungated instruction-tuned models without any fine-tuning named Qwen2.5-0.5B-Instruct and
+Qwen2.5-1.5B-Instruct \citep{qwen25}, SmolLM2-1.7B-Instruct \citep{smollm2} and Qwen3-4B-Instruct-2507 \citep{qwen3}.
+Each model was pinned to a Hugging Face commit, recorded in the frozen protocol. We chose openly licensed models of
+at most four billion parameters, used without fine-tuning and scored with one forward pass per prompt because this
+matches a deployment on local hardware in which patient data stay on site and the model is not retrained; the reuse
+of the key--value cache for four-shot prompts serves the same aim. The scoring itself ran on a data-center
+GPU, and runtime on local hardware was not measured. Every prompt was scored with a single forward pass and no text generation. With the model's chat template applied, the question ends in ``Answer:'' and the answer options are ``A. Yes'' and ``B. No''. We read the next-token logits $z_A$ and $z_B$ of the two answer letters and used their difference as the score:
 \begin{equation}
 d = z_A - z_B, \qquad p_{\mathrm{yes}} = \sigma(d) = \frac{1}{1 + e^{-d}} ,
 \label{eq:score}
 \end{equation}
-where $p_{\mathrm{yes}}$ measures relative letter preference, not calibrated disease probability. As a format check we recorded the full-vocabulary probability mass on the two letters:
+so that $p_{\mathrm{yes}}$ is the softmax probability of ``yes'' over the two letters alone. It expresses the
+preference of the model between the two letters and is not a calibrated probability of disease. Each letter was
+encoded without a leading space, as it would appear at the start of the model's reply, and the code checked for every
+tokenizer that it is a single token. As a format check, we also
+recorded the probability mass that the full-vocabulary softmax places on the two letters,
 \begin{equation}
-m_{AB} = \frac{e^{z_A} + e^{z_B}}{\sum_{v \in \mathcal{V}} e^{z_v}} .
+m_{AB} = \frac{e^{z_A} + e^{z_B}}{\sum_{v \in \mathcal{V}} e^{z_v}} ,
 \label{eq:mass}
 \end{equation}
-Models ran in fp16 with fp32 output projection (re-running any non-finite batch in fp32) and shared-prefix key--value cache reuse for four-shot prompts; a 16-prompt smoke test verified implementation fidelity (Supplementary Methods; Supplementary Table~S2).
+where $\mathcal{V}$ is the vocabulary of the model.
+
+The transformer ran in 16-bit floating point with the output projection in 32-bit and any batch with a non-finite
+logit was re-run in 32-bit precision. For four-shot prompts the key--value cache of the shared prefix was reused for
+every query. A smoke test on 16 validation prompts per model checked this scoring path (Supplementary Methods;
+Supplementary Table~S2); it is a check of the implementation, not a validation of the decisions.
 
 \subsection{Prompts and perturbations}
 
-Each prompt paired a fixed cardiologist system message with a bulleted list of the 18 items rounded identically across extractors (1~bpm, 1~ms, 0.01~mV; missing entries written as ``not available''; extractor name omitted; Figure~\ref{fig:example} shows test record \result{example|id}, whose QRS duration is \result{example|qrs|12sl}~ms in 12SL, \result{example|qrs|unig}~ms in Uni-G, \result{example|qrs|ecgdeli}~ms in ECGDeli and \result{example|qrs|ecgdeli_qm}~ms in ECGDeli-h; Supplementary Table~S3 gives missingness). Each recording was scored across: (i)~four extractors (12SL, Uni-G, ECGDeli, ECGDeli-h); (ii)~canonical clinical order versus reversed order; (iii)~zero-shot versus four-shot (two positive and two negative complete-panel training examples drawn once per task with one fixed seed; Supplementary Table~S15), in which query and demonstrations always shared the same extractor, order and answer letters (a joint substitution, not query-only shift); and (iv)~an answer-letter swap control on canonical 12SL (``A. No'', ``B. Yes'', with $d$ negated), which perturbs letter-label and option-position mapping without changing clinical values. Order aggregation averaged probabilities over the two orders:
-\begin{equation}
-\bar{p}_{\mathrm{yes}} = \tfrac{1}{2}\bigl(p_{\mathrm{yes}}^{\mathrm{can}} + p_{\mathrm{yes}}^{\mathrm{rev}}\bigr),
-\label{eq:agg}
-\end{equation}
-supplemented post hoc by logit averaging $\bar{d} = \tfrac{1}{2}(d^{\mathrm{can}} + d^{\mathrm{rev}})$. Supplementary Table~S31 and Supplementary Methods list all conditions and verbatim templates.
+The system prompt read: ``You are an expert cardiologist. You are given automated measurements from a resting 10-second 12-lead ECG. Answer the multiple-choice question with a single letter.'' The user message listed the 18 panel items as a bulleted list, one item per line with label, value and unit (``- QRS duration: 98 ms''), followed by
+the task question (``Does this ECG show a complete bundle branch block (left or right)?'' or ``Does this ECG show left ventricular hypertrophy?'') and the two options. Values were rounded identically for every extractor (durations to 1~ms, amplitudes to 0.01~mV) and missing values were written as ``not available'' (Supplementary Table~S3 gives the share of missing values per item and extractor). Missingness itself differed between extractors: 12SL reported no P-wave duration and no PR interval for a noticeable share of recordings, whereas Uni-G and ECGDeli reported them for nearly all, so a change of extractor can also change which items are available. The name of the extractor never appeared in the prompt. Figure~\ref{fig:example} shows one test recording, the 18 items that each extractor produced
+for it and the prompt built from them: its QRS duration was \result{example|qrs|12sl}~ms with 12SL,
+\result{example|qrs|unig}~ms with Uni-G, \result{example|qrs|ecgdeli}~ms with ECGDeli and
+\result{example|qrs|ecgdeli_qm}~ms after harmonization.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/Figure_2.png}
 \caption{Example test recording (PTB-XL record \result{example|id}, \result{example|age}-year-old \result{example|sex};
 \result{example|statements}), chosen by a fixed rule. (A) ECG; (B) the 18 prompt items from each extractor
-(ECGDeli-h, quantile-mapped on raw signed columns before taking absolute S-wave depths); (C) the zero-shot prompt from
-12SL.}
+(ECGDeli-h, harmonized); (C) the zero-shot prompt from 12SL.}
 \label{fig:example}
 \end{figure}
 
+Each recording was presented under the following conditions:
+\begin{itemize}
+  \item \textbf{Extractor:} 12SL (reference), Uni-G, ECGDeli, or ECGDeli harmonized.
+  \item \textbf{Order:} The 18 items in canonical clinical reading order (demographics, rate, intervals, amplitudes,
+  voltage indices, T waves) or in exactly reversed order.
+  \item \textbf{Shots:} Zero-shot, or four-shot with two positive and two negative demonstrations from the training
+  folds. The demonstrations were drawn once per task with a fixed seed among certain positives and negatives whose
+  panel was complete in every extractor and were always measured with the same extractor and written in the same
+  order as the query. One set of demonstrations was used per task (Supplementary Table~S15) so the four-shot results
+  describe these particular prompts. Demonstrations and query form one user message. Each demonstration was followed by
+  its answer letter.
+  \item \textbf{Control:} For the reference extractor in canonical order, the answer letters were swapped (``A. No'',
+  ``B. Yes'') and $d$ was negated, so that it still measures support for ``yes''. The swap leaves the measurements
+  and their order unchanged. It changes which letter stands for which answer and, with it, which option is listed
+  first. We use it as a reference perturbation that carries no clinical information. It is not a pure measure of
+  label-token bias because the order of the options changes with the letters.
+\end{itemize}
+The aggregated prediction averages $p_{\mathrm{yes}}$ over the canonical (can) and reversed (rev) orders:
+\begin{equation}
+\bar{p}_{\mathrm{yes}} = \tfrac{1}{2}\bigl(p_{\mathrm{yes}}^{\mathrm{can}} + p_{\mathrm{yes}}^{\mathrm{rev}}\bigr).
+\label{eq:agg}
+\end{equation}
+An exploratory alternative, added after the test run (Section~\ref{sec:deviations}), averages the scores instead,
+$\bar{d} = \tfrac{1}{2}(d^{\mathrm{can}} + d^{\mathrm{rev}})$, with its own threshold set by the same rule on the same
+validation scores. Supplementary Table~S31 lists every scored condition with its research question, extractors and
+threshold rule, and the Supplementary Methods give the prompt templates verbatim.
+
+
 \subsection{Baselines}
 
-Three baselines received the same 18-item panel. Published clinical rules (no training) applied QRS $\geq 120$~ms for CBBB \citep{Surawicz_2009} and Sokolow--Lyon $\geq 3.5$~mV \citep{Sokolow_1949,Casale_1987} or sex-specific Cornell voltage ($> 2.8$~mV men, $> 2.0$~mV women) \citep{Casale_1987} for LVH, treating missing items as criterion not met. These rules are simplified measurement-only proxies omitting QRS morphology and anatomical hypertrophy confirmation \citep{Surawicz_2009,Hancock_2009} (continuous rule scores in Supplementary Methods). Logistic regression (LR; median imputation, standardisation, class-balanced L2) and histogram gradient boosting (HGB; native missing handling, class-balanced, $\le 300$ iterations, learning rate 0.05) were trained with one seed on 12SL training folds and evaluated across all extractors (in-domain models in Supplementary Table~S8). In the pre-specified run, trained baselines received full floating-point precision whereas SLMs received rounded text; this precision difference is tested directly in our post hoc equalised-baseline audit.
+Three baselines received the same 18-item panel. The clinical rules used published cut-offs without training:
+QRS duration $\geq 120$~ms for CBBB \citep{Surawicz_2009}, and Sokolow--Lyon voltage $\geq 3.5$~mV
+\citep{Sokolow_1949} stated in some sources as $> 3.5$~mV \citep{Casale_1987}, or Cornell voltage $> 2.8$~mV (men) or $> 2.0$~mV (women) \citep{Casale_1987} for LVH. These
+rules are simplified, measurement-only versions of the clinical criteria: the full criteria for bundle branch block
+also require a QRS morphology \citep{Surawicz_2009} and voltage criteria are ECG signs of hypertrophy with limited
+sensitivity, not proof of it \citep{Hancock_2009}. A missing measurement is counted as a criterion not met. For the AUROC,
+each rule needs a continuous score. The QRS duration for CBBB and, for LVH, the larger of the two voltages relative
+to its cut-off. Logistic regression (median imputation, standardization, class-balanced weights, the default L2 penalty of scikit-learn) and histogram gradient boosting (native handling of missing values, class-balanced weights, at most 300 iterations, learning rate 0.05, other settings at their defaults) were trained with one fixed random seed on the training folds of each extractor. The trained baselines received the items as numbers at full precision whereas the language models received them as text, rounded as described above. Therefore, the two kinds of methods did not receive exactly the same information. The primary comparison uses the models trained on 12SL and evaluated on every extractor, the same deployment situation as for the language models. The models trained on each extractor are reported for reference (Supplementary Table~S8).
 
 \subsection{Thresholds, pilot and protocol freeze}\label{sec:freeze}
 
-Clinical rules used published cut-offs. Every other method called a recording positive when its score $s$ ($p_{\mathrm{yes}}$ for single-order language models, which is strictly equivalent to thresholding $d$ because $\sigma$ is strictly monotone; $\bar{p}_{\mathrm{yes}}$ for order averaging; predicted probability for trained baselines) reached a validation threshold $\tau$ maximising Youden's $J$ on 12SL \citep{Youden_1950}:
+The clinical rules used their published cut-offs. Every other method called a recording positive when its score $s$ ($d$ for a language model, $\bar{p}_{\mathrm{yes}}$ for the order average, the predicted probability for a trained baseline) reached a threshold $\tau$, chosen to maximise Youden's $J$ on validation data measured with 12SL:
 \begin{equation}
-\tau = \arg\max_{t}\,\bigl[\mathrm{Se}(t) + \mathrm{Sp}(t) - 1\bigr].
+\tau = \arg\max_{t}\,\bigl[\mathrm{Se}(t) + \mathrm{Sp}(t) - 1\bigr],
 \label{eq:youden}
 \end{equation}
-Youden's $J$ supplies a cost-free common rule rather than a clinically optimal or matched-specificity operating point; it does not place different methods at the same sensitivity or specificity. The candidate thresholds are the observed validation scores. When several thresholds gave the same $J$, floating-point evaluation took the first maximum; a post hoc audit verified this was the highest tied threshold in all but \result{tie-nothighest} of \result{tie-n} estimated thresholds, and Supplementary Table~S29 lists the decisions under every other tied threshold. When no threshold gave $J > 0$ on the calibration scores, the rule returned a threshold above every score and all decisions were negative; this occurred for five of the \result{tie-n} thresholds, all from non-discriminating models (three canonical configurations in Supplementary Tables~S4 and S5, and two reversed or letter-swapped presentations of one of them). Each threshold was fitted separately per model, shot count and presentation, then applied unchanged to every extractor so that an extractor flip reflects a change of input, not a change of threshold. Trained baselines calibrated on all 2{,}183 validation recordings, whereas SLMs calibrated on stratified 1:2 validation subsets (CBBB: 109 positive, 218 negative; LVH: 200 of 210 positive, 400 negative) to bound GPU cost; this calibration-size asymmetry is evaluated directly in our post hoc equalised-baseline and two-stage bootstrap audits.
+where $\mathrm{Se}(t)$ and $\mathrm{Sp}(t)$ are the sensitivity and specificity of the decision $s \geq t$
+\citep{Youden_1950}. The candidate thresholds are the observed validation scores. When several gave the same $J$, the implementation took the first maximum in floating-point arithmetic. An audit after the test run found that this was the highest of the tied thresholds for all but \result{tie-nothighest} of the \result{tie-n} thresholds estimated in this study; the decisions under the other tied thresholds are listed in Supplementary Table~S29. When no threshold gave $J > 0$ on the calibration scores, the rule returned a threshold above every score and all decisions were negative; this happened for five of the \result{tie-n} thresholds. All of models that did not discriminate (three canonical configurations in Supplementary Tables~S4 and S5). We use Youden's $J$ as a common rule that needs no clinical cost, not as a clinically optimal operating point. It does not place different methods at the same sensitivity or specificity. A threshold was set separately for each method. For a language model, a method is one combination of model, number of shots and presentation (canonical, reversed, letter-swapped or order-averaged). It was then applied unchanged to every
+extractor, so that an extractor flip reflects a change of input. The trained baselines
+used the whole validation fold. For the language models, to limit the number of prompts to be scored, the calibration set of each task contained the validation positives, at most 200 drawn at random, and two randomly drawn validation negatives per positive: 109 positives and 218 negatives for CBBB, and 200 of the 210 positives and 400 negatives for LVH. The thresholds of the language models are therefore estimated from fewer recordings than those of the baselines and the comparison is not matched for calibration size.
 
-Before calibration, a 100-record/task validation pilot (50 positive, 50 negative) on a T4 GPU verified the scoring path, estimated run time, and showed that none of the three $\le 1.7$B models reached an area under the receiver operating characteristic curve (AUROC) of 0.70 on 12SL CBBB (maximum 0.63 for Qwen2.5-1.5B; 0.5B and 1.7B fell below chance and correlated more strongly with age than with QRS duration). Because a model that does not discriminate cannot show whether useful decisions survive a change of measurements, we added Qwen3-4B-Instruct-2507 before freezing the protocol; no pilot record entered test evaluation. After calibration, the entire configuration (models, commits, extractors, harmonisation, tasks, orders, control, shots, demonstrations, panel, system prompt with a rendered example, calibration identifiers, threshold and aggregation rules, numeric settings, data hashes and bootstrap count) was serialised and SHA-256 hashed (\texttt{\result{protocol-sha}...}; full value in the archived protocol file). The endpoints and contrasts lie outside this JSON configuration and were fixed in the analysis code committed to the public repository before the freeze (commit \texttt{539821c}). The code refuses to score or evaluate test fold~10 unless the stored hash matches. The hash proves exact configuration parity with the test evaluation, though not by itself the timestamp of the freeze, for which we rely on the run logs preceding the test scores.
+Before calibration, a pilot scored 100 validation records per task (50 positive, 50 negative) under every condition on a T4 GPU to check the scoring path and estimate run time. In the pilot no model with at most 1.7 billion parameters reached an AUROC of 0.70 for CBBB with 12SL (at most 0.63, Qwen2.5-1.5B); Qwen2.5-0.5B and SmolLM2-1.7B were below chance, and their scores correlated with age more than with QRS duration. A model that does not discriminate cannot show whether useful decisions survive a change of measurements so we added Qwen3-4B-Instruct-2507 before the freeze. This was the only change made after the pilot and the pilot records are not part of any reported test result.
+
+After calibration, everything that defines the test experiment was serialized and hashed with SHA-256: the model list and commits, extractors, harmonization, tasks, orders, control, shots, demonstrations, panel, system prompt with a rendered example, calibration identifiers, threshold and aggregation rules, numeric settings, data hashes and the number of bootstrap resamples. The endpoints and the three kinds of contrast are not part of this configuration.
+They were defined in the analysis code which was committed to the public repository before the freeze. The analysis code refuses to score or evaluate the test fold unless the current
+configuration reproduces the stored hash. The hash shows that the test fold was evaluated with exactly the stored configuration. It cannot by itself prove when the configuration was fixed. For this, we rely on the run records, in which the protocol file contains the freeze time and precedes the test scores.
 
 \subsection{Post hoc check with a model from another family}\label{sec:replication}
 
-Because three protocol models shared the Qwen family, we added one external-family model post hoc on the same test fold: Phi-4-mini-instruct (3.8B) \citep{phi4mini}, pinned in the notebook (outside the protocol hash) and evaluated with identical prompts, demonstrations, calibration subsets and threshold rule. Its \result{rep-ctr-n} contrasts form a separate post hoc Holm family (Supplementary Tables~S16--S18, S20), leaving the \result{ctr-n} pre-specified contrasts untouched. Because it was selected after test results were known on the same fold, it serves as a cross-family check rather than independent confirmatory replication.
+Three of the four protocol models belong to the same family. After the test results were known, we scored one further model from a different developer, Phi-4-mini-instruct \citep{phi4mini}, with 3.8 billion parameters. This model lies outside the frozen protocol. We loaded at one Hugging Face commit, pinned in the notebook. The scoring log shows no other candidate model, and its results are reported whatever they showed. The model received the
+frozen prompts, demonstrations, calibration and test recordings and numeric settings, and its thresholds were set on its own validation scores by the same rule. Its results are kept apart from those of the protocol models (Supplementary Tables~S16--S18 and S20): its \result{rep-ctr-n} contrasts form a separate family with their own Holm adjustment, computed with the same resampling as the pre-specified contrasts, and the \result{ctr-n} pre-specified contrasts are unchanged. Because the model was chosen after the test results were known and scored on the same test recordings, it is a check with a second model not an independent or confirmatory replication.
 
 \subsection{Endpoints}
 
-We evaluated discrimination (AUROC, average precision), thresholded metrics (balanced accuracy, macro-F1, sensitivity, specificity) and the primary robustness endpoint, the paired \emph{flip rate} across $n$ test recordings under fixed $\tau$:
+Discrimination was measured by the AUROC and the area under the precision--recall curve (computed as average precision) and thresholded decisions by balanced accuracy, macro-F1, sensitivity and specificity. The primary robustness endpoint
+is the paired \emph{flip rate}: for a fixed method and threshold $\tau$, the share of the $n$ test recordings whose decision changes,
 \begin{equation}
 \mathrm{FR} = \frac{1}{n}\sum_{i=1}^{n}
-\mathbf{1}\Bigl[\,\mathbf{1}[s_i^{\mathrm{ref}} \geq \tau] \neq \mathbf{1}[s_i^{\mathrm{shift}} \geq \tau]\,\Bigr].
+\mathbf{1}\Bigl[\,\mathbf{1}[s_i^{\mathrm{ref}} \geq \tau] \neq \mathbf{1}[s_i^{\mathrm{shift}} \geq \tau]\,\Bigr],
 \label{eq:flip}
 \end{equation}
-Three distribution-free relations guide interpretation. With negative-to-positive share $a$, positive-to-negative share $b$ ($\mathrm{FR} = a + b$), and positive-decision rates $\pi_{\mathrm{ref}}, \pi_{\mathrm{shift}}$:
+where $s_i^{\mathrm{ref}}$ and $s_i^{\mathrm{shift}}$ are the scores of recording $i$ measured by 12SL and by the shifted extractor and $\mathbf{1}[\cdot]$ is 1 if the condition holds and 0 otherwise. The flip rate is a share of recordings, not of patients.
+
+Three properties follow directly from this definition and guide its interpretation. Let $a$ be the share of recordings whose decision changes from negative to positive and $b$ the share whose decision changes from positive to negative so that $\mathrm{FR} = a + b$ and let $\pi_{\mathrm{ref}}$ and $\pi_{\mathrm{shift}}$ be the shares of positive decisions with the two extractors. First,
 \begin{equation}
-\mathrm{FR} = \bigl|\pi_{\mathrm{shift}} - \pi_{\mathrm{ref}}\bigr| + 2\min(a, b),
+\mathrm{FR} = \bigl|\pi_{\mathrm{shift}} - \pi_{\mathrm{ref}}\bigr| + 2\min(a, b).
 \label{eq:decomp}
 \end{equation}
-separating net operating-point shift from bidirectional disagreement; accuracy change is bounded by the flip rate,
+The flip rate is at least the change in the share of positive decisions. The remainder is disagreement in both directions which leaves this share unchanged. Second, the correctness of a decision can change only if the decision changes so the accuracies with the two extractors satisfy
 \begin{equation}
-\bigl|\mathrm{Acc}_{\mathrm{shift}} - \mathrm{Acc}_{\mathrm{ref}}\bigr| \leq \mathrm{FR};
+\bigl|\mathrm{Acc}_{\mathrm{shift}} - \mathrm{Acc}_{\mathrm{ref}}\bigr| \leq \mathrm{FR},
 \label{eq:accbound}
 \end{equation}
-and a flip requires score shift $|\delta_i| = |s_i^{\mathrm{shift}} - s_i^{\mathrm{ref}}|$ to reach the reference margin $|s_i^{\mathrm{ref}} - \tau|$, so for any $\varepsilon > 0$,
+with equality only if every flip turns a correct decision into a wrong one or every flip does the reverse. A flip
+rate is thus an upper bound on the change in accuracy. Third, a decision can flip only if the
+change in score, $\delta_i = s_i^{\mathrm{shift}} - s_i^{\mathrm{ref}}$, is at least as large as the distance of the reference score from the threshold. For every $\varepsilon > 0$,
 \begin{equation}
 \mathrm{FR} \;\leq\; \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\bigl[\,|\delta_i| \geq |s_i^{\mathrm{ref}} - \tau|\,\bigr]
 \;\leq\; \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\bigl[\,|s_i^{\mathrm{ref}} - \tau| \leq \varepsilon\,\bigr]
  + \frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\bigl[\,|\delta_i| > \varepsilon\,\bigr].
 \label{eq:margin}
 \end{equation}
-Order sensitivity compares canonical and reversed presentations within 12SL, each using its own validation threshold:
+A flip rate can therefore be high because many reference scores lie close to the threshold, because the change of extractor moves the scores far, or both. None of the three relations assumes anything about the distribution of the scores.
+
+We also report the change in AUROC, the mean absolute change in score and the numbers of correct decisions lost and gained (Supplementary Table~S13). Order sensitivity is the same quantity between canonical and reversed order within one extractor, each order with its own threshold,
 \begin{equation}
 \mathrm{FR}_{\mathrm{order}} = \frac{1}{n}\sum_{i=1}^{n}
 \mathbf{1}\Bigl[\,\mathbf{1}[s_i^{\mathrm{can}} \geq \tau^{\mathrm{can}}] \neq
 \mathbf{1}[s_i^{\mathrm{rev}} \geq \tau^{\mathrm{rev}}]\,\Bigr],
 \label{eq:orderflip}
 \end{equation}
-reported with the mean absolute change in $p_{\mathrm{yes}}$ and the Spearman correlation between orders, alongside the answer-letter swap control and (post hoc) a shared canonical-threshold order flip rate. The extractor and order flip rates are not the same intervention: the extractor flip rate applies one shared threshold to both members of a pair, whereas Equation~\ref{eq:orderflip} compares two presentations that each carry their own validation threshold (unless evaluated under our post hoc shared-threshold check). Because a constant predictor never flips, a low flip rate must always be read alongside discrimination, sensitivity and specificity. We use 12SL AUROC $\ge 0.70$ in at least one canonical configuration as a descriptive reporting convention for discrimination, and flip-rate plots fade configurations below 0.60; neither value is part of the frozen protocol or a threshold of clinical adequacy.
+reported with the mean absolute
+change in $p_{\mathrm{yes}}$ and the Spearman correlation between the two orders. The answer-letter swap gives the control flip rate. The two kinds of flip rate are not the same intervention. The extractor flip rate uses one threshold for both members of a pair, whereas the order and letter-swap flip rates compare two presentations that each have their own validation threshold.
+
+A method that gives the same decision for every recording never flips, so a low flip rate alone does not indicate robustness and must be read together with discrimination, sensitivity and specificity. In the text we say that a model discriminated a task when its AUROC with 12SL reached 0.70 in at least one canonical configuration and the flip-rate figure (Figure~\ref{fig:flips}) fades configurations whose AUROC with 12SL is below 0.60. Both values are reporting conventions neither is part of the frozen protocol or a threshold of clinical adequacy.
 
 \subsection{Statistical analysis}
 
-Point estimates are computed on the original test fold. Confidence intervals are 95\% percentile intervals from 2{,}000 patient-clustered bootstrap resamples \citep{Efron_1993}, reusing the exact same resamples across methods so paired differences remain consistent. Patients were drawn with replacement, keeping every recording of each drawn patient as many times as drawn; statistics were computed over recordings so the estimand is a share of recordings, omitting resamples in which a statistic is undefined (for example, an AUROC without positives). Main intervals condition on fixed validation thresholds $\tau$ (describing test-patient sampling under a once-calibrated deployment without threshold-estimation uncertainty, which we propagate separately in our post hoc two-stage bootstrap). A percentile interval collapses to a single point when zero test recordings flip, reflecting a limit of the method rather than certainty that the true flip rate is zero. Three paired contrast families on extractor flip rates were pre-specified: C1 (order average minus canonical), C2 (four-shot minus zero-shot, canonical) and C3 (order-averaged SLM minus 12SL logistic regression), totalling $4 \times 2 \times 3 \times 5 = \result{ctr-n}$ contrasts adjusted via Holm's procedure \citep{Holm_1979} on two-sided bootstrap $p$-values:
+Point estimates are computed on the original test fold. Confidence intervals are 95\% confidence intervals from 2{,}000 bootstrap resamples of patients (cluster bootstrap) \citep{Efron_1993}, reusing the same resamples for every method on the same records to ensure consistent paired differences. Patients were drawn with replacement and every recording of a drawn patient was retained as many times as the patient was drawn. Statistics were calculated over the recordings of a resample so the estimand is a proportion of recordings; resamples in which the statistic is undefined (i.e. an AUROC with no positives) were excluded. The intervals are conditional on the thresholds: they are the intervals for the sampling of test patients for thresholds that are held constant as in a deployment that has been calibrated once and do not include the uncertainty in the estimation of the thresholds on the validation data. A percentile interval will collapse to a single value when no test recording flips; that interval reflects the limits of the method rather than evidence.
+
+Three kinds of paired contrasts on the flip rate from 12SL to each other extractor were specified before the test run (C1), order aggregation versus canonical order(C2), four-shot versus zero-shot (canonical order) and C3, the aggregated language model versus logistic regression trained on 12SL. For four models, two tasks and three changes of extractor with C1 and C3 for zero-shot and four-shot prompts and C2 once, this gives $4 \times 2 \times 3 \times 5 = \result{ctr-n}$ contrasts which form one family for the adjustment. Each contrast is a difference of two flip rates on the same recordings, $\Delta = \mathrm{FR}_{a} - \mathrm{FR}_{b}$. Its interval
+is an unadjusted 95\% interval. Two-sided bootstrap $p$-values were estimated as
 \begin{equation}
 p = \min\!\left(1,\; \frac{2\,(c + 1)}{B + 1}\right),
 \label{eq:pboot}
 \end{equation}
-where $c$ is the smaller of the numbers of resamples with $\Delta \le 0$ and $\Delta \ge 0$. This is a percentile-bootstrap approximation rather than an exact test. Because $B = 2{,}000$ has a minimum attainable $p$-value of $\approx 0.001$ (exceeding $0.05 / 120$), contrast $p$-values were recomputed post hoc at $B' = \result{ctr-nbootp}$ while retaining all pre-specified 2{,}000-resample intervals; interpretation therefore prioritises effect sizes and intervals. Sensitivity analyses excluded uncertain LVH positives (pre-specified) and evaluated fixed \result{fs-spec}\% validation specificity thresholds (post hoc).
+where $B$ is the number of resamples and $c$ the smaller of the numbers of resamples in which $\Delta$ is at or below and at or above zero, and adjusted with Holm's procedure \citep{Holm_1979} across all \result{ctr-n} contrasts. This $p$-value is a
+percentile-bootstrap approximation. The 2{,}000 resamples fixed in the protocol are too few for this adjustment: the smallest attainable $p$-value, about 0.001, exceeds 0.05 once it is multiplied by the number of contrasts. After the test run we therefore computed the $p$-values of the contrasts, and only these, from \result{ctr-nbootp} patient-level resamples, a post hoc change to the frozen protocol (Section~\ref{sec:deviations}). Every interval still comes from the pre-specified 2{,}000 resamples, and the interpretation rests mainly on the effect sizes and intervals. Discrimination and extractor flips were recomputed without uncertain positives as a sensitivity analysis. A second sensitivity analysis with thresholds at a fixed specificity instead of Youden's $J$ was added after the test run and is exploratory.
 
-\subsection{Exploratory analyses and post hoc zero-GPU audits}\label{sec:explo}
+\subsection{Exploratory analyses of the flips}\label{sec:explo}
 
-All analyses in this subsection were added post hoc from archived scores and released PTB-XL+ tables without re-scoring any model. First, we decomposed flips via Equation~\ref{eq:decomp} into directional shares $a$ and $b$, net positive-rate shift $|\pi_{\mathrm{shift}} - \pi_{\mathrm{ref}}|$ and bidirectional remainder $2\min(a,b)$, and computed a transductive test-fold matched positive-rate diagnostic,
+After a review of the completed manuscript, we added six analyses of the saved scores and one of the released measurements. No model was scored again. All were chosen with the test results known.
+
+\textbf{Parts of the flip rate.} For each method and change of extractor we report the two directional shares $a$ and $b$, the change in the share of positive decisions and the remainder $2\min(a, b)$ of Equation~\ref{eq:decomp}.
+
+\textbf{Matched positive rate.} To see how much disagreement remains when the share of positive decisions is kept, we placed a second threshold on the shifted scores of the test fold,
 \begin{equation}
 \tau' = \arg\min_{u \in U}\;
 \Bigl|\,\textstyle\sum_{i}\mathbf{1}[s_i^{\mathrm{shift}} \geq u] - \sum_{i}\mathbf{1}[s_i^{\mathrm{ref}} \geq \tau]\,\Bigr|,
 \label{eq:matched}
 \end{equation}
-over distinct shifted scores $U$ plus one value above all of them (taking the highest minimiser on a tie, without labels). Because $\tau'$ is fitted on the test scores it evaluates, it is a transductive diagnostic rather than a deployable rule, does not causally partition offset from ranking error, and holds $\tau'$ fixed in its CI. We also evaluated score margins (Equation~\ref{eq:margin}) on the logit scale $d$ for language models, logit-probability scale for trained baselines and raw rule score for rules (reporting flips by fifths of distance from $\tau$), stratified flips by reference label (since prevalence is 5--10\%) and changed panel missingness, ran a null-centred studentised bootstrap-$t$ check ($B' = \result{ctr-nbootp}$, where contrasts with zero standard error receive no $p$-value and count as not rejected; Supplementary Methods), and audited PTB-XL+ ECGDeli source columns, per-lead durations and amplitude signs on all paired recordings without labels (Supplementary Tables~S21--S29).
+where $U$ contains the distinct shifted scores and one value above all of them and the highest minimizer is taken when there are several. No labels are used. The \emph{matched flip rate} is Equation~\ref{eq:flip} with $\tau'$ for the shifted scores and $\tau$ for the reference scores. Because $\tau'$ is fitted on the test scores that it then describes. This rate is a transductive diagnostic. It is not a rule that could be applied before target recordings are available and it does not divide the flip rate causally into an offset and a change in ranking. Its interval holds $\tau'$ fixed.
 
-Second, to stress-test remaining methodological confounders and clinical mechanisms on CPU without GPU compute (\texttt{scripts/phase\_audit\_zero\_gpu.py}, scikit-learn~1.9.0; Supplementary Methods and Supplementary Tables~S32--S38), we ran five additional post hoc audits.
-(i)~\textbf{Equalised baselines} re-fitted and calibrated LR and HGB on prompt-rounded inputs (1~bpm, 1~ms, 0.01~mV) and the exact 327/600 SLM calibration subsets.
-(ii)~\textbf{Two-stage unconditional bootstrap} ($B = 2{,}000$) jointly resampled validation calibration patients (re-estimating $\hat{\tau}^*$) and test patients to propagate threshold-estimation variance into flip-rate CIs and paired canonical SLM-minus-LR contrasts.
-(iii)~\textbf{Inductive validation-only recalibration} fitted $\tau'_{\mathrm{ind}}$ by Equation~\ref{eq:matched} on unlabelled validation shifted scores and applied $\tau'_{\mathrm{ind}}$ unchanged to test fold~10 without test leakage (strictly label-free on all 2{,}183 validation recordings for baselines, and shifted-label-free on the existing label-stratified 1:2 case-control calibration subsets of 327 CBBB and 600 LVH recordings at 33.3\% positive rate for language models).
-(iv)~\textbf{Format-mass stratification and calibration diagnostics} stratified Qwen3-4B zero-shot flips by canonical 12SL answer-letter mass $m_{AB}$ ($\ge 0.8$, $0.5$--$0.8$, $<0.5$), alongside threshold-free 12SL--Uni-G Spearman/Kendall rank correlations, Brier score, 10-bin expected calibration error (ECE), recording-level paired McNemar exact tests (paired with patient-clustered $\Delta$Acc CIs) and shared-threshold order flips.
-(v)~\textbf{Rhythm cross-tabulation} tested enrichment of PTB-XL rhythm SCP codes among the 211 test recordings with changed 12SL-to-Uni-G missingness via recording-level two-sided Fisher's exact tests alongside a $2 \times 2$ flip stratification by missingness change and atrial fibrillation, atrial flutter or paced rhythm.
+\textbf{Score margins.} We evaluated Equation~\ref{eq:margin} on the scale of the score $d$ for the language models on the logit of the predicted probability for the trained baselines and on the rule's own score. We report the share of recordings whose change in score is at least the distance of the reference score from the threshold (the middle term of Equation~\ref{eq:margin}) and the flip rate in fifths of the test recordings ordered by this distance.
 
-\subsection{Pre-specified protocol, post hoc boundary and implementation}\label{sec:deviations}
+\textbf{Flips by reference label.} Because only about 5\% (CBBB) and 10\% (LVH) of the test recordings are positive. We also report the flip rate among positive and among negative recordings, with the changes in sensitivity, specificity and accuracy.
 
-All pre-specified scores, thresholds, point estimates and 2{,}000-resample CIs remained untouched after protocol freeze. Post hoc additions (marked throughout) comprise $B' = \result{ctr-nbootp}$ contrast $p$-values (with original 2{,}000-resample $p$-values kept in the released contrast table), logit-scale order averaging (Supplementary Table~S14), Phi-4-mini in its own 30-contrast family (Supplementary Tables~S16--S18, S20), fixed-specificity thresholds (Supplementary Table~S19), flip/margin/bootstrap-$t$/ECGDeli-definition/tie audits (Supplementary Tables~S21--S29) and the five zero-GPU hardening audits (Supplementary Tables~S32--S38). A prior double-rounding error in one supplementary table was also resolved without altering any underlying estimate.
+\textbf{Flips by change of missingness.} A change of extractor can also change which items are written as ``not available''. We report the flip rate separately for the test recordings in which the set of missing panel items differs between the two extractors and for the others.
 
-LLM scoring ran in one Jupyter notebook on Google Colab with one NVIDIA L4 GPU (Python 3.13, PyTorch 2.14.1, Transformers 5.24.1); main baselines and statistics ran on CPU from cached scores (Python 3.12, scikit-learn 1.10.0), and the zero-GPU addendum ran under scikit-learn 1.9.0. All LLM, clinical-rule and logistic-regression results were bit-for-bit identical across environments; gradient boosting varies slightly across scikit-learn versions due to early-stopping splits without affecting any contrast or conclusion (Supplementary Methods). Analysis code was drafted with generative AI assistance and verified by the authors (see Generative AI Statement).
+\textbf{Bootstrap-$t$ check of the contrasts.} The percentile-bootstrap $p$-value of Equation~\ref{eq:pboot} is not studentized, so we computed a second $p$-value for every contrast from a null-centred bootstrap-$t$ \citep{Efron_1993}. Each of \result{ctr-nbootp} patient-level resamples is studentized with its own cluster-robust standard error over patients and the $p$-value is the share of resamples whose absolute $t$ statistic is at least the observed one. A contrast with a zero standard error receives no $p$-value and counts as not rejected in the Holm adjustment which was applied within each family. The estimator is given in the Supplementary Methods.
+
+\textbf{Measurement definitions.} Using the feature description and the values released with PTB-XL+, we compared the source column of every panel item across extractors, the global durations of ECGDeli with its own per-lead durations  and the signs of the wave amplitudes (Supplementary Tables~S25--S27), on all paired recordings and without labels.
+
+\subsection{Pre-specified protocol and post hoc analyses}\label{sec:deviations}
+
+The models, prompts, thresholds and test configuration were fixed by the protocol hash, and the endpoints and contrasts C1--C3 by the analysis code committed before the freeze (Section~\ref{sec:freeze}). The following analyses were
+added after the test results of the protocol models were known. 
+
+\begin{itemize}
+  \item \textbf{More resamples for the contrast $p$-values} (\result{ctr-nbootp} instead of 2{,}000); the $p$-values
+  from 2{,}000 resamples are kept in the released table of contrasts.
+  \item \textbf{Logit-scale order average} (Supplementary Table~S14); no contrast uses it.
+  \item \textbf{Phi-4-mini} (Section~\ref{sec:replication}; Supplementary Tables~S16--S18 and S20), with its own family
+  of contrasts.
+  \item \textbf{Thresholds at a fixed specificity} (Supplementary Table~S19).
+  \item \textbf{Analyses of the flips}: parts of the flip rate, matched positive rate, score margins, and flips by
+  reference label and by change of missingness (Section~\ref{sec:explo}; Supplementary Tables~S21--S23 and S28).
+  \item \textbf{Bootstrap-$t$ $p$-values} for the same contrasts (Supplementary Tables~S12, S18 and S24); the
+  significance marks still follow the percentile $p$-values.
+  \item \textbf{Comparison of measurement definitions} for ECGDeli (Supplementary Tables~S25--S27) and an audit of
+  ties in the threshold rule (Supplementary Table~S29).
+\end{itemize}
+All of these are exploratory and are marked as post hoc wherever they are used. A rounding error in one supplementary table was also corrected: its flip rates had been rounded twice and could differ by 0.1 from the main table; no estimate changed.
+
+\subsection{Implementation}
+
+We did all our experiments in one Jupyter notebook that downloads and verifies the data, runs every stage and writes all tables and figures. Language model scoring was run on Google Colab with one NVIDIA L4 GPU (Python 3.13, PyTorch 2.14.1, Transformers 5.24.1). The baselines, the evaluation and the statistics were then run from the cached scores with the same notebook on a CPU (Python 3.12, scikit-learn 1.10.0); the frozen protocol hash was verified again before this evaluation. All results of the four protocol models, the clinical rules and logistic regression were identical in the two environments; Phi-4-mini was evaluated only in the second. The gradient-boosting baseline depends on the scikit-learn version which affects no contrast or conclusion. The analysis code was written with the assistance of a generative AI tool and checked by the authors.
 
 %======================================================================================================================
 \section{Results}
 
-All results of the protocol models come from a single evaluation of the test fold (Section~\ref{sec:freeze}); the
-model added post hoc is reported separately. The text gives point estimates; the tables give 95\% confidence intervals (CIs).
+All results of the protocol models come from a single evaluation of the test fold (Section~\ref{sec:freeze}). The model added post hoc is reported separately. The text gives point estimates; the tables give 95\% confidence intervals (CIs).
 
 \subsection{Cohort and agreement between extractors}
 
@@ -323,25 +481,16 @@ The paired cohort contained \grp{\result{cohort|train|records}}, \grp{\result{co
 The test fold contained \result{cohort|test|CBBB_pos} CBBB and \result{cohort|test|LVH_pos} LVH positives, of which
 \result{cohort|test|CBBB_uncertain} and \result{cohort|test|LVH_uncertain}, respectively, were uncertain.
 
-Agreement was computed on all paired recordings, without labels; bias and 95\% limits of agreement (mean $\pm$ 1.96
-standard deviations of the differences) are descriptive and do not model repeated recordings of a patient
+Agreement was computed on all paired recordings, without labels; bias and 95\% limits of agreement (mean $\pm$ 1.96 standard deviations of the differences) are descriptive and do not model repeated recordings of a patient
 \citep{Bland_1986}. Uni-G agreed closely with 12SL (Figure~\ref{fig:ba}; Supplementary Table~S9). Its QRS duration differed from that of
 12SL by \result{agree|12sl->unig|qrs|bias}~ms on average (95\% limits of agreement
-\result{agree|12sl->unig|qrs|loa}~ms), and the criterion QRS $\geq 120$~ms was met with one program but not the other
-in \result{cut|12sl->unig|qrs120|disc}\% of recordings (Supplementary Table~S10). The mean differences between ECGDeli
-and 12SL were \result{agree|12sl->ecgdeli|qrs|bias}~ms for QRS duration, \result{agree|12sl->ecgdeli|pr|bias}~ms for
-the PR interval and \result{agree|12sl->ecgdeli|sokolow|bias}~mV for the Sokolow--Lyon voltage. With ECGDeli,
-\result{cut|12sl->ecgdeli|qrs120|pos2}\% of recordings had a QRS duration of 120~ms or more, against
-\result{cut|12sl->ecgdeli|qrs120|pos1}\% with 12SL. Quantile mapping removed the mean differences (QRS
-\result{agree|12sl->ecgdeli_qm|qrs|bias}~ms, Sokolow--Lyon \result{agree|12sl->ecgdeli_qm|sokolow|bias}~mV) but not
-the disagreement on individual recordings. The limits of agreement remained wide (QRS
-\result{agree|12sl->ecgdeli_qm|qrs|loa}~ms; Sokolow--Lyon \result{agree|12sl->ecgdeli_qm|sokolow|loa}~mV, wider than
-before mapping), and the QRS criterion still differed from 12SL in \result{cut|12sl->ecgdeli_qm|qrs120|disc}\% of
-recordings. Figure~\ref{fig:dist} shows the effect on the distributions. The wider limits for the Sokolow--Lyon voltage come from the right precordial leads: the S amplitude in V1 of ECGDeli was almost uncorrelated with that of 12SL (Pearson $r$ = \result{agree|12sl->ecgdeli|s_v1|r}, against \result{agree|12sl->unig|s_v1|r} for Uni-G) and predominantly positive (83.4\%) where 12SL is predominantly negative (83.4\%; Supplementary Table~S27). Applying monotone quantile mapping to the raw signed \texttt{S\_Amp\_V1} column before taking absolute depths therefore inverted its correlation with 12SL from $+0.11$ to $-0.08$ (producing the inflated 1.47~mV depth in Figure~\ref{fig:example}B) and lowered Sokolow--Lyon correlation from \result{agree|12sl->ecgdeli|sokolow|r} to \result{agree|12sl->ecgdeli_qm|sokolow|r} (Supplementary Table~S9); a post hoc CPU check applying quantile mapping after taking absolute depths avoided sign inversion ($r = +0.12$ for V1 S-wave depth; Sokolow--Lyon $r = 0.66$), though agreement still remained below raw ECGDeli ($0.77$).
+\result{agree|12sl->unig|qrs|loa}~ms) and the criterion QRS $\geq 120$~ms was met with one program but not the other in \result{cut|12sl->unig|qrs120|disc}\% of recordings (Supplementary Table~S10). The mean differences between ECGDeli and 12SL were \result{agree|12sl->ecgdeli|qrs|bias}~ms for QRS duration, \result{agree|12sl->ecgdeli|pr|bias}~ms for the PR interval and \result{agree|12sl->ecgdeli|sokolow|bias}~mV for the Sokolow--Lyon voltage. With ECGDeli, \result{cut|12sl->ecgdeli|qrs120|pos2}\% of recordings had a QRS duration of 120~ms or more against
+\result{cut|12sl->ecgdeli|qrs120|pos1}\% with 12SL. Quantile mapping removed the mean differences (QRS \result{agree|12sl->ecgdeli_qm|qrs|bias}~ms, Sokolow--Lyon \result{agree|12sl->ecgdeli_qm|sokolow|bias}~mV) but not the disagreement on individual recordings. The limits of agreement remained wide (QRS \result{agree|12sl->ecgdeli_qm|qrs|loa}~ms; Sokolow--Lyon \result{agree|12sl->ecgdeli_qm|sokolow|loa}~mV, wider than before mapping) and the QRS criterion still differed from 12SL in \result{cut|12sl->ecgdeli_qm|qrs120|disc}\% of recordings. Figure~\ref{fig:dist} shows the effect on the distributions. The wider limits for the Sokolow--Lyon voltage come from
+the right precordial leads: the S amplitude in V1 of ECGDeli was almost uncorrelated with that of 12SL (Pearson $r$ = \result{agree|12sl->ecgdeli|s_v1|r}, against \result{agree|12sl->unig|s_v1|r} for Uni-G), and the correlation of the Sokolow--Lyon voltage with 12SL fell from \result{agree|12sl->ecgdeli|sokolow|r} to \result{agree|12sl->ecgdeli_qm|sokolow|r} after mapping (Supplementary Table~S9).
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Paired cohort by partition. Uncertain positives: all statements with a likelihood below 100.}
+\caption{Paired cohort by partition.}
 \label{tab:cohort}
 \vspace{3pt}
 \tabin{cohort.tex}
@@ -350,45 +499,27 @@ recordings. Figure~\ref{fig:dist} shows the effect on the distributions. The wid
 \begin{figure}[t]
 \centering
 \figin{Figure_3.png}
-\caption{Agreement with 12SL (Bland--Altman; colour, recordings per bin). Statistics use all paired recordings; axes
-show the central 99\% (0.5th--99.5th percentiles). Coloured line, bias; dashed, 95\% limits of agreement; grey, zero.}
+\caption{Agreement with 12SL (Bland--Altman; colour, recordings per bin). Statistics use all paired recordings. Axes show the central 99\%. Coloured line, bias; dashed, 95\% limits of agreement; grey, zero.}
 \label{fig:ba}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \figin{Figure_4.png}
-\caption{Distributions for 12SL, raw ECGDeli and harmonised ECGDeli (dashed); dotted lines, clinical cut-offs.}
+\caption{Distributions for 12SL, raw ECGDeli and harmonized ECGDeli (dashed); dotted lines, clinical cut-offs.}
 \label{fig:dist}
 \end{figure}
 
 \subsection{Discrimination}
 
-With 12SL measurements, the clinical rule and the trained baselines discriminated both conditions well, with AUROCs
-of \result{CBBB|HGB@12sl|12sl|auroc-pt}--\result{CBBB|LR@12sl|12sl|auroc-pt} for CBBB and
-\result{LVH|Rule|12sl|auroc-pt}--\result{LVH|HGB@12sl|12sl|auroc-pt} for LVH (Table~\ref{tab:auroc};
-Supplementary Figure~S1). Among the four protocol models, only Qwen3-4B discriminated both tasks by the criterion of
-an AUROC of at least 0.70 with 12SL: zero-shot for CBBB
-(AUROC \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl|auroc-pt}) and four-shot for LVH
-(\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt}, similar to the clinical rule). Qwen2.5-1.5B reached
-\result{LVH|LLM:Qwen2.5-1.5B-Instruct:k4:canonical|12sl|auroc-pt} for LVH with four shots but not more than
-\result{CBBB|LLM:Qwen2.5-1.5B-Instruct:k0:canonical|12sl|auroc-pt} for CBBB. With 12SL, every configuration of Qwen2.5-0.5B and
-SmolLM2-1.7B in Table~\ref{tab:auroc} had an AUROC below 0.5; these models ranked positives below negatives, and their scores were more strongly
-correlated with age or with the number of missing items than with the key measurement of the task
-(Supplementary Table~S7). With four demonstrations, the CBBB AUROC of Qwen3-4B fell to
-\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt}, and its scores were more strongly correlated with the Sokolow--Lyon voltage than with the
-QRS duration (Supplementary Table~S7). The two positive CBBB demonstrations had the longer QRS durations but were also the two oldest patients, and one
-had the highest Sokolow--Lyon voltage (Supplementary Table~S15), so age or voltage may have been taken for the
-separating feature.
-Averaging over the two orders changed the AUROC of Qwen3-4B only slightly.
+With 12SL measurements, the clinical rule and the trained baselines discriminated both conditions well, with AUROCs of \result{CBBB|HGB@12sl|12sl|auroc-pt}--\result{CBBB|LR@12sl|12sl|auroc-pt} for CBBB and \result{LVH|Rule|12sl|auroc-pt}--\result{LVH|HGB@12sl|12sl|auroc-pt} for LVH (Table~\ref{tab:auroc}; Supplementary Figure~S1). Among the four protocol models, only Qwen3-4B discriminated both tasks by the criterion of an AUROC of at least 0.70 with 12SL: zero-shot for CBBB (AUROC \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl|auroc-pt}) and four-shot for LVH (\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt}, similar to the clinical rule). Qwen2.5-1.5B reached \result{LVH|LLM:Qwen2.5-1.5B-Instruct:k4:canonical|12sl|auroc-pt} for LVH with four shots but not more than \result{CBBB|LLM:Qwen2.5-1.5B-Instruct:k0:canonical|12sl|auroc-pt} for CBBB. With 12SL, every configuration of Qwen2.5-0.5B and SmolLM2-1.7B in Table~\ref{tab:auroc} had an AUROC below 0.5; these models ranked positives below negatives. Their scores were more strongly correlated with age or with the number of missing items than with the key measurement of the task (Supplementary Table~S7). With four demonstrations, the CBBB AUROC of Qwen3-4B fell to \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|auroc-pt} and its scores were more strongly correlated with the Sokolow--Lyon voltage than with the QRS duration (Supplementary Table~S7). The two positive CBBB demonstrations had the longer QRS durations but were also the two oldest patients, and one had the highest Sokolow--Lyon voltage (Supplementary Table~S15). Averaging over the two orders changed the AUROC of Qwen3-4B only slightly.
 
-Replacing 12SL by Uni-G changed the AUROC of the baselines and of Qwen3-4B by at most 0.02 in Table~\ref{tab:auroc}
-(0.021 including reversed order, Supplementary Table~S4). Raw ECGDeli measurements
+Replacing 12SL by Uni-G changed the AUROC of the baselines and of Qwen3-4B by at most 0.02. Raw ECGDeli measurements
 reduced the CBBB AUROC of gradient boosting to \result{CBBB|HGB@12sl|ecgdeli|auroc-pt} and of zero-shot Qwen3-4B to
-\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|ecgdeli|auroc-pt}, whereas the clinical rule kept an AUROC of
+\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|ecgdeli|auroc-pt} whereas the clinical rule kept an AUROC of
 \result{CBBB|Rule|ecgdeli|auroc-pt}: its score is the QRS duration itself, whose ranking survives a systematic
-offset. Harmonisation restored the CBBB AUROC of zero-shot Qwen3-4B
-(\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|ecgdeli_qm|auroc-pt}). For LVH, the harmonised measurements discriminated less well
+offset. Harmonization restored the CBBB AUROC of zero-shot Qwen3-4B
+(\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|ecgdeli_qm|auroc-pt}). For LVH, the harmonized measurements discriminated less well
 than the raw ECGDeli measurements for the clinical rule (\result{LVH|Rule|ecgdeli_qm|auroc-pt} against
 \result{LVH|Rule|ecgdeli|auroc-pt}) and for four-shot Qwen3-4B (\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|ecgdeli_qm|auroc-pt}
 against \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|ecgdeli|auroc-pt}), while the trained baselines were unaffected.
@@ -398,8 +529,8 @@ against \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|ecgdeli|auroc-pt}), 
 \caption{Test-fold AUROC (95\% CI) for CBBB (A) and LVH (B). ECGDeli-h, harmonised ECGDeli; order-avg., mean over the
 two orders.}
 \label{tab:auroc}
-\vspace{3pt}
-\adjustbox{max width=\textwidth}{\tabin{auroc_combined.tex}}
+\vspace{4pt}\textbf{(A) CBBB}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{auroc_CBBB.tex}}\\[6pt]
+\textbf{(B) LVH}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{auroc_LVH.tex}}
 \end{table}
 
 \subsection{Decision flips under a change of extractor}
@@ -410,33 +541,17 @@ the clinical rule, logistic regression and gradient boosting, and \result{LVH|Ru
 \result{LVH|LR@12sl|12sl->unig|flip-pt}\% and \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% of their LVH decisions
 (Table~\ref{tab:flips}, Figure~\ref{fig:flips}). Qwen3-4B flipped more: \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\%
 of its zero-shot CBBB decisions and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\% of its four-shot LVH decisions,
-the configurations in which it discriminated best. Four-shot Qwen2.5-1.5B, which also reached an AUROC of 0.70
-for LVH, flipped \result{LVH|LLM:Qwen2.5-1.5B-Instruct:k4:canonical|12sl->unig|flip-pt}\%; for this configuration two
-validation thresholds tied (Supplementary Table~S29). These comparisons of
-canonical-order configurations with the baselines are descriptive; the pre-specified comparison with logistic
-regression (C3, below) uses the order-averaged model.
+the configurations in which it discriminated best. Four-shot Qwen2.5-1.5B which also reached an AUROC of 0.70 for LVH, flipped \result{LVH|LLM:Qwen2.5-1.5B-Instruct:k4:canonical|12sl->unig|flip-pt}\%. For this configuration two validation thresholds tied (Supplementary Table~S29). These comparisons of canonical-order configurations with the baselines are descriptive. The pre-specified comparison with logistic regression (C3, below) uses the order-averaged model.
 
-The flips were not balanced between correct decisions lost and gained (Supplementary Table~S13). After the change to
-Uni-G, four-shot Qwen3-4B lost \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|lost} correct LVH decisions and gained
+The flips were not balanced between correct decisions lost and gained (Supplementary Table~S13). After the change to Uni-G, four-shot Qwen3-4B lost \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|lost} correct LVH decisions and gained
 \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|gained}:
-its sensitivity rose from \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|sens-pt} to \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|unig|sens-pt} and
-its specificity fell from \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|spec-pt} to \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|unig|spec-pt}.
-Zero-shot Qwen3-4B moved the other way for CBBB and gained more correct decisions
-(\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|gained}) than it lost (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|lost}). In
-both cases the AUROC changed by less than 0.01 (\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|dauc-pt} and
-\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|dauc-pt}), so the change of extractor moved many scores across a fixed
-threshold while the overall quality of the ranking, as the AUROC summarises it, stayed the same. The net
-change in correct decisions was smaller than the number of flips in both cases and had opposite signs, as
-Equation~\ref{eq:accbound} allows: a flip rate measures how many results change, not how much accuracy is lost.
+its sensitivity rose from \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|sens-pt} to \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|unig|sens-pt} and its specificity fell from \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl|spec-pt} to \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|unig|spec-pt}. Zero-shot Qwen3-4B moved the other way for CBBB and gained more correct decisions than it lost. In both cases, the AUROC changed by less than 0.01 so the change of extractor moved many scores across a fixed threshold while the overall quality of the ranking as the AUROC summarizes it, stayed the same. The net change in correct decisions was smaller than the number of flips in both cases and had opposite signs, as Equation~\ref{eq:accbound} allows. A flip rate measures how many results change, not how much accuracy is lost.
 
-Raw ECGDeli measurements flipped most CBBB decisions of the baselines (\result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% for
-the rule, \result{CBBB|LR@12sl|12sl->ecgdeli|flip-pt}\% for logistic regression), because almost every recording
-exceeded the QRS cut-off with ECGDeli, although the AUROC of the rule and of logistic regression was still
-\result{CBBB|Rule|ecgdeli|auroc-pt} and \result{CBBB|LR@12sl|ecgdeli|auroc-pt}. Zero-shot Qwen3-4B flipped fewer
-CBBB decisions (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli|flip-pt}\%), but with an AUROC of
+Raw ECGDeli measurements flipped most CBBB decisions of the baselines (\result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% for the rule \result{CBBB|LR@12sl|12sl->ecgdeli|flip-pt}\% for logistic regression), because almost every recording exceeded the QRS cut-off with ECGDeli, although the AUROC of the rule and of logistic regression was still \result{CBBB|Rule|ecgdeli|auroc-pt} and \result{CBBB|LR@12sl|ecgdeli|auroc-pt}. Zero-shot Qwen3-4B flipped fewer
+CBBB decisions (\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli|flip-pt}\%) but with an AUROC of
 \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|ecgdeli|auroc-pt} on ECGDeli its decisions carried little information. For LVH, raw
 ECGDeli flipped \result{LVH|LR@12sl|12sl->ecgdeli|flip-pt}\% of the decisions of logistic regression and
-\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->ecgdeli|flip-pt}\% of those of four-shot Qwen3-4B. After harmonisation, the
+\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->ecgdeli|flip-pt}\% of those of four-shot Qwen3-4B. After harmonization, the
 baselines flipped \result{CBBB|HGB@12sl|12sl->ecgdeli_qm|flip-pt}--\result{CBBB|LR@12sl|12sl->ecgdeli_qm|flip-pt}\%
 of CBBB decisions and zero-shot Qwen3-4B \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli_qm|flip-pt}\%; for LVH the
 baselines flipped \result{LVH|HGB@12sl|12sl->ecgdeli_qm|flip-pt}--\result{LVH|Rule|12sl->ecgdeli_qm|flip-pt}\% and
@@ -444,23 +559,16 @@ four-shot Qwen3-4B \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->ecg
 
 With raw ECGDeli the direction of the flips depended on the task. For CBBB, nearly all flips of the clinical rule were
 correct decisions that became wrong (\grp{\result{CBBB|Rule|12sl->ecgdeli|lost}} against
-\result{CBBB|Rule|12sl->ecgdeli|gained}), because almost every recording was called positive. For LVH, more decisions of
-the rule became correct (\result{LVH|Rule|12sl->ecgdeli|gained}) than wrong (\result{LVH|Rule|12sl->ecgdeli|lost}), and
-yet its sensitivity fell from \result{LVH|Rule|12sl|sens-pt} to \result{LVH|Rule|ecgdeli|sens-pt}: the lower ECGDeli
-voltages turned positive calls into negative ones, which are usually correct at a prevalence of about 10\%. A flip
-rate therefore has to be read together with sensitivity and specificity (Supplementary Tables~S4 and S5).
+\result{CBBB|Rule|12sl->ecgdeli|gained}) because almost every recording was called positive. For LVH, more decisions of the rule became correct (\result{LVH|Rule|12sl->ecgdeli|gained}) than wrong (\result{LVH|Rule|12sl->ecgdeli|lost}) and yet its sensitivity fell from \result{LVH|Rule|12sl|sens-pt} to \result{LVH|Rule|ecgdeli|sens-pt}: the lower ECGDeli voltages turned positive calls into negative ones which are usually correct at a prevalence of about 10\%. Therefore, a flip rate has to be read together with sensitivity and specificity (Supplementary Tables~S4 and S5).
 
-Configurations of the models that did not discriminate could have flip rates close to zero, for example zero-shot
-Qwen2.5-0.5B for CBBB (\result{CBBB|LLM:Qwen2.5-0.5B-Instruct:k0:canonical|12sl->ecgdeli|flip-pt}\% to raw ECGDeli),
-because they gave nearly the same decision for every recording (Supplementary Tables~S4 and S5).
+Configurations of the models that did not discriminate could have flip rates close to zero. For example, zero-shot Qwen2.5-0.5B for CBBB (\result{CBBB|LLM:Qwen2.5-0.5B-Instruct:k0:canonical|12sl->ecgdeli|flip-pt}\% to raw ECGDeli) because they gave nearly the same decision for every recording (Supplementary Tables~S4 and S5).
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Paired flip rate from 12SL (\%, 95\% CI) for CBBB (A) and LVH (B); [0.0, 0.0] means that no recording
-flipped.}
+\caption{Paired flip rate from 12SL (\%, 95\% CI) for CBBB (A) and LVH (B); [0.0, 0.0]}
 \label{tab:flips}
-\vspace{3pt}
-\adjustbox{max width=\textwidth}{\tabin{flips_combined.tex}}
+\vspace{4pt}\textbf{(A) CBBB}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{flips_CBBB.tex}}\\[6pt]
+\textbf{(B) LVH}\\[2pt]\adjustbox{max width=\textwidth}{\tabin{flips_LVH.tex}}
 \end{table}
 
 \begin{figure}[t]
@@ -473,13 +581,8 @@ flipped.}
 \subsection{Order sensitivity and the answer-letter control}
 
 Reversing the order of the 18 items flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl|orderflip-pt}\% of the zero-shot CBBB
-decisions of Qwen3-4B with 12SL measurements, against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl (A/B swap control)|orderflip-pt}\%
-under the answer-letter swap (Table~\ref{tab:order}). The mean change in $p_{\mathrm{yes}}$ was small
-(\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl|orderdp}) only because almost all zero-shot CBBB probabilities were close to zero; on
-the scale of $d$ the two orders agreed only moderately, and both thresholds lay in the dense part of the score
-distribution (Figure~\ref{fig:order}). With four shots, order flips fell to
-\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4|12sl|orderflip-pt}\% for CBBB and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4|12sl|orderflip-pt}\% for LVH, against
-\result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4|12sl (A/B swap control)|orderflip-pt}\% and
+decisions of Qwen3-4B with 12SL measurements against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0|12sl (A/B swap control)|orderflip-pt}\%
+under the answer-letter swap (Table~\ref{tab:order}). The mean change in $p_{\mathrm{yes}}$ was small only because almost all zero-shot CBBB probabilities were close to zero; on the scale of $d$ the two orders agreed only moderately, and both thresholds lay in the dense part of the score distribution (Figure~\ref{fig:order}). With four shots, order flips fell to \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4|12sl|orderflip-pt}\% for CBBB and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4|12sl|orderflip-pt}\% for LVH against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k4|12sl (A/B swap control)|orderflip-pt}\% and
 \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4|12sl (A/B swap control)|orderflip-pt}\% under the swap. For Qwen3-4B, reversing the order flipped
 more decisions than swapping the letters in both tasks and both prompt conditions. For the models that did not
 discriminate, the two perturbations flipped between \result{CBBB|LLM:Qwen2.5-0.5B-Instruct:k0|12sl|orderflip-pt}\% and
@@ -513,31 +616,23 @@ thresholds; points in the upper-left and lower-right quadrants change their deci
 
 Of the \result{ctr-n} pre-specified contrasts, \result{ctr-ci} had an unadjusted 95\% interval that excluded zero
 (Supplementary Table~S12). With the $p$-values from the \result{ctr-nbootp} post hoc resamples, \result{ctr-sig} had a Holm-adjusted $p < 0.05$;
-with the 2{,}000 resamples of the protocol the number is \result{ctr-sig-ciset}, because no contrast can reach this
-level. These counts include the contrasts of models that did not discriminate, so we
-interpret effect sizes and intervals, not the counts. Table~\ref{tab:contrasts} shows the contrasts for Qwen3-4B, the
+with the 2{,}000 resamples of the protocol the number is \result{ctr-sig-ciset} because no contrast can reach this level. These counts include the contrasts of models that did not discriminate, so we interpret effect sizes and intervals. Table~\ref{tab:contrasts} shows the contrasts for Qwen3-4B, the
 only protocol model whose AUROC with 12SL reached 0.70 on both tasks.
 
-Four-shot prompts reduced the flip rate of Qwen3-4B relative to zero-shot prompts in five of six comparisons (C2), for
+Four-shot prompts reduced the flip rate of Qwen3-4B relative to zero-shot prompts in five of six comparisons (C2). For
 example with a difference of \result{ctr|CBBB|12sl->ecgdeli|C2|Qwen3-4B-Instruct-2507} for CBBB with raw ECGDeli and of
-\result{ctr|LVH|12sl->ecgdeli_qm|C2|Qwen3-4B-Instruct-2507} for LVH with harmonised ECGDeli; the exception was CBBB
-with harmonised ECGDeli (\result{ctr|CBBB|12sl->ecgdeli_qm|C2|Qwen3-4B-Instruct-2507}). For CBBB the lower flip
+\result{ctr|LVH|12sl->ecgdeli_qm|C2|Qwen3-4B-Instruct-2507} for LVH with harmonized ECGDeli. The exception was CBBB
+with harmonized ECGDeli (\result{ctr|CBBB|12sl->ecgdeli_qm|C2|Qwen3-4B-Instruct-2507}). For CBBB the lower flip
 rates came with lower discrimination (Table~\ref{tab:auroc}). Order aggregation (C1)
 lowered the point estimate of the CBBB flip rate in all six comparisons, from \result{ctr|CBBB|12sl->unig|C1|Qwen3-4B-Instruct-2507|k0} (Holm
 $p = \result{ctr|CBBB|12sl->unig|C1|Qwen3-4B-Instruct-2507|k0|p}$) to
-\result{ctr|CBBB|12sl->ecgdeli_qm|C1|Qwen3-4B-Instruct-2507|k4}. For LVH it had no clear effect in zero-shot prompts, reduced four-shot flips to Uni-G
-(\result{ctr|LVH|12sl->unig|C1|Qwen3-4B-Instruct-2507|k4}), and increased four-shot flips to raw ECGDeli
-(\result{ctr|LVH|12sl->ecgdeli|C1|Qwen3-4B-Instruct-2507|k4}) and to harmonised ECGDeli
-(\result{ctr|LVH|12sl->ecgdeli_qm|C1|Qwen3-4B-Instruct-2507|k4}). In an exploratory analysis (Supplementary
+\result{ctr|CBBB|12sl->ecgdeli_qm|C1|Qwen3-4B-Instruct-2507|k4}. For LVH it had no clear effect in zero-shot prompts
+and increased four-shot flips to raw ECGDeli (\result{ctr|LVH|12sl->ecgdeli|C1|Qwen3-4B-Instruct-2507|k4}) and to
+harmonised ECGDeli (\result{ctr|LVH|12sl->ecgdeli_qm|C1|Qwen3-4B-Instruct-2507|k4}). In an exploratory analysis (Supplementary
 Table~S14), the reversed order alone flipped \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:reversed|12sl->ecgdeli|flip-pt}\% of these
 decisions after a change to raw ECGDeli, against \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->ecgdeli|flip-pt}\% for the
 canonical order, and the average (\result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:agg|12sl->ecgdeli|flip-pt}\%) stayed close to the less
-stable order. The thresholds of these prompts lie where $p_{\mathrm{yes}}$ is saturated (scores $d$ above 11,
-Figure~\ref{fig:order}); averaging the scores $d$ instead gave \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:aggl|12sl->ecgdeli|flip-pt}\%. Compared with logistic
-regression trained on 12SL (C3), order-aggregated Qwen3-4B flipped more decisions after a change to Uni-G or to
-harmonised ECGDeli in both tasks and after a change to raw ECGDeli for LVH. It flipped far fewer after a change to raw
-ECGDeli for CBBB (zero-shot, \result{ctr|CBBB|12sl->ecgdeli|C3|Qwen3-4B-Instruct-2507|k0}), where logistic regression
-flipped most of its decisions.
+stable order. The thresholds of these prompts lie where $p_{\mathrm{yes}}$ is saturated (Figure~\ref{fig:order}); averaging the scores $d$ instead gave \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:aggl|12sl->ecgdeli|flip-pt}\%. Compared with logistic regression trained on 12SL (C3), order-aggregated Qwen3-4B flipped more decisions after a change to Uni-G or to harmonized ECGDeli in both tasks and after a change to raw ECGDeli for LVH. It flipped far fewer after a change to raw ECGDeli for CBBB where logistic regression flipped most of its decisions.
 
 \subsection{Sensitivity analysis}
 
@@ -545,7 +640,7 @@ The CBBB test fold contained \result{cohort|test|CBBB_uncertain} uncertain posit
 \result{cohort|test|LVH_uncertain} uncertain LVH positives, the LVH AUROC rose for the baselines and for Qwen3-4B, for
 example to \result{sens|LVH|LR@12sl|auroc-pt} for logistic regression and to
 \result{sens|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|auroc-pt} for four-shot Qwen3-4B. The flip rates to Uni-G changed by at most 0.3 percentage points
-and those to raw or harmonised ECGDeli by at most 2.7 points, mostly downwards (Supplementary Table~S6).
+and those to raw or harmonized ECGDeli by at most 2.7 points, mostly downwards (Supplementary Table~S6).
 
 A second sensitivity analysis, added after the test run, replaced the threshold rule (Supplementary Table~S19).
 Each threshold was set to give \result{fs-spec}\% specificity on the validation negatives measured with 12SL, instead of
@@ -554,8 +649,10 @@ CBBB and \result{fs|LVH|LR@12sl|12sl->unig|flip-pt}\% of LVH decisions after a c
 in the configurations in which it discriminated best: \result{fs|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% for zero-shot CBBB
 (difference from logistic regression \result{fs|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|dlr}) and
 \result{fs|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\% for four-shot LVH (\result{fs|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|dlr}). So did four-shot
-Phi-4-mini for LVH (\result{fs|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\%, \result{fs|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|dlr}). For CBBB, neither four-shot Qwen3-4B (\result{fs|CBBB|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\%, \result{fs|CBBB|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|dlr}; sensitivity \result{fs|CBBB|LLM:Qwen3-4B-Instruct-2507:k4:canonical|sens-pt}) nor Phi-4-mini meaningfully exceeded logistic regression: Phi-4-mini flipped \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% (zero-shot, \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|dlr}) and
-\result{fs|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% (four-shot, \result{fs|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|dlr}) of its decisions. At this threshold Phi-4-mini's CBBB sensitivity was only \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|sens-pt} and
+Phi-4-mini for LVH (\result{fs|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\%, \result{fs|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|dlr}). For CBBB, Phi-4-mini
+did not: it flipped \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% (zero-shot, \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|dlr}) and
+\result{fs|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% (four-shot, \result{fs|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|dlr}) of its decisions, no more
+than logistic regression. At this threshold its CBBB sensitivity was only \result{fs|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|sens-pt} and
 \result{fs|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|sens-pt}, against \result{fs|CBBB|LR@12sl|sens-pt} for logistic regression. The specificity reached on the test fold was close
 to the target for every method (Supplementary Table~S19), although the thresholds of the language models were
 estimated on fewer validation negatives than those of the baselines. The excess of flips over the baselines
@@ -563,7 +660,7 @@ therefore depends on the operating point.
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Pre-specified contrasts for Qwen3-4B in percentage points (pp; 95\% CI). C1, order average minus canonical; C2, four-shot minus
+\caption{Pre-specified contrasts for Qwen3-4B (pp, 95\% CI). C1, order average minus canonical; C2, four-shot minus
 zero-shot; C3, order average minus logistic regression. $^{*}$Holm $p < 0.05$ over \result{ctr-n} contrasts
 ($p$-values post hoc).}
 \label{tab:contrasts}
@@ -573,40 +670,29 @@ zero-shot; C3, order average minus logistic regression. $^{*}$Holm $p < 0.05$ ov
 
 \subsection{Post hoc check with Phi-4-mini}
 
-Phi-4-mini (Section~\ref{sec:replication}) placed nearly all of its next-token probability on the two answer letters
-(mean \result{abmass|Phi-4-mini-instruct|k0|mean} zero-shot and \result{abmass|Phi-4-mini-instruct|k4|mean} four-shot). With 12SL it discriminated CBBB
-without and with demonstrations (AUROC \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl|auroc-pt} and
-\result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl|auroc-pt}) and LVH with four demonstrations
-(\result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl|auroc-pt}; zero-shot \result{LVH|LLM:Phi-4-mini-instruct:k0:canonical|12sl|auroc-pt})
-(Supplementary Table~S16). Unlike that of Qwen3-4B, its CBBB discrimination did not fall with demonstrations.
+Phi-4-mini (Section~\ref{sec:replication}) placed nearly all of its next-token probability on the two answer letters (mean \result{abmass|Phi-4-mini-instruct|k0|mean} zero-shot and \result{abmass|Phi-4-mini-instruct|k4|mean} four-shot). With 12SL it discriminated CBBB without and with demonstrations and LVH with four demonstrations (Supplementary Table~S16). Unlike that of Qwen3-4B, its CBBB discrimination did not fall with demonstrations.
 Table~\ref{tab:summary} places it next to Qwen3-4B and the baselines, and Supplementary Table~S20 lists all of its
 endpoints for every extractor.
 
-Two findings were also seen with this model. First, a change from 12SL to Uni-G flipped
+We discovered two findings with this model. First, a change from 12SL to Uni-G flipped
 \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% (zero-shot) and \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\%
 (four-shot) of its CBBB decisions and \result{LVH|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% and
 \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% of its LVH decisions, again more than any baseline (at most
 \result{LVH|HGB@12sl|12sl->unig|flip-pt}\%). In all four comparisons with logistic regression after a change to Uni-G,
-the order-averaged model flipped more decisions (C3, from \result{rep|ctr|LVH|12sl->unig|C3|Phi-4-mini-instruct|k0} to
-\result{rep|ctr|CBBB|12sl->unig|C3|Phi-4-mini-instruct|k4}; Supplementary Table~S18). Harmonisation did not consistently lower its flip rates: in canonical order it flipped between \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->ecgdeli|flip-pt}\% and
+the order-averaged model flipped more decisions (Supplementary Table~S18). Harmonization did not consistently lower its flip rates: in canonical order it flipped between \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->ecgdeli|flip-pt}\% and
 \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->ecgdeli|flip-pt}\% of decisions after a change to raw ECGDeli and between
 \result{LVH|LLM:Phi-4-mini-instruct:k0:canonical|12sl->ecgdeli_qm|flip-pt}\% and \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->ecgdeli_qm|flip-pt}\% after a
-change to harmonised ECGDeli. Second, reversing the measurement order changed more decisions than swapping the answer
-letters in three of the four combinations of task and shots, for example
+change to harmonized ECGDeli. Second, reversing the measurement order changed more decisions than swapping the answer
+letters in three of the four combinations of task and shots. For example,
 \result{CBBB|LLM:Phi-4-mini-instruct:k0|12sl|orderflip-pt}\% against \result{CBBB|LLM:Phi-4-mini-instruct:k0|12sl (A/B swap control)|orderflip-pt}\% for zero-shot
 CBBB and \result{LVH|LLM:Phi-4-mini-instruct:k0|12sl|orderflip-pt}\% against \result{LVH|LLM:Phi-4-mini-instruct:k0|12sl (A/B swap control)|orderflip-pt}\% for
-zero-shot LVH; for four-shot LVH the two were similar (\result{LVH|LLM:Phi-4-mini-instruct:k4|12sl|orderflip-pt}\% and
-\result{LVH|LLM:Phi-4-mini-instruct:k4|12sl (A/B swap control)|orderflip-pt}\%; Supplementary Table~S17).
+zero-shot LVH for four-shot LVH the two were similar (Supplementary Table~S17).
 
 Two effects seen with Qwen3-4B were not seen with Phi-4-mini. Four demonstrations did not reduce the extractor flips of
-Phi-4-mini: for CBBB they increased them in all three comparisons (C2, from
-\result{rep|ctr|CBBB|12sl->unig|C2|Phi-4-mini-instruct} to \result{rep|ctr|CBBB|12sl->ecgdeli|C2|Phi-4-mini-instruct}), and for
+Phi-4-mini. For CBBB, they increased them in all three comparisons (C2, from
+\result{rep|ctr|CBBB|12sl->unig|C2|Phi-4-mini-instruct} to \result{rep|ctr|CBBB|12sl->ecgdeli|C2|Phi-4-mini-instruct}) and for
 LVH they reduced them only after a change to raw ECGDeli (\result{rep|ctr|LVH|12sl->ecgdeli|C2|Phi-4-mini-instruct}). Order
-averaging reduced four-shot CBBB flips to Uni-G and to harmonised ECGDeli and had no clear effect for LVH, but it
-raised zero-shot CBBB flips to raw ECGDeli from \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->ecgdeli|flip-pt}\% to
-\result{CBBB|LLM:Phi-4-mini-instruct:k0:agg|12sl->ecgdeli|flip-pt}\%; the reversed order alone flipped
-\result{CBBB|LLM:Phi-4-mini-instruct:k0:reversed|12sl->ecgdeli|flip-pt}\%. Of its \result{rep-ctr-n} contrasts, \result{rep-ctr-sig} had a Holm-adjusted $p < 0.05$ within their own family. Scoring its test prompts took
-\result{rep-gpu-hours-test}~h on the same L4 GPU.
+averaging reduced four-shot CBBB flips to Uni-G and to harmonised ECGDeli and had no clear effect for LVH, but it raised zero-shot CBBB flips to raw ECGDeli from \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->ecgdeli|flip-pt}\% to \result{CBBB|LLM:Phi-4-mini-instruct:k0:agg|12sl->ecgdeli|flip-pt}\%; the reversed order alone flipped \result{CBBB|LLM:Phi-4-mini-instruct:k0:reversed|12sl->ecgdeli|flip-pt}\%. Of its \result{rep-ctr-n} contrasts, \result{rep-ctr-sig} had a Holm-adjusted $p < 0.05$ within their own family.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -625,230 +711,126 @@ The analyses of this section were added after the test run (Section~\ref{sec:exp
 \textbf{Direction and matched positive rate.} The flips after a change to Uni-G were of two kinds
 (Table~\ref{tab:summary}; Supplementary Table~S21). For zero-shot CBBB, Qwen3-4B changed \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|n2p}\% of decisions from
 negative to positive and \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|p2n}\% from positive to negative. Its share of positive decisions thus changed by
-\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|dpos} points, the other \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|bal} points were disagreement in both
-directions, and a threshold reset to restore this share did not lower the flip rate (\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|matched}\% against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\%). The
+\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|dpos} points, the other \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|bal} points were disagreement in both directions, and a threshold reset to restore this share did not lower the flip rate (\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|matched}\% against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\%). The
 reset also left the CBBB flip rates of Phi-4-mini almost unchanged (\result{x|CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|matched}\% against \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% zero-shot, \result{x|CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|matched}\% against \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% four-shot). For
 four-shot LVH, in contrast, \result{x|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|n2p} of the \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt} points of Qwen3-4B were changes from negative to positive. With the
-share of positive decisions restored it flipped \result{x|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|matched}\% of decisions, within the range of the trained baselines
-(\result{x|LVH|LR@12sl|12sl->unig|matched}\% for logistic regression and \result{x|LVH|HGB@12sl|12sl->unig|matched}\% for gradient boosting, also matched). Four-shot Phi-4-mini moved in
+share of positive decisions restored it flipped \result{x|LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|matched}\% of decisions within the range of the trained baselines
+(\result{x|LVH|LR@12sl|12sl->unig|matched}\% for logistic regression and \result{x|LVH|HGB@12sl|12sl->unig|matched}\% for gradient boosting). Four-shot Phi-4-mini moved in
 the opposite direction for LVH (\result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|p2n} of \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt} points from positive to negative) and still flipped \result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|matched}\% after
 matching. At a matched positive rate, the excess of flips over the baselines therefore remained for CBBB with both
-models and for LVH with Phi-4-mini, but not for four-shot LVH with Qwen3-4B.
+models and for LVH with Phi-4-mini but not for four-shot LVH with Qwen3-4B.
 
 The same diagnostic qualifies the result for raw ECGDeli. At the fixed threshold the baselines flipped
 \result{CBBB|LR@12sl|12sl->ecgdeli|flip-pt}--\result{CBBB|HGB@12sl|12sl->ecgdeli|flip-pt}\% of CBBB decisions, almost all from negative to positive; with the share of positive decisions restored
-they flipped \result{x|CBBB|LR@12sl|12sl->ecgdeli|matched}--\result{x|CBBB|HGB@12sl|12sl->ecgdeli|matched}\%, and zero-shot Qwen3-4B \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli|matched}\% (against \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli|flip-pt}\% at its fixed threshold). The lower
-flip rate of the language model at the fixed threshold thus does not show that its decisions followed the ECGDeli
-measurements more consistently. After harmonisation, which already aligns the distributions, matching changed the flip
-rates little. Over all \result{x-n} combinations of method, configuration and change of extractor, the reset lowered the flip rate in \result{x-matched-lower}, raised it in
-\result{x-matched-higher} and left it unchanged in \result{x-matched-equal}; it is a diagnostic, not a general remedy.
+they flipped \result{x|CBBB|LR@12sl|12sl->ecgdeli|matched}--\result{x|CBBB|HGB@12sl|12sl->ecgdeli|matched}\%, and zero-shot Qwen3-4B \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->ecgdeli|matched}\%. The lower
+flip rate of the language model at the fixed threshold thus does not show that its decisions followed the ECGDeli measurements more consistently. After harmonization which already aligns the distributions, matching changed the flip rates little. Overall \result{x-n} combinations of method, configuration and change of extractor, the reset lowered the flip rate in \result{x-matched-lower}, raised it in \result{x-matched-higher} and left it unchanged in \result{x-matched-equal}.
 
 \textbf{Flips by reference label.} After a change to Uni-G, zero-shot Qwen3-4B flipped positive and negative CBBB
 recordings at similar rates (\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fpos}\% and
-\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fneg}\%), whereas four-shot Phi-4-mini flipped
+\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fneg}\%) whereas four-shot Phi-4-mini flipped
 \result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|fpos}\% of the positive and \result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|fneg}\% of the negative LVH
-recordings (Table~\ref{tab:summary}; Supplementary Table~S22); the intervals for the positives are wide. Larger differences
-appeared with ECGDeli. After harmonisation the baselines flipped \result{x|CBBB|LR@12sl|12sl->ecgdeli_qm|fpos}--\result{x|CBBB|HGB@12sl|12sl->ecgdeli_qm|fpos}\% of the positive CBBB recordings but
-\result{x|CBBB|HGB@12sl|12sl->ecgdeli_qm|fneg}--\result{x|CBBB|LR@12sl|12sl->ecgdeli_qm|fneg}\% of the negative ones, so their overall flip rates of
-\result{CBBB|HGB@12sl|12sl->ecgdeli_qm|flip-pt}--\result{CBBB|LR@12sl|12sl->ecgdeli_qm|flip-pt}\% understate the change among the recordings with the condition.
+recordings (Table~\ref{tab:summary}; Supplementary Table~S22); the intervals for the positives are wide. Larger differences appeared with ECGDeli. After harmonization the baselines flipped \result{x|CBBB|LR@12sl|12sl->ecgdeli_qm|fpos}--\result{x|CBBB|HGB@12sl|12sl->ecgdeli_qm|fpos}\% of the positive CBBB recordings but \result{x|CBBB|HGB@12sl|12sl->ecgdeli_qm|fneg}--\result{x|CBBB|LR@12sl|12sl->ecgdeli_qm|fneg}\% of the negative ones, so their overall flip rates of \result{CBBB|HGB@12sl|12sl->ecgdeli_qm|flip-pt}--\result{CBBB|LR@12sl|12sl->ecgdeli_qm|flip-pt}\% understate the change among the recordings with the condition.
 
 \textbf{Flips by change of missingness.} In \result{x|CBBB|Rule|12sl->unig|nmiss} of the
-\grp{\result{cohort|test|records}} test recordings the set of missing items differed between 12SL and Uni-G, which
-is close to the share of recordings without a P-wave duration or PR interval from 12SL (Supplementary Table~S3). After
-this change every method in Supplementary Table~S28 flipped these recordings more often than the others: for CBBB, logistic regression
-\result{x|CBBB|LR@12sl|12sl->unig|fmiss}\% against \result{x|CBBB|LR@12sl|12sl->unig|fsame}\% and zero-shot Qwen3-4B
-\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fmiss}\% against
-\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fsame}\%. Flips were thus more frequent
-where the missing items differed. This is an association and does not show that the missing items caused the flips,
-and the difference between the methods was also present among the recordings with the same missing items.
+\grp{\result{cohort|test|records}} test recordings the set of missing items differed between 12SL and Uni-G, which is close to the share of recordings without a P-wave duration or PR interval from 12SL (Supplementary Table~S3). After this change every method in Supplementary Table~S28 flipped these recordings more often than the others: for CBBB, logistic regression
+\result{x|CBBB|LR@12sl|12sl->unig|fmiss}\% against \result{x|CBBB|LR@12sl|12sl->unig|fsame}\% and zero-shot Qwen3-4B \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fmiss}\% against \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|fsame}\%. Flips were thus more frequent where the missing items differed. This is an association and does not show that the missing items caused the flips and the difference between the methods was also present among the recordings with the same missing items.
 
-\textbf{Score margins.} In all four configurations of Figure~\ref{fig:margin}, flips were most frequent in the fifth
-of the recordings whose 12SL score lay closest to the threshold: \result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|g1}--\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|g1}\% for the language models and
-\result{x|CBBB|LR@12sl|12sl->unig|g1}--\result{x|LVH|LR@12sl|12sl->unig|g1}\% for logistic regression. For four-shot LVH with Qwen3-4B the flips were almost confined to this
+\textbf{Score margins.} In all four configurations of Figure~\ref{fig:margin}, flips were most frequent in the fifth of the recordings whose 12SL score lay closest to the threshold: \result{x|LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|g1}--\result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|g1}\% for the language models and \result{x|CBBB|LR@12sl|12sl->unig|g1}--\result{x|LVH|LR@12sl|12sl->unig|g1}\% for logistic regression. For four-shot LVH with Qwen3-4B the flips were almost confined to this
 fifth. For zero-shot CBBB they were not: Qwen3-4B flipped \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|g5}\% of the decisions even in the fifth farthest from
-the threshold. The condition of Equation~\ref{eq:margin} was far from sufficient: for zero-shot CBBB the change in
-score was at least the distance from the threshold in \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|bound}\% of recordings, and \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% flipped
+the threshold. The condition of Equation~\ref{eq:margin} was far from sufficient. For zero-shot CBBB the change in score was at least the distance from the threshold in \result{x|CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|bound}\% of recordings and \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% flipped
 (Supplementary Table~S23).
 
-\textbf{Bootstrap-$t$ check.} With the bootstrap-$t$, \result{stud-sig} of the \result{ctr-n} pre-specified contrasts had a
-Holm-adjusted $p < 0.05$, against \result{ctr-sig} with the percentile $p$-values: \result{stud-both} by both methods,
-\result{stud-only-pct} by the percentile method only and \result{stud-only-t} by the bootstrap-$t$ only
-(Supplementary Tables~S12 and S24). For the \result{rep-ctr-n} contrasts of Phi-4-mini the numbers were
-\result{rep-stud-sig} and \result{rep-ctr-sig} (\result{rep-stud-both} by both methods; Supplementary Table~S18).
-The contrasts that the bootstrap-$t$ did not confirm all belong to Qwen2.5-0.5B and are differences of less than one
-percentage point between flip rates below 1\%; no contrast of Qwen3-4B (Table~\ref{tab:contrasts}) changed. The number of
-contrasts with a zero standard error was \result{stud-undef}.
+\textbf{Bootstrap-$t$ check.} With the bootstrap-$t$, \result{stud-sig} of the \result{ctr-n} pre-specified contrasts had a Holm-adjusted $p < 0.05$, against \result{ctr-sig} with the percentile $p$-values: \result{stud-both} by both methods,
+\result{stud-only-pct} by the percentile method only and \result{stud-only-t} by the bootstrap-$t$ only (Supplementary Tables~S12 and S24). For the \result{rep-ctr-n} contrasts of Phi-4-mini the numbers were \result{rep-stud-sig} and \result{rep-ctr-sig} (\result{rep-stud-both} by both methods; Supplementary Table~S18). The contrasts that the bootstrap-$t$ did not confirm all belong to Qwen2.5-0.5B and are differences of less than one percentage point between flip rates below 1\%; no contrast of Qwen3-4B (Table~\ref{tab:contrasts}) changed. The number of contrasts with a zero standard error was \result{stud-undef}.
 
 
-\textbf{Definitions of the ECGDeli measurements.} The feature description of PTB-XL+ takes the global durations of
-ECGDeli from source columns named as maxima, such as \texttt{QRSd\_max} (Supplementary Table~S25). The global QRS
-duration of ECGDeli was at least as long as the longest of its own twelve per-lead durations in
-\result{audit|qrs|ge}\% of recordings (Supplementary Table~S26). In lead V1 the R
-amplitude of ECGDeli was negative in \result{audit|R_Amp_V1|ecgdeli|neg}\% of recordings and correlated more closely
-with the S amplitude of 12SL ($r = \result{audit|r|ecgdeli R_Amp_V1|12sl S_Amp_V1}$) than with its R amplitude
-($r = \result{audit|r|ecgdeli R_Amp_V1|12sl R_Amp_V1}$; signs in Supplementary Table~S27). Columns released under one name
-thus hold different quantities for ECGDeli; evaluating raw PTB-XL+ ECGDeli therefore acts as a naive-ingestion audit of
-released harmonised-name tables rather than an equivalent commercial comparator, and does not show which program is
-correct.
-
-\textbf{Post hoc zero-GPU hardening audits.} Five further exploratory CPU analyses tested potential confounders and
-mechanisms from the archived scores (Supplementary Tables~S32--S38).
-First, \emph{equalised baselines} (Supplementary Table~S32) trained and evaluated on prompt-rounded inputs (1~bpm,
-1~ms, 0.01~mV) and calibrated on the exact 327 (CBBB) and 600 (LVH) language-model validation subsets preserved low
-12SL-to-Uni-G flip rates: 2.1\% (LR) and 3.0\% (HGB) for CBBB, and 3.0\% (LR) and 3.6\% (HGB) for LVH, against
-6.6--17.3\% across all eight canonical configurations of the two discriminating language models (7.1--17.3\% where 12SL
-AUROC $\ge 0.70$).
-Second, a \emph{two-stage unconditional bootstrap} ($B = 2{,}000$; Supplementary Table~S33) propagating validation
-threshold estimation variance widened CIs by 2.68--2.73$\times$ for Qwen3-4B in CBBB (zero-shot 15.6--24.2\%,
-right-skewed due to finite-sample discreteness of bootstrapping Youden's~$J$ argmax on $n = 327$; four-shot
-5.7--12.7\%) and 1.04--1.58$\times$ elsewhere. All 16/16 paired canonical unconditional SLM-minus-LR contrasts on
-12SL-to-Uni-G (8/8 against equalised LR, unadjusted $p \le 0.003$, and 8/8 against full-validation LR, unadjusted
-$p \le 0.005$; 14/16 at $p = 0.001$; all 16/16 surviving Holm adjustment over 16 tests at $p_{\mathrm{Holm}} \le 0.016$;
-Supplementary Table~S33) still excluded zero.
-Third, \emph{inductive validation-only recalibration} (label-free on the full 2{,}183-recording validation fold for
-baselines; shifted-label-free on the existing label-stratified 1:2 validation calibration subsets of 327 CBBB and 600
-LVH recordings at 33.3\% positive rate for language models; Supplementary Table~S34) closely tracked the transductive
-diagnostic on unseen test fold~10 for offset-driven shifts: it reduced raw-ECGDeli CBBB flips for the clinical rule
-(90.6\% to 6.1\%), LR (86.4\% to 5.6\%) and HGB (92.1\% to 11.2\% under scikit-learn~1.9.0, where fixed HGB rates were
-2.5\% Uni-G, 92.1\% ECGDeli and 5.8\% ECGDeli-h versus 2.2\%, 92.2\% and 5.6\% under scikit-learn~1.10.0) and reduced
-four-shot Qwen3-4B LVH flips to Uni-G from 7.7\% to 3.5\% (matching equalised LR at 3.0\%). Conversely, it left
-ranking-churn configurations unimproved (zero-shot Qwen3-4B CBBB: 17.3\% to 17.4\%; Phi-4-mini CBBB: 7.1\% to 7.1\%
-zero-shot, 12.6\% to 13.6\% four-shot) and worsened 9/24 SLM rows, including all three discriminating LVH SLM shifts to
-ECGDeli-h by 3.5--4.5~pp (26.8\% to 31.3\%, 17.7\% to 22.1\% and 18.9\% to 22.4\%), where polarity loss and the 1:2
-validation prevalence mismatch displaced the recalibrated threshold.
-Fourth, \emph{format-mass stratification and calibration checks} (Supplementary Tables~S35--S36) showed that
-zero-shot Qwen3-4B CBBB flips to Uni-G rose steeply as answer-letter probability mass fell: 8.85\% for
-$m_{AB} \ge 0.8$ ($n = 859$), 15.54\% for $0.5 \le m_{AB} < 0.8$ ($n = 856$) and 35.61\% for $m_{AB} < 0.5$
-($n = 483$). Even strictly format-compliant prompts ($m_{AB} \ge 0.8$) still flipped over four times as often as
-equalised LR (2.09\%) and showed 29.2\% order flips versus 6.9\% A/B swaps. By contrast, zero-shot Qwen3-4B LVH flips
-did not follow this inverse gradient: flips were 13.56\% for $m_{AB} \ge 0.8$ ($n = 1{,}497$) versus 6.12\% for
-$0.5 \le m_{AB} < 0.8$ ($n = 637$) and 6.25\% for $m_{AB} < 0.5$ ($n = 64$, only 1 positive), showing that format
-leakage is associated with elevated CBBB instability but is neither necessary nor sufficient for excess flips.
-Threshold-free 12SL--Uni-G rank stability was lowest for zero-shot Qwen3-4B CBBB ($\rho = 0.703$) but higher for the
-other three CBBB language-model configurations ($\rho = 0.897$--$0.959$, exceeding LR at $\rho = 0.889$ and HGB at
-$\rho = 0.671$) and comparable in LVH ($\rho = 0.905$--$0.969$ versus 0.975 for LR and 0.962 for HGB; Supplementary
-Table~S36); high global rank correlation across the predominantly negative cohort still permits large binary flip rates
-when scores cluster close to the decision threshold (Supplementary Table~S23). Raw 12SL answer-letter probabilities
-$p_{\mathrm{yes}}$ reflect uncalibrated log-odds rather than calibrated disease probabilities: three of four LVH
-language-model configurations showed severe miscalibration (10-bin ECE 0.65--0.75, Brier 0.60--0.65), whereas four-shot
-Phi-4-mini LVH had ECE 0.175 and Brier 0.160. Recording-level paired McNemar exact tests (confirmed in direction by
-patient-clustered $\Delta$Acc CIs in Supplementary Table~S36) showed net accuracy gains on Uni-G across all four CBBB
-language-model configurations (+37 to +123 net correct, $p \le 0.0037$) and four-shot Phi-4-mini LVH (+90,
-$p = 2.6 \times 10^{-12}$), contrasted with net losses for zero- and four-shot Qwen3-4B LVH ($-48$, $p = 0.0027$, and
-$-125$, $p = 6.9 \times 10^{-24}$) and CBBB baselines (LR $-30$, $p = 0.0001$; HGB $-22$, $p = 0.0046$);
-shared-threshold order flips remained large (17.9--61.7\% zero-shot).
-Fifth, \emph{rhythm cross-tabulation} of the 211 changed-missingness test recordings (Supplementary Tables~S37--S38)
-showed that 195 (92.4\%) lacked P-wave duration and 194 (91.9\%) lacked PR interval in 12SL only, and 166/211 (78.7\%)
-carried atrial fibrillation (AFIB, 65.9\%), paced rhythm (PACE, 10.9\%) or atrial flutter (AFLT, 2.8\%) codes versus
-19/1{,}987 (0.96\%) unchanged recordings (recording-level odds ratio 382.1, Fisher $p = 4.6 \times 10^{-183}$). In an
-exploratory $2 \times 2$ stratification (Supplementary Table~S38), however, even P-wave-blind clinical rules (which use
-only QRS duration or limb and precordial voltages, never P-wave duration or PR interval) jumped 3.7$\times$ in CBBB
-(7.83\% versus 2.13\%) and 6.8$\times$ in LVH (7.23\% versus 1.07\%) on changed-missingness AFIB/AFLT/PACE recordings
-relative to unchanged other rhythms. Three configurations (Phi-4-mini CBBB zero- and four-shot, and LVH LR) flipped
-slightly more often in the small unchanged-missingness AFIB/AFLT/PACE subgroup ($n = 19$) than when missingness
-changed, and the 0.0\% flip rate in that $n = 19$ subgroup held only for CBBB LR and HGB (versus 13.3--14.5\% when
-missingness changed). Thus, non-sinus P-wave suppression explains 78.7\% of changed-missingness membership, whereas
-co-occurring non-sinus QRS/voltage delineation instability and differing missingness policies jointly underlie the
-elevated flips in this stratum.
+\textbf{Definitions of the ECGDeli measurements.} The feature description of PTB-XL+ takes the global durations of ECGDeli from source columns named as maxima such as \texttt{QRSd\_max} (Supplementary Table~S25). The global QRS duration of ECGDeli was at least as long as the longest of its own twelve per-lead durations in \result{audit|qrs|ge}\% of recordings (Supplementary Table~S26). In lead V1 the R amplitude of ECGDeli was negative in \result{audit|R_Amp_V1|ecgdeli|neg}\% of recordings and correlated more closely with the S amplitude of 12SL ($r = \result{audit|r|ecgdeli R_Amp_V1|12sl S_Amp_V1}$) than with its R amplitude (signs in Supplementary Table~S27). Columns released under one name thus hold different quantities for ECGDeli. This does not show which program is correct.
 
 \begin{figure}[t]
 \centering
 \figin{Figure_7.png}
-\caption{Score margins after a change from 12SL to Uni-G (exploratory). Top (axes show the central 99\%): dashed,
-frozen threshold; dotted, matched threshold; triangles, flips. Bottom: flip rate by fifth of distance from the threshold.}
+\caption{Score margins after a change from 12SL to Uni-G}
 \label{fig:margin}
 \end{figure}
 
 \subsection{Cost}
 
-Scoring all test prompts of the four protocol models took \result{gpu-hours-test}~h on one L4 GPU, and scoring the validation
-calibration sets \result{gpu-hours-val}~h (test fold by model in Supplementary Table~S30). Four-shot prompts were more than four times longer than
-zero-shot prompts but, because the key--value cache of the shared prefix was reused, took about as long per prompt
-(from 3\% less to 10\% more time across the four protocol models; 10.2\% on the test fold alone). Order aggregation doubles the number of prompts per recording. These figures are throughput in batches on a
-GPU; they are not the latency of a single recording, the run time on local hardware or the energy used.
+Scoring all test prompts of the four protocol models took \result{gpu-hours-test}~h on one L4 GPU and scoring the validation
+calibration sets \result{gpu-hours-val}~h (test fold by model in Supplementary Table~S30). Four-shot prompts were more than four times longer than zero-shot prompts but because the key--value cache of the shared prefix was reused, took about as long per prompt (from 3\% less to 10\% more time). Order aggregation doubles the number of prompts per recording. These figures are throughput in batches on a GPU. They are not the latency of a single recording, the run time on local hardware or the energy used.
 
 
 %======================================================================================================================
 \section{Discussion}
 
-We evaluated, on identical 12-lead ECGs, how upstream biomedical signal-processing changes affect downstream decisions of frozen edge-scale SLMs. Across the two $\sim$4B models that discriminated both conditions (pre-specified Qwen3-4B and post hoc Phi-4-mini), subtle Tier-1 commercial shift (12SL to Uni-G) flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% of zero-shot CBBB decisions for Qwen3-4B, \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% (zero-shot) and \result{CBBB|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% (four-shot) of CBBB decisions for Phi-4-mini, and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% of four-shot LVH decisions, versus at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for conventional baselines (2.1--3.6\% even when baselines were equalised post hoc for prompt rounding and calibration size; RQ1). Item-order reversal flipped more decisions than answer-letter swaps in 4/4 Qwen3-4B and 3/4 Phi-4-mini configurations, persisting under a shared canonical threshold (RQ2). Neither our single-seed four-shot prompt nor two-order probability averaging reduced flips reliably across the two models (RQ3, RQ4), at a batched cost of \result{gpu-hours-test}~h on one L4 GPU for the four protocol models (RQ5).
+We measured, on identical recordings, how often a frozen small language model changes its decision when the ECG measurements come from a different program. For the one protocol model that discriminated both conditions, a change between two commercial programs whose measurements agree closely (12SL and Uni-G) flipped \result{CBBB|LLM:Qwen3-4B-Instruct-2507:k0:canonical|12sl->unig|flip-pt}\% of zero-shot CBBB and \result{LVH|LLM:Qwen3-4B-Instruct-2507:k4:canonical|12sl->unig|flip-pt}\% of four-shot LVH decisions against at most \result{LVH|HGB@12sl|12sl->unig|flip-pt}\% for conventional classifiers. Phi-4-mini,
+added afterwards, flipped \result{CBBB|LLM:Phi-4-mini-instruct:k0:canonical|12sl->unig|flip-pt}\% and \result{LVH|LLM:Phi-4-mini-instruct:k4:canonical|12sl->unig|flip-pt}\% in the same
+configurations. Reversing the order of the measurements changed more decisions than swapping the answer letters in all four combinations of task and shots for Qwen3-4B and in three of four for Phi-4-mini. This comparison is descriptive because each presentation has its own threshold. No training-free remedy lowered the flip rates consistently demonstrations lowered the flips of Qwen3-4B in five of six comparisons but raised the CBBB flips of Phi-4-mini, order averaging helped in some comparisons and not in others. Quantile mapping removed the mean offsets of ECGDeli without restoring agreement on individual recordings. Scoring the test fold took \result{gpu-hours-test}~h on one GPU for the four protocol models and order averaging doubles the number of prompts.
 
-Our findings illustrate why biomedical signal-processing audits must pair discrimination with decision stability. Under Tier-2 raw ECGDeli shift, the CBBB clinical rule kept \result{CBBB|Rule|ecgdeli|auroc-pt} AUROC yet flipped \result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% of decisions because global-maximum QRS definitions (\texttt{QRSd\_max}) shifted durations by \result{agree|12sl->ecgdeli|qrs|bias}~ms across the 120~ms cut-off. Conversely, non-discriminating models flipped almost never because their predictions were nearly constant. Even with unchanged AUROC, flips reflect either a scalar operating-point offset or individual-record ranking churn \citep{errica2025sensitivity,kolbeinsson2026stability}. Post hoc inductive validation-only recalibration separated these regimes without test leakage: it cured offset-driven shifts (raw-ECGDeli CBBB baselines dropped from 86--92\% to 5.6--11.2\%, and four-shot Qwen3-4B LVH flips to Uni-G fell from 7.7\% to 3.5\%, matching equalised LR) yet failed on ranking-churn regimes (zero-shot Qwen3-4B CBBB remained 17.4\%; Phi-4-mini CBBB remained 7.1\% and 13.6\%) and increased LVH ECGDeli-h SLM flips by 3.5--4.5~pp where polarity loss and the 1:2 validation prevalence mismatch shifted the recalibrated threshold. Operating-point placement also matters: under Youden's $J$, lower-AUROC SLMs called 26--45\% of CBBB recordings positive versus 7--9\% for baselines, placing thresholds in a denser score region (Equation~\ref{eq:margin}); at fixed \result{fs-spec}\% specificity, neither four-shot Qwen3-4B (sensitivity 0.20) nor Phi-4-mini (4.2--5.0\% versus 4.9\% for LR; sensitivity 0.25--0.33 versus 1.00) meaningfully exceeded LR in CBBB, while zero-shot Qwen3-4B in CBBB and both four-shot models in LVH still flipped more.
+The baselines show why discrimination and decision stability must be reported together. With raw ECGDeli measurements, the clinical CBBB rule kept an AUROC of \result{CBBB|Rule|ecgdeli|auroc-pt} yet changed \result{CBBB|Rule|12sl->ecgdeli|flip-pt}\% of its decisions because ECGDeli's QRS durations differ from those of 12SL by \result{agree|12sl->ecgdeli|qrs|bias}~ms on average and nearly every recording crosses the fixed 120~ms cut-off. Conversely, configurations that gave nearly the same decision for every recording flipped almost none (Table~\ref{tab:flips}). A high flip rate with preserved AUROC is compatible with a threshold that no longer fits the shifted scores but also with changes in the ranking of individual recordings. A similar AUROC does not show that individual rankings were preserved. Our exploratory analysis found both. For four-shot LVH, the flips of Qwen3-4B went almost all in one direction and restoring the share of positive decisions brought its flip rate into the range of the baselines. For CBBB, the flips of both language models went in both directions and remained after this reset. With raw ECGDeli, the reset removed most CBBB flips of the baselines but not those of zero-shot Qwen3-4B. Because the reset is fitted on the test scores, these are descriptions of our data. The paired flip rate is the quantity that matters when a deployed threshold is kept; prompts of similar accuracy can likewise differ widely in how many individual decisions flip \citep{kolbeinsson2026stability}.
 
-The order-sensitivity results align with clinical and tabular LLM studies showing strong dependence on input ordering and formatting across scales \citep{Lu_2022,Liu_2024,hager2024clinical,sclar2024quantifying,dong2026order}, exceeding option-letter and position controls \citep{zheng2024mcq,Pezeshkpour_2024}. Post hoc stratification by $m_{AB}$ showed that off-target probability mass was associated with a fourfold higher zero-shot Qwen3-4B CBBB flip rate (35.6\% when $m_{AB} < 0.5$ versus 8.85\% when $m_{AB} \ge 0.8$; a gradient absent in LVH), yet strictly format-compliant prompts still flipped over four times as often as equalised LR and replicated the excess seen in Phi-4-mini (zero-shot $m_{AB} = 0.998$). Four-shot prompting raised $m_{AB}$ and reduced order and extractor flips for Qwen3-4B (at the cost of CBBB AUROC, where positive demonstrations confounded QRS duration with age and voltage) but increased CBBB extractor flips for Phi-4-mini; whether demonstrations help mainly when zero-shot output formatting is unstable cannot be decided from two models. Two-order averaging \citep{Tang_2024,zheng2024mcq} lowered CBBB extractor flips for Qwen3-4B but inherited the less stable reversed order on four-shot LVH to ECGDeli and zero-shot Phi-4-mini CBBB to raw ECGDeli, and for four-shot LVH prompts whose thresholds sit in the saturated region of $p_{\mathrm{yes}}$ ($d > 11$), probability averaging was governed by the lower score (Supplementary Table~S14). Whether a larger permutation ensemble stabilises decisions remains open at proportionally higher inference cost; structural-prior post-training such as permutation-invariant reinforcement learning \citep{cai2025tabxllm} offers an alternative that requires dedicated training.
+The order results agree with earlier reports that language models are sensitive to the order of tabular inputs and demonstrations \citep{Lu_2022,Liu_2024,dong2026order}. The order reversal also changed more decisions than a permutation of the answer options, the kind of presentation change studied as token and position bias \citep{zheng2024mcq,Pezeshkpour_2024}: for Qwen3-4B in every task and prompt condition, and for Phi-4-mini in three of four. Without demonstrations, Qwen3-4B placed a large part of its next-token probability outside the two answer letters. It's thresholds lay in the dense part of the score distribution, so that small changes in score moved many recordings across them (Equation~\ref{eq:margin}; Figure~\ref{fig:margin}). Four demonstrations raised the probability on the answer letters
+and lowered the order and extractor flips of Qwen3-4B, but not the extractor flips of Phi-4-mini. This placed nearly all of its probability on the letters even without demonstrations. Whether demonstrations help mainly when the zero-shot output format is unstable cannot be tested with two models. Demonstrations also lowered the CBBB discrimination of Qwen3-4B.
 
-From a signal-processing perspective, our audits trace extractor shift to four concrete stages upstream of any language model. First, \emph{global duration aggregation rules}: PTB-XL+ maps ECGDeli global intervals to composite maximum columns (\texttt{QRSd\_max}, \texttt{PRi\_max}) rather than median-beat durations, so ECGDeli \texttt{QRSd\_max} exceeded even its own longest per-lead duration by a median of 10~ms in 86.1\% of recordings (Supplementary Tables~S25--S26). Second, \emph{QRS dominant-peak and wave-polarity labelling conventions in right- and mid-precordial leads}: ECGDeli lead-V1 R-wave is negative in 94.9\% of recordings and correlates with 12SL S-wave, whereas ECGDeli S-wave is predominantly positive in V1 ($r = \result{agree|12sl->ecgdeli|s_v1|r}$) and near-uncorrelated in V3 ($r = 0.02$). Applying sign-blind marginal quantile mapping to raw signed \texttt{S\_Amp\_V1} before taking absolute depths actively inverted its correlation ($r = +0.11$ to $-0.08$) and degraded Sokolow--Lyon agreement and LVH AUROC; even sign-aware post-absolute mapping reached only $r = 0.66$ for Sokolow--Lyon (below $0.77$ raw). Third, \emph{non-sinus P-wave suppression policies}: 12SL omits P-wave duration and PR interval in AFIB, AFLT and PACE recordings where Uni-G still outputs numeric values, accounting for 78.7\% of changed-missingness test recordings and co-occurring with elevated non-sinus QRS/voltage delineation disagreement across methods. Fourth, \emph{threshold transfer across delineation software}. Because we used the PTB-XL+ columns as released without manual relabelling or tracing the ECGDeli source code, we treat ECGDeli as a non-comparable measurement source rather than an inaccurate program. Marginal quantile mapping removes systematic interval offsets without repairing wave-labelling mismatches or individual-record disagreement. Before deploying an edge or hospital language model over automated ECG features after a software change, engineering teams should therefore run four checks: audit paired feature definitions and signs on shared recordings, inspect non-sinus missingness policies across extractors, report paired decision flip rates alongside AUROC, and recalibrate or verify operating thresholds on the target measurement software \citep{Strodthoff_2023,Zhou_2026}. Our paired protocol applies directly to any scored model and multi-extractor biomedical signal dataset.
+Averaging over permutations of the prompt is a standard way to reduce order effects \citep{Tang_2024,zheng2024mcq}. With two orders, it lowered the CBBB extractor flips of Qwen3-4B but increased its four-shot LVH flips to ECGDeli and it raised the zero-shot CBBB flips of Phi-4-mini to raw ECGDeli. In the exploratory analysis, the average inherited the instability of the less stable order, and for the four-shot LVH prompts whose thresholds lie where $p_{\mathrm{yes}}$ is saturated, the mean of probabilities was governed by the lower of the two scores; neither is established as the cause. Whether averaging reduces flips therefore cannot be assumed and a larger permutation ensemble may behave differently at a proportionally higher cost.
 
-Conventional classifiers (LR and HGB) outperformed every frozen SLM on both 12SL discrimination and Tier-1 commercial stability on CPU, making them the appropriate choice for standalone binary tabular classification. Our findings serve instead as a controlled diagnostic warning for smart-health workflows we did not test directly, in which edge or cloud language models consume automated ECG measurements inside retrieval-augmented diagnosis, tool-calling clinical dialogue or automated report checking \citep{yu2023zeroshot,yu2025alfred,chung2026ecgagent,irankhah2026ragtrace}. They support hybrid clinical-AI architectures in which calibrated structured-feature classifiers produce diagnostic decisions while the language model acts as the user-facing reasoning or explanation interface \citep{bateni2026hybrid}.
+The ECGDeli comparisons combine a change of software with a change of measurement definitions. Offsets of \result{agree|12sl->ecgdeli|qrs|bias}~ms in QRS duration and \result{agree|12sl->ecgdeli|pr|bias}~ms in the PR interval are far larger than the differences between the two commercial programs in our data which is why we treat
+ECGDeli as a non-comparable measurement source rather than an inaccurate one. The released documentation and values point to differences of definition (Supplementary Tables~S25--S27): the commercial programs measure a median beat whereas ECGDeli delineates every beat and PTB-XL+ stores the median over beats \citep{Strodthoff_2023}; a global duration that spans all leads is expected to exceed one measured on a median beat. These differences are in the released features, which we used without renaming or rescaling. We did not trace them in the ECGDeli source code. In signal-processing terms, the shift thus arises before any model sees the data. A language model that reads the measurements inherits all three. The quantile mapping removed the interval offsets and restored the CBBB discrimination of zero-shot Qwen3-4B, but a mapping of marginal distributions cannot restore agreement on individual recordings or recover information that a measurement does not share with the reference: rescaling the S amplitude of ECGDeli in V1 which was almost uncorrelated with that of 12SL ($r = \result{agree|12sl->ecgdeli|s_v1|r}$), lowered the agreement of the Sokolow--Lyon voltage and the LVH discrimination of the rule and of four-shot Qwen3-4B. A label-free reset of the threshold lowered the disagreement in some comparisons and not in others (Supplementary Table~S21) and cannot guarantee correct decisions. Measurements with shared definitions and recalibration on labelled recordings from the new software are further options that we did not test. Earlier work on the PTB-XL+ extractors trained a separate model for each \citep{Strodthoff_2023,Zhou_2026}.
+
+These results suggest three checks before a language model that reads ECG measurements is used with measurement software other than the one it was calibrated with. Compare the measurements of the two programs on the same recordings where possible. Estimate the paired flip rate, not only the AUROC. Recalibrate the decision threshold, or at least verify it, on labelled recordings measured with the new software. Our design applies to any model that gives a score and a decision threshold, on any dataset with several extractors for the same recordings.
+
+The baselines also set the practical context. For these two binary decisions from a table of measurements, logistic regression and gradient boosting discriminated better with the reference measurements than every language model flipped fewer decisions after a change between the two commercial programs than the language models that discriminated. Our results are a warning for settings that we did not test directly in which a language model reads measurements as part of a larger task, such as retrieval-augmented diagnosis or the generation and checking of reports \citep{yu2023zeroshot,irankhah2026ragtrace}. There, its implicit judgment about a finding may change with the measurement software or with the order of the values. This is consistent with designs in which a conventional model trained on structured features makes the decision and the language model serves as the interface \citep{bateni2026hybrid}.
 
 \subsection{Limitations}
 
-Five limitation groups bound our conclusions.
+The limitations fall into five groups.
 \begin{itemize}
-  \item \textbf{Cohort and signal-processing scope.} PTB-XL comes from one 1989--1996 cohort; we analysed released PTB-XL+ feature tables without re-delineating raw waveforms or testing hardware/filtering changes. Raw ECGDeli represents a Tier-2 definition and polarity mismatch rather than subtle vendor drift; no extractor was validated against manual calliper readings. Run times reflect batched L4 GPU throughput, not local edge latency or energy.
-  \item \textbf{Model breadth, single prompt and joint four-shot shift.} Only two of the five $\le 4$B models discriminated both tasks (pre-specified Qwen3-4B and post hoc Phi-4-mini on the same test fold), and they diverged on four-shot and order-averaging effects. We tested one prompt template, two orders and one single-seed four-shot draw per task whose examples were unbalanced (both positive CBBB demos were the oldest patients and one had the highest Sokolow--Lyon voltage; all four LVH demos were female, with one sub-threshold positive; Supplementary Table~S15). Four-shot prompts also substituted query and demonstration extractors jointly rather than holding 12SL demonstrations fixed; our RQ3 findings are therefore prompt-specific and do not establish whether multi-seed few-shot prompting or query-only shift behaves similarly. Scoring relied on deterministic single-token answer-letter logits rather than free-text or chain-of-thought generation with temperature sampling, which may exhibit different instability. Larger, medical-adapted or fine-tuned models remain untested, and public PTB-XL text could overlap pretraining data.
-  \item \textbf{Operating points, calibration and uncertainty.} 12SL was the sole reference extractor. Excess flips over baselines depend on operating-point selection (disappearing for four-shot Qwen3-4B and Phi-4-mini in CBBB at fixed \result{fs-spec}\% specificity, though at low sensitivity). Main CIs condition on fixed $\hat{\tau}$; our post hoc two-stage bootstrap confirmed all 16/16 canonical SLM-minus-LR contrasts (8/8 against equalised LR and 8/8 against full-validation LR; $p_{\mathrm{Holm}} \le 0.016$; Supplementary Table~S33) still excluded zero while showing 2.7$\times$ wider CIs for Qwen3-4B CBBB. Equalised-baseline checks ruled out input rounding and calibration-size mismatch as primary drivers, but full validation scoring for SLMs was not run (so inductive recalibration for SLMs in Supplementary Table~S34 used the 1:2 case-control calibration subset rather than natural validation prevalence).
-  \item \textbf{Reference labels.} Targets are Schiller/cardiologist ECG statements without imaging gold standards (\result{cohort|test|LVH_uncertain}/\result{cohort|test|LVH_pos} test LVH positives are uncertain), and clinical rules omit QRS morphology. Because prevalence is 5--10\%, overall flip rates reflect mostly negative recordings, and positive-subgroup CIs remain wide.
-  \item \textbf{Post hoc scope.} Qwen3-4B was added after a validation pilot before protocol freeze. Contrast $p$-values ($B' = \result{ctr-nbootp}$), Phi-4-mini (in its own 30-contrast family), fixed-specificity thresholds, bootstrap-$t$ checks (confirming \result{stud-both}/\result{ctr-sig} marked contrasts), flip decompositions and all five zero-GPU hardening audits are post hoc exploratory additions on the same test fold, separated transparently from pre-specified frozen estimates and CIs.
+  \item \textbf{Data and measurement source.} All recordings come from one archive collected in one country between 1989 and 1996 and analyzed retrospectively by three programs. The shift studied here is a change of measurement software on identical signals; it does not include the changes of hardware, filtering and population that accompany
+  a change of device in practice. The extractors do not share all measurement definitions and several ECGDeli quantities are not interchangeable with the commercial ones (Figure~\ref{fig:ba}; Supplementary Tables~S9, S10 and S25--S27). No extractor was checked against a manual reference so we describe these differences as a lack of
+  comparability, not as errors of one program. The reported run times are batched GPU throughput, not latency or energy use on local hardware.
+  \item \textbf{Models, prompts and demonstrations.} The protocol contained four frozen models of up to four billion parameters, three of them from one family, and only one discriminated both tasks. Phi-4-mini, from another family, was added after the test results were known and scored on the same recordings. So it is not an independent
+  replication and the effects of demonstrations and of order averaging differed between the two models. We used one prompt format, one serialization of 18 measurements, two tasks, two presentation orders (the smallest permutation ensemble) and one set of four demonstrations per task, drawn once with a single seed. The demonstrations are not representative of the cohort: the two positive CBBB demonstrations were the two oldest of the four patients, and
+  all four LVH demonstrations came from women (Supplementary Table~S15). Larger or fine-tuned models, other prompts and other demonstrations may behave differently. PTB-XL and PTB-XL+ are public, so text derived from them may have been part of the pretraining data of the models.
+  \item \textbf{Thresholds, calibration and input precision.} The thresholds were fixed on 12SL by design and 12SL was the only reference. The results may differ with another reference or in the opposite direction. Re-estimating the thresholds for each extractor needs labeled data measured with the new software, which an existing deployment
+  does not have when the software changes. The excess of flips over the baselines depends on the threshold rule; with thresholds at \result{fs-spec}\% specificity, it remained in the best-discriminating configurations for Qwen3-4B in both tasks and for Phi-4-mini in LVH, but not for Phi-4-mini in CBBB. The confidence intervals are conditional on the thresholds and omit the uncertainty of estimating them which is larger for the language models. It's calibration sets were smaller than the validation fold of the baselines. The trained baselines received the measurements at full precision and the language models as rounded text so the inputs were not identical. \item \textbf{Labels.} The targets are the diagnostic statements of PTB-XL and the rules are simplified proxies of the clinical criteria. \result{cohort|test|LVH_uncertain} of the \result{cohort|test|LVH_pos} LVH positives of the
+  test fold are uncertain and no imaging reference is available, so the LVH results measure agreement with ECG statements, not anatomical hypertrophy. Because CBBB and LVH are present in about 5\% and 10\% of the recordings, the flip rate is dominated by recordings without the condition; sensitivity, specificity, the direction of the flips and the flip rates by reference label (Supplementary Tables~S4, S5, S13 and S22) show how the positives are affected, with wide intervals because the test fold contains only \result{cohort|test|CBBB_pos} and \result{cohort|test|LVH_pos} of them.
+  \item \textbf{Post hoc scope.} The model panel was extended once after the validation pilot, before the freeze and before any test-fold data were seen. The $p$-values of the contrasts use more bootstrap resamples than the protocol specified, and the logit-scale average, the fixed-specificity thresholds, Phi-4-mini and the analyses of the flips
+  are post hoc additions (Section~\ref{sec:deviations}). The matched positive rate uses a threshold fitted on the test scores. The bootstrap $p$-values are approximate: the bootstrap-$t$ check confirmed \result{stud-both} of the \result{ctr-sig}
+  marked contrasts and the remaining \result{stud-only-pct} should be read as not established.
 \end{itemize}
 
 \subsection{Conclusion}
 
-Across the two frozen $\sim$4B language models that discriminated both ECG conditions from text-serialised measurements (pre-specified Qwen3-4B and post hoc Phi-4-mini), replacing GE 12SL with closely agreeing commercial Uni-G flipped 2.3--7.9$\times$ more decisions within task than conventional classifiers (7.7--17.3\% versus 1.5--3.4\%; 2.1--8.3$\times$ after equalising baseline input precision and calibration size, and confirmed after propagating threshold uncertainty) in their canonical best-discriminating configurations at pre-specified Youden's~$J$ thresholds, while AUROC changed by at most 0.02. Both models were also sensitive to measurement order, and neither single-seed four-shot prompting, two-order averaging nor marginal quantile mapping stabilised decisions consistently. Post hoc audits further showed that inductive validation-only recalibration cures offset-driven shifts (including raw ECGDeli CBBB baseline collapses and four-shot Qwen3-4B LVH on Uni-G) but not bidirectional ranking churn (and worsened LVH ECGDeli-h flips), that operating-point choice alters baseline comparisons, and that non-sinus P-wave suppression explains most changed-missingness recordings while co-occurring non-sinus delineation instability and missingness policies jointly underlie the elevated flips in this subgroup. Smart-health ECG pipelines pairing signal-processing extractors with edge language models should report paired decision flip rates alongside discrimination, audit measurement definitions and non-sinus missingness policies, and verify operating thresholds whenever upstream delineation software changes.
+In this study, the two small language models that discriminated both conditions from text-serialized ECG measurements, one pre-specified and one added afterwards from another family. This changed more of their decisions than conventional classifiers at the pre-specified thresholds when the measurements of 12SL were replaced by those of Uni-G, two commercial programs that agree closely. With thresholds at a fixed specificity this held, in the best-discriminating configurations, for one of the two models in both tasks and for the other in LVH only and with raw ECGDeli whose measurements are not comparable with those of 12SL, the conventional classifiers flipped most CBBB decisions. In an exploratory analysis, restoring the share of positive decisions without labels removed the excess over the baselines for four-shot Qwen3-4B in LVH but not for Phi-4-mini in LVH and for neither model in CBBB. Both language models were also sensitive to the order of the measurements and neither demonstrations, order averaging nor label-free harmonization lowered the flip rates consistently, although each helped in some comparisons. The smaller models did not discriminate both conditions, and larger or fine-tuned models remain to be tested. Studies of language models on structured clinical measurements should report paired decision flips together with discrimination and deployments should verify the decision threshold with the measurement software in use.
 
 %======================================================================================================================
-\section*{Supplementary Material}
-Supplementary Material accompanying this article includes Supplementary Methods (scoring path, verbatim prompt templates, quantile-mapping details, clinical-rule continuous scores, bootstrap-$t$ estimator, threshold-tie audit, software-version check and post hoc zero-GPU hardening audit methods), Supplementary Tables~S1--S38 and Supplementary Figure~S1.
-
 \section*{Conflict of Interest Statement}
-The authors declare that the research was conducted in the absence of any commercial or financial relationships that
-could be construed as a potential conflict of interest.
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
 
 \section*{Author Contributions}
-\pending{CRediT roles of MHH, MS and MSR, to be agreed by the three authors and entered in the submission system.}
+Methodology: Md Hamid Hosen, Md Saiyem Raiyan 
+\\ Writing – original draft: Md Hamid Hosen
+\\ Formal Analysis: Md Saiyem Raiyan,  MD. SHIHABUZZAMAN
+\\ Investigation: Md Hamid Hosen, MD. SHIHABUZZAMAN
+\\ Data curation: Md Hamid Hosen
+\\ Visualization: Md Hamid Hosen, Md Saiyem Raiyan
+\\ Writing – review \& editing: Md Saiyem Raiyan, MD. SHIHABUZZAMAN
+\\ Conceptualization: Md Hamid Hosen
+\\ Validation: Md Hamid Hosen, Md Saiyem Raiyan
+\\ Supervision: Md Hamid Hosen
 
 \section*{Funding}
 The authors declare that no financial support was received for the research or the publication of this article.
 
 \section*{Generative AI Statement}
-The authors declare that generative AI was used in the creation of this manuscript. Claude (Anthropic; Claude Opus 5.5
-and Claude Fable 5.2, used through Claude Code, \url{https://claude.ai}) assisted in writing and testing the analysis
-notebook, in searching the literature and checking the reference list, in writing the plotting code of Figures~2--7 and
-Supplementary Figure~S1, and in initial drafting and editing of the text. Gemini (Google DeepMind, accessed through the
-Antigravity agentic environment) assisted in writing the post hoc zero-GPU audit and table-generation scripts
-(\texttt{scripts/phase\_audit\_zero\_gpu.py}, \texttt{scripts/build\_zero\_gpu\_tables.py}), redesigning the vector
-drawing code of Figure~\ref{fig:design} (\texttt{manuscript/figures/fig1\_design.tex}), simplifying
-Algorithm~\ref{alg:workflow}, verifying bibliography records and editing the manuscript text. ChatGPT (OpenAI,
-\url{https://chatgpt.com}) was used for a critical pre-submission review of the manuscript. Every figure is generated
-from version-controlled code and was visually checked by the authors. The language models evaluated in this study
-(Qwen2.5, SmolLM2, Qwen3 and Phi-4-mini) are the subject of the experiments and were not used to prepare the
-manuscript. Every pre-specified and frozen-run number is written by the analysis notebook from the cached model scores
-into \texttt{results\_macros.tex} and \texttt{tables/*.tex}, and every post hoc zero-GPU hardening table (Supplementary
-Tables~S32--S38) is generated programmatically from \texttt{outputs/zero\_gpu\_addendum/*.csv} by
-\texttt{scripts/build\_zero\_gpu\_tables.py}; all reported numbers were checked by automated consistency tests and by
-independent recomputation from the archived score files, and all references were verified against publisher,
-proceedings or preprint records. \pending{To be completed by the authors: the ChatGPT model version and a statement of
-what each author checked.} The authors take full responsibility for the content.
+The authors declare that generative AI was used in the creation of this manuscript. Claude (Anthropic; Claude Opus 5.5 and Claude Fable 5.2, used through the Claude Code application) assisted in writing and testing the analysis notebook in searching the literature and checking the reference list. In writing, the plotting code of the figures and the drawing code of Figure~\ref{fig:design}, and in drafting and editing the text; every figure is generated from this code and was checked by the authors. ChatGPT free version (OpenAI) was used for a critical pre-submission review of the manuscript. Every reported number is written by the analysis notebook from the cached model scores was checked by automated consistency tests and by an independent recomputation from the score files. The references were checked against publisher, proceedings or preprint records. The authors take full responsibility for the content.
 
 \section*{Data Availability Statement}
-The datasets analysed in this study are publicly available from PhysioNet: PTB-XL version 1.0.3
+The datasets analyzed in this study are publicly available from PhysioNet: PTB-XL version 1.0.3
 (\href{https://doi.org/10.13026/kfzx-aw45}{doi:10.13026/kfzx-aw45}) and PTB-XL+ version 1.0.1
-(\href{https://doi.org/10.13026/g6h6-7g88}{doi:10.13026/g6h6-7g88}), both under the Creative Commons Attribution 4.0 licence. The
-frozen protocol, the per-record model scores for the validation calibration sets and the test fold, the frozen-run
-result tables and the executed notebook are archived at Zenodo under the Creative Commons Attribution 4.0 licence
-(version 3.0.0, \url{https://doi.org/10.5281/zenodo.25132792}); this archive is sufficient to regenerate every
-frozen-run table and figure on a CPU without scoring a language model again. The full repository, including the post hoc
-zero-GPU hardening audit scripts and outputs (\texttt{scripts/phase\_audit\_zero\_gpu.py},
-\texttt{scripts/build\_zero\_gpu\_tables.py}, \texttt{outputs/zero\_gpu\_addendum/}, and \texttt{.gitattributes}
-preserving LF checksums on Windows), is available at \url{https://github.com/hamidhosen42/ECG-RobustSLM}.
+(\href{https://doi.org/10.13026/g6h6-7g88}{doi:10.13026/g6h6-7g88}), both under the Creative Commons Attribution 4.0 license. The analysis notebook is available at \url{https://github.com/hamidhosen42/ECG-RobustSLM}. The frozen protocol, the per-record model scores for the validation calibration sets and the test fold, the result tables and the executed notebook are archived at Zenodo under the Creative Commons Attribution 4.0 license (version 3.0.0, \url{https://doi.org/10.5281/zenodo.25132792}). The archive is sufficient to regenerate every table and figure on a CPU without scoring a language model again.
 
 \section*{Ethics Statement}
-The Institutional Ethics Committee approved the publication of the PTB-XL records as anonymous data in an open-access
-database (approval PTB-2020-1), as stated in the PTB-XL release \citep{Wagner_2020}. PTB-XL+ is derived from the same
-records and relies on the same approval \citep{ptbxlplus_physionet}. This study is a secondary analysis of these publicly
-available, pseudonymised records. No new data were collected and no participant was contacted, so further ethical
-approval and informed consent were not required for this study in accordance with the local legislation and
-institutional requirements. \pending{Confirm the last sentence with your institution.}
+The Institutional Ethics Committee approved the publication of the PTB-XL records as anonymous data in an open-access database (approval PTB-2020-1) as stated in the PTB-XL release \citep{Wagner_2020}. PTB-XL+ is derived from the same records and relies on the same approval \citep{ptbxlplus_physionet}. This study is a secondary analysis of these publicly available, pseudonymized records. No new data were collected and no participant was contacted, so further ethical approval and informed consent were not required for this study in accordance with the local legislation and institutional requirements.
 
 \bibliographystyle{Frontiers-Harvard}
 \bibliography{references}
