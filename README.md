@@ -14,9 +14,9 @@
 <sup>3</sup> Department of Software Engineering, Shahjalal University of Science and Technology, Sylhet, Bangladesh  
 <sup>*</sup> Corresponding author
 
-> **Status.** Manuscript prepared for *Frontiers in Signal Processing* (Biomedical Signal Processing; Research Topic
-> `81705`, Original Research). It has not been peer reviewed. The manuscript, the supplement and their LaTeX sources
-> are in [`manuscript/`](manuscript/).
+> **Status.** Submitted to *Frontiers in Signal Processing* (Biomedical Signal Processing; Research Topic
+> `81705`, Original Research) on 24 December 2026 and under review. It has not been peer reviewed yet. The
+> manuscript, the supplement and their LaTeX sources are in [`manuscript/`](manuscript/).
 
 **Keywords:** electrocardiogram, PTB-XL+, small language models, distribution shift, measurement algorithms, robustness, prompt sensitivity, flip rate
 
@@ -291,7 +291,7 @@ The frozen protocol, the per-record scores and the result tables are also archiv
 
 ## Citation
 
-The manuscript is not yet published. Until it is, please cite the archive:
+The manuscript is under review at *Frontiers in Signal Processing* and not yet published. Until it is, please cite the archive:
 
 > Hosen, Md. Hamid; Shihabuzzaman, Md.; Raiyan, Md Saiyem. ECG-RobustSLM: frozen protocol, per-record model scores and result tables for a paired study of
 > extractor-shift robustness of small language models for ECG classification. Zenodo.
